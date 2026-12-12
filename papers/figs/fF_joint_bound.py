@@ -21,6 +21,7 @@ fiducial), n_e median 0.23 cm^-3 by 47 Tuc analogy (Freire 2001; Abbate
 2018), Bondi normalization reproducing E's 3e18 g/s at 2e4 Msun.
 """
 
+import os
 import json
 import numpy as np
 
@@ -148,7 +149,7 @@ result = {
                "f_band_range": [0.03, 0.3], "seed": 42},
 }
 
-with open("fF_results.json", "w") as f:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fF_results.json"), "w") as f:
     json.dump(result, f, indent=1)
 
 # console summary

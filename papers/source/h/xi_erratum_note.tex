@@ -1,4 +1,4 @@
-% Last revised 2026-11-02 (Opus style pass under the CLAUDE.md prose rules: no em-dash, emphasis, banned word, numeric opener, aphorism or heading hit found; text unchanged). Previously 2026-11-01 (D569: simeq restored in the Abbate et al. 2018 quotation; untraced interquartile-bias clause removed. Previously 2026-10-20, PL-H M8: third adopter Abbate et al. 2018 added; title de-ambiguated). Word count 1477 by texcount.
+% Last revised 2026-12-12 (round 21, batches 77-78: the two Monte Carlo scale estimates print at two significant figures; record line; \date matches). Previously 2026-12-03 (round 16: PDF metadata; record line; \date matches). Before that 2026-11-22 (round-8 record line). Before that 2026-11-21 (D843/D864 rulings: \date, printed revision record and Data availability added; the deposit-pending sentence of sec:verify moved into Data availability). Previously 2026-11-02 (Opus style pass under the CLAUDE.md prose rules: no em-dash, emphasis, banned word, numeric opener, aphorism or heading hit found; text unchanged). Previously 2026-11-01 (D569: simeq restored in the Abbate et al. 2018 quotation; untraced interquartile-bias clause removed. Previously 2026-10-20, PL-H M8: third adopter Abbate et al. 2018 added; title de-ambiguated). Word count 1498 by texcount (2026-11-21).
 % Research Note of the AAS (RNAAS) -- xi erratum.
 %
 % Format compliance (AAS Research Note preparation guidelines, checked
@@ -26,6 +26,7 @@
 \documentclass[twocolumn]{aastex701}
 
 \usepackage{amsmath}
+\hypersetup{pdftitle={An erratum to the jerk noise-floor constant in Prager et al. (2017) and the works that adopt it},pdfauthor={Tim Swanson},pdfsubject={Research note accompanying Paper H of the Omega Centauri Society paper set},pdfkeywords={pulsar timing, jerk, globular clusters, erratum}}
 
 \begin{document}
 
@@ -35,6 +36,8 @@
 \author{Tim Swanson}
 \affiliation{The Omega Centauri Society}
 \email{tim@postoaklabs.com}
+
+\date{Last revised 2026-12-12}
 
 \begin{abstract}
 Pulsar spin-frequency second derivatives, jerks, probe cluster gravitational potentials and central masses against a stochastic floor of nearest-neighbour stellar encounters, whose characteristic amplitude is $\dot{a}_0=(2\pi\xi/3)\,G\langle m\rangle\sigma n$, with $n$ the stellar number density, $\sigma$ the velocity dispersion, and $\langle m\rangle$ the mean stellar mass. \citet{Prager2017} quote the dimensionless constant $\xi\simeq3.04$, and \citet{Abbate2018,Abbate2019} adopt it. The double integral that defines $\xi$ evaluates in closed form to $\sqrt{2\pi}\,[1+\ln(2+\sqrt{3})/(2\sqrt{3})]=3.4595806610$: five evaluations of that one integral (a closed-form reduction, adaptive quadrature, symbolic evaluation, antiderivative differentiation, and high-precision quadrature) plus two independently coded Monte Carlo simulations of the underlying stellar field that never evaluate the integral, at $15.8\sigma$ and $14.6\sigma$ respectively, both reject 3.04; Section~\ref{sec:verify} states the common-mode caveat on the first five. Because $\dot{a}_0$ is linear in $\xi$, the printed constant understates the jerk floor by 12.1 per cent, inflating the apparent significance of jerk-based central-mass inferences.
@@ -71,16 +74,16 @@ or, to fifty digits, $3.4595\allowbreak8066\allowbreak1046\allowbreak2156\allowb
 
 I verified Equation~(\ref{eq:xi}) with five evaluations of Equation~(\ref{eq:xidef}) itself, (i)~(ii)~(iv)~(v)~(vi) below, and two independently coded Monte Carlo simulations of the physical system, (iii), that never evaluate the formula. Routes (i), (ii), (iv), (v), and (vi) share the double integral and any error it carries; only the two Monte Carlo passes are independent of Equation~(\ref{eq:xidef}), and the rejection of 3.04 rests on those. (i)~The closed form itself. (ii)~Adaptive quadrature of Equation~(\ref{eq:xidef}), agreeing with the closed form to $2.1\times10^{-13}$ relative ($7.3\times10^{-13}$ absolute). (iii)~Two Monte Carlo passes of the physical system, described next. (iv)~End-to-end symbolic evaluation of both integrals, returning the inner result above and $2+{\rm asinh}\,\sqrt{3}/\sqrt{3}$ for the outer one. (v)~Differentiation of the closed-form antiderivative used in the reduction, which simplifies identically to zero against the integrand. (vi)~Arbitrary-precision quadrature of Equation~(\ref{eq:xidef}) at 55 decimal digits (mpmath), substituting $x=\tan\theta$ to remove the $1/x^2$ tail rather than truncating it, agreeing with the closed form to $3.1\times10^{-35}$ relative (\texttt{fH\_verify\_xi\_mpmath\_quad.py}, deposited with the others; a 70-digit attempt did not converge in reasonable time). This route is a true numerical quadrature of the double integral, not arithmetic on the closed form.
 
-Route (iii), first pass, never evaluates the formula. Each of $4\times10^{4}$ realizations draws Poisson($nV$) stars uniformly in a sphere, assigns Maxwellian velocities, sums the line-of-sight single-star jerk of Prager et al.'s Equation~B1 directly, and estimates the Cauchy scale from the interquartile range, equal to twice the scale for a Cauchy law and insensitive to the heavy tail that invalidates the sample mean. The result is $\xi_{\rm MC}=3.4886\pm0.0283$: consistent with Equation~(\ref{eq:xi}) at $1.0\sigma$ and excluding $3.04$ at $15.8\sigma$ (Figure~\ref{fig:mc}). The same sample reproduces the published line-of-sight law in shape, with a Kolmogorov--Smirnov $p=0.26$ against the Cauchy form, and in tail index, with a Hill estimate of $1.025$ against the 1-stable value of $1$.
+Route (iii), first pass, never evaluates the formula. Each of $4\times10^{4}$ realizations draws Poisson($nV$) stars uniformly in a sphere, assigns Maxwellian velocities, sums the line-of-sight single-star jerk of Prager et al.'s Equation~B1 directly, and estimates the Cauchy scale from the interquartile range, equal to twice the scale for a Cauchy law and insensitive to the heavy tail that invalidates the sample mean. The result is $\xi_{\rm MC}=3.489\pm0.028$: consistent with Equation~(\ref{eq:xi}) at $1.0\sigma$ and excluding $3.04$ at $15.8\sigma$ (Figure~\ref{fig:mc}). The same sample reproduces the published line-of-sight law in shape, with a Kolmogorov--Smirnov $p=0.26$ against the Cauchy form, and in tail index, with a Hill estimate of $1.025$ against the 1-stable value of $1$.
 
-A second, separately coded Monte Carlo (\texttt{fH\_verify\_xi\_second\_mc.py}, deposited with the others) built directly on the projected line-of-sight jerk expression with an independent seed, drew $4\times10^{4}$ realizations, and estimated the Lorentzian scale from the interquartile range with a bootstrap standard error over $2000$ resamples: $\xi_{\rm MC,2}=3.4403\pm0.0275$, agreeing with Equation~(\ref{eq:xi}) at $-0.7\sigma$ and excluding $3.04$ at $14.6\sigma$. The two passes lie at $+1.0\sigma$ and $-0.7\sigma$ from the closed form, consistent with sampling scatter. The rejection of $3.04$ rests on the two Monte Carlo passes; the 13.8~per~cent correction rests on the closed form.
+A second, separately coded Monte Carlo (\texttt{fH\_verify\_xi\_second\_mc.py}, deposited with the others) built directly on the projected line-of-sight jerk expression with an independent seed, drew $4\times10^{4}$ realizations, and estimated the Lorentzian scale from the interquartile range with a bootstrap standard error over $2000$ resamples: $\xi_{\rm MC,2}=3.440\pm0.028$, agreeing with Equation~(\ref{eq:xi}) at $-0.7\sigma$ and excluding $3.04$ at $14.6\sigma$. The two passes lie at $+1.0\sigma$ and $-0.7\sigma$ from the closed form, consistent with sampling scatter. The rejection of $3.04$ rests on the two Monte Carlo passes; the 13.8~per~cent correction rests on the closed form.
 
-I also re-derived Equations~B4--B10 through the characteristic function, reproducing every step including the angular factor $s^{2}(1+3\mu^{2})$. The algebra is sound; the discrepancy is confined to the numerical evaluation of Equation~(\ref{eq:xidef}). The verification scripts and the Monte Carlo drivers are prepared for a Zenodo deposit (deposit pending; DOI to be added before submission).
+I also re-derived Equations~B4--B10 through the characteristic function, reproducing every step including the angular factor $s^{2}(1+3\mu^{2})$. The algebra is sound; the discrepancy is confined to the numerical evaluation of Equation~(\ref{eq:xidef}).
 
 \begin{figure}
 \centering
 \includegraphics[width=\columnwidth]{figs/fxi_mc_hist.pdf}
-\caption{Route (iii). Line-of-sight jerk sums from $4\times10^{4}$ realizations of a Poisson stellar field with Maxwellian velocities, in the scaled units $G=\langle m\rangle=\sigma=n=1$, against the Cauchy law of Prager et al.'s Equation~B10 at the corrected scale ($\xi=3.4596$, solid) and the printed scale ($\xi\simeq3.04$, dashed). The interquartile estimate for this sample is $\xi_{\rm MC}=3.4886\pm0.0283$, excluding $3.04$ at $15.8\sigma$.}
+\caption{Route (iii). Line-of-sight jerk sums from $4\times10^{4}$ realizations of a Poisson stellar field with Maxwellian velocities, in the scaled units $G=\langle m\rangle=\sigma=n=1$, against the Cauchy law of Prager et al.'s Equation~B10 at the corrected scale ($\xi=3.4596$, solid) and the printed scale ($\xi\simeq3.04$, dashed). The interquartile estimate for this sample is $\xi_{\rm MC}=3.489\pm0.028$, excluding $3.04$ at $15.8\sigma$.}
 \label{fig:mc}
 \end{figure}
 
@@ -102,6 +105,20 @@ In the published article (ApJ, 845, 148) the same derivation appears, its equati
 \section{Consequence for jerk-based inference} \label{sec:conseq}
 
 By Equation~(\ref{eq:a0}) the floor is linear in $\xi$, so the printed constant understates the stochastic jerk floor by 12.1~per~cent. The direction of the error is the unfavourable one for inference: a floor assumed too low inflates the apparent significance of any jerk-based central-mass constraint, including the Bayes factors that \citet{Abbate2019} tabulate and the 47~Tuc jerk likelihood of \citet{Abbate2018}, which inherit the constant. I have not recomputed those values; a 12~per~cent rescaling of the neighbour term is unlikely to move qualitative conclusions, but quantitative claims near threshold deserve re-examination by the groups concerned. Any analysis using the formalism should state which value of $\xi$ it adopts.
+
+\section*{Data availability}
+
+The verification scripts, recorded results (\texttt{g2\_results.json}) and citation screen are in the project repository under \texttt{paper/h/jerk/}, and the Figure~\ref{fig:mc} script under \texttt{paper/h/figs/}. A Zenodo deposit, with DOI, is pending.
+
+\section*{Revision record}
+
+Revised 2026-12-12: the two Monte Carlo estimates of $\xi$ print with two significant figures in the uncertainty, $3.489\pm0.028$ and $3.440\pm0.028$ (were $3.4886\pm0.0283$ and $3.4403\pm0.0275$); the quoted $\sigma$ offsets are computed from the unrounded values and are unchanged.
+
+Revised 2026-12-03: PDF metadata (title, author, subject, keywords) added; no text change.
+
+Revised 2026-11-22: this record names what the 2026-11-21 revision changed.
+
+Revised 2026-11-21: the date line and this Data availability statement added; the deposit-pending sentence of the verification section moved into it.
 
 \software{NumPy, SciPy, SymPy, mpmath, Matplotlib}
 

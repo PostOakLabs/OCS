@@ -190,7 +190,7 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
 <p class="eyebrow">OCS Research Note · Preprint · numerical correction to the nearest-neighbour jerk scale</p>
 <h1>An erratum to the jerk noise-floor constant in Prager et al. (2017) and the works that adopt it</h1>
 <p class="byline">Tim Swanson — The Omega Centauri Society / Post Oak Labs · tim@postoaklabs.com</p>
-<p class="venue">Preprint v1.1 · last revised 2026-11-02 · this HTML edition mirrors the LaTeX source (<code>xi_erratum_note.tex</code>); the PDF is canonical for citation</p>
+<p class="venue">Preprint v1.1 · last revised 2026-12-12 · this HTML edition mirrors the LaTeX source (<code>xi_erratum_note.tex</code>); the PDF is canonical for citation</p>
 
 <div class="dl-row">
   <a class="dl-btn" href="/papers/omega-centauri-xi-erratum.pdf">⬇ PDF</a>
@@ -218,6 +218,8 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
 <li><a href="#sec-verify">Verification</a></li>
 <li><a href="#sec-prov">Provenance in the published sources</a></li>
 <li><a href="#sec-conseq">Consequence for jerk-based inference</a></li>
+<li><a href="#sec-data">Data availability</a></li>
+<li><a href="#sec-revrec">Revision record</a></li>
 <li><a href="#sec-refs">References</a></li>
 <li><a href="#sec-addendum">Addendum (2026-10-11)</a></li>
 </ol>
@@ -251,13 +253,13 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
 <li><span class="imp">(v)</span> Differentiation of the closed-form antiderivative used in the reduction, which simplifies identically to zero against the integrand.</li>
 <li><span class="imp">(vi)</span> Arbitrary-precision quadrature of Equation (2) at 55 decimal digits (mpmath), substituting x = tan θ to remove the 1/x<sup>2</sup> tail rather than truncating it, agreeing with the closed form to 3.1×10<sup>−35</sup> relative (<code>fH_verify_xi_mpmath_quad.py</code>, accompanying the note; a 70-digit attempt did not converge in reasonable time). This route is a true numerical quadrature of the double integral, not arithmetic on the closed form.</li>
 </ul>
-<p>Route (iii), first pass, never evaluates the formula. Each of 4×10<sup>4</sup> realizations draws Poisson(nV) stars uniformly in a sphere, assigns Maxwellian velocities, sums the line-of-sight single-star jerk of Prager et al.'s Equation B1 directly, and estimates the Cauchy scale from the interquartile range, equal to twice the scale for a Cauchy law and insensitive to the heavy tail that invalidates the sample mean. The result is ξ<sub>MC</sub> = 3.4886 ± 0.0283: consistent with Equation (3) at 1.0σ and excluding 3.04 at 15.8σ (Figure 1). The same sample reproduces the published line-of-sight law in shape, with a Kolmogorov–Smirnov p = 0.26 against the Cauchy form, and in tail index, with a Hill estimate of 1.025 against the 1-stable value of 1.</p>
-<p>A second, separately coded Monte Carlo (<code>fH_verify_xi_second_mc.py</code>, accompanying the note) built directly on the projected line-of-sight jerk expression with an independent seed, drew 4×10<sup>4</sup> realizations, and estimated the Lorentzian scale from the interquartile range with a bootstrap standard error over 2000 resamples: ξ<sub>MC,2</sub> = 3.4403 ± 0.0275, agreeing with Equation (3) at −0.7σ and excluding 3.04 at 14.6σ. The two passes lie at +1.0σ and −0.7σ from the closed form, consistent with sampling scatter. The rejection of 3.04 rests on the two Monte Carlo passes; the 13.8 per cent correction rests on the closed form.</p>
-<p>I also re-derived Equations B4–B10 through the characteristic function, reproducing every step including the angular factor s<sup>2</sup>(1+3μ<sup>2</sup>). The algebra is sound; the discrepancy is confined to the numerical evaluation of Equation (2). The verification scripts and the Monte Carlo drivers are prepared for a Zenodo deposit (deposit pending; the DOI will be added here once issued).</p>
+<p>Route (iii), first pass, never evaluates the formula. Each of 4×10<sup>4</sup> realizations draws Poisson(nV) stars uniformly in a sphere, assigns Maxwellian velocities, sums the line-of-sight single-star jerk of Prager et al.'s Equation B1 directly, and estimates the Cauchy scale from the interquartile range, equal to twice the scale for a Cauchy law and insensitive to the heavy tail that invalidates the sample mean. The result is ξ<sub>MC</sub> = 3.489 ± 0.028: consistent with Equation (3) at 1.0σ and excluding 3.04 at 15.8σ (Figure 1). The same sample reproduces the published line-of-sight law in shape, with a Kolmogorov–Smirnov p = 0.26 against the Cauchy form, and in tail index, with a Hill estimate of 1.025 against the 1-stable value of 1.</p>
+<p>A second, separately coded Monte Carlo (<code>fH_verify_xi_second_mc.py</code>, accompanying the note) built directly on the projected line-of-sight jerk expression with an independent seed, drew 4×10<sup>4</sup> realizations, and estimated the Lorentzian scale from the interquartile range with a bootstrap standard error over 2000 resamples: ξ<sub>MC,2</sub> = 3.440 ± 0.028, agreeing with Equation (3) at −0.7σ and excluding 3.04 at 14.6σ. The two passes lie at +1.0σ and −0.7σ from the closed form, consistent with sampling scatter. The rejection of 3.04 rests on the two Monte Carlo passes; the 13.8 per cent correction rests on the closed form.</p>
+<p>I also re-derived Equations B4–B10 through the characteristic function, reproducing every step including the angular factor s<sup>2</sup>(1+3μ<sup>2</sup>). The algebra is sound; the discrepancy is confined to the numerical evaluation of Equation (2).</p>
 
 <figure id="fig1">
 <img src="/papers/figs/fxi_mc_hist.png" alt="Histogram of 4e4 Monte Carlo realizations of the line-of-sight jerk sum against the Cauchy law at the corrected scale (3.4596, solid) and the printed scale (3.04, dashed), log y-scale.">
-<figcaption><b>Figure 1.</b> Route (iii). Line-of-sight jerk sums from 4×10<sup>4</sup> realizations of a Poisson stellar field with Maxwellian velocities, in the scaled units G = ⟨m⟩ = σ = n = 1, against the Cauchy law of Prager et al.'s Equation B10 at the corrected scale (ξ = 3.4596, solid) and the printed scale (ξ ≃ 3.04, dashed). The interquartile estimate for this sample is ξ<sub>MC</sub> = 3.4886 ± 0.0283, excluding 3.04 at 15.8σ.</figcaption>
+<figcaption><b>Figure 1.</b> Route (iii). Line-of-sight jerk sums from 4×10<sup>4</sup> realizations of a Poisson stellar field with Maxwellian velocities, in the scaled units G = ⟨m⟩ = σ = n = 1, against the Cauchy law of Prager et al.'s Equation B10 at the corrected scale (ξ = 3.4596, solid) and the printed scale (ξ ≃ 3.04, dashed). The interquartile estimate for this sample is ξ<sub>MC</sub> = 3.489 ± 0.028, excluding 3.04 at 15.8σ.</figcaption>
 </figure>
 </section>
 
@@ -274,6 +276,19 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
 <section id="sec-conseq">
 <h2>5. Consequence for jerk-based inference</h2>
 <p>By Equation (1) the floor is linear in ξ, so the printed constant understates the stochastic jerk floor by 12.1 per cent. The direction of the error is the unfavourable one for inference: a floor assumed too low inflates the apparent significance of any jerk-based central-mass constraint, including the Bayes factors that Abbate et al. (2019) tabulate and the 47 Tuc jerk likelihood of Abbate et al. (2018), which inherit the constant. I have not recomputed those values; a 12 per cent rescaling of the neighbour term is unlikely to move qualitative conclusions, but quantitative claims near threshold deserve re-examination by the groups concerned. Any analysis using the formalism should state which value of ξ it adopts.</p>
+</section>
+
+<section id="sec-data">
+<h2>Data availability</h2>
+<p>The verification scripts, recorded results (<code>g2_results.json</code>) and citation screen are in the project repository under <code>paper/h/jerk/</code>, and the Figure 1 script under <code>paper/h/figs/</code>. A Zenodo deposit, with DOI, is pending.</p>
+</section>
+
+<section id="sec-revrec">
+<h2>Revision record</h2>
+<p>Revised 2026-12-12: the two Monte Carlo estimates of ξ print with two significant figures in the uncertainty, 3.489 ± 0.028 and 3.440 ± 0.028 (were 3.4886 ± 0.0283 and 3.4403 ± 0.0275); the quoted σ offsets are computed from the unrounded values and are unchanged.</p>
+<p>Revised 2026-12-03: PDF metadata (title, author, subject, keywords) added; no text change.</p>
+<p>Revised 2026-11-22: this record names what the 2026-11-21 revision changed.</p>
+<p>Revised 2026-11-21: the date line and this Data availability statement added; the deposit-pending sentence of the verification section moved into it.</p>
 </section>
 
 <section id="sec-refs">
@@ -314,7 +329,7 @@ document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('
   <p class="of-note">Content licensed per <a href="/LICENSE-content.md">LICENSE-content</a>. &middot; Preprint. Drafting, citation verification, derivation checking, and figure preparation were performed with substantial assistance from a large language model (Claude, Anthropic), under the author's direction; the author reviewed and takes full responsibility for all claims, derivations, and references. This HTML edition mirrors the LaTeX source (<code>xi_erratum_note.tex</code>); the PDF is canonical for citation. The verification scripts, the Monte Carlo drivers, and the per-title citation screen (102 works, 2026-10-03) accompany the note; a Zenodo DOI will be added to this page once issued.</p>
   <div class="of-bar">
     <span>&copy; 2026 The Omega Centauri Society &middot; Prose <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> &middot; Code MIT &middot; DOI <a href="https://doi.org/10.5281/zenodo.20689279" target="_blank" rel="noopener">10.5281/zenodo.20689279</a></span>
-    <span>Updated 2026-10-15 &middot; <a href="/sitemap.html">Sitemap</a></span>
+    <span>Updated 2026-12-12 &middot; <a href="/sitemap.html">Sitemap</a></span>
   </div>
 </footer>
 </body>

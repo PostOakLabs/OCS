@@ -74,7 +74,7 @@ def main():
     pct = (mb_implied_cs - 11.7) / (16.6 - 11.7) * 100.0
     conv_ratio = 0.25 * (SIGMA ** 2 + 14.15 ** 2) ** 1.5 / 14.15 ** 3
     exch = {"Mdot_B_at_median_cs_g_s": mb_median,
-            "printed": "5.3e18 g/s (:527)",
+            "printed": "5.3e18 g/s (v1.5 median value; 13th-percentile c_s per F:700)",
             "implied_cs_kms": mb_implied_cs,
             "implied_percentile_of_prior": pct,
             "convention_ratio_at_median": conv_ratio,

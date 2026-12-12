@@ -31,6 +31,7 @@ Referee-driven design (memos of 2026-08-13, VM Part C + Okafor A/B):
     depth; deeper MIRI), and the natural-expectation band.
 """
 
+import os
 import json
 import numpy as np
 
@@ -203,7 +204,7 @@ def run_all():
 
 
 res = run_all()
-with open("fF_v2_results.json", "w") as fh:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fF_v2_results.json"), "w") as fh:
     json.dump(res, fh, indent=1)
 
 names = ["riaf", "jet", "riaf_noradio", "riaf_wide", "riaf_lowne",

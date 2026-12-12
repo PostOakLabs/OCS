@@ -82,7 +82,7 @@ def main():
                      "G": G_FID, "p_s": P_S,
                      "input": "paper/figs/fig1_results.json",
                      "input_sha256": hashlib.sha256(raw).hexdigest(),
-                     "input_commit": "5e89f89",
+                     "input_commit": "rho0 1.7e3 rerun, 2026-11-21",
                      "regenerated": "D342; the 2026-08-23 values were frozen against "
                                     "the pre-R9 fig1_results.json (D328 4.3)",
                      "model": "S = p_bnd + (1-p_bnd) exp(-t/t_imp); "
@@ -92,12 +92,13 @@ def main():
                      "G_C_pass": abs(math.log(G_FID * P_S) / 1e5 - 2.003e-4)
                                  / 2.003e-4 < 0.01,
                      "G_D_t_med_10AU_yr": t10,
-                     "G_D_readme": 1.68e8,
-                     "G_D_baseline": "1.68e8 is fig1_results.json fbh_0.01 t_med at "
-                                     "8.39 AU (input replaced at 5e89f89, 2026-09-03); "
+                     "G_D_readme": 2.96e8,
+                     "G_D_baseline": "2.96e8 is fig1_results.json fbh_0.01 t_med at "
+                                     "8.39 AU at rho0 = 1.7e3 (2026-11-21; was 1.68e8 at 3e3, "
+                                     "input replaced at 5e89f89, 2026-09-03); "
                                      "the earlier 6.6e7 baseline was the pre-R9 value "
                                      "of that same leaf",
-                     "G_D_pass": abs(t10 / 1.68e8 - 1.0) < 0.05},
+                     "G_D_pass": abs(t10 / 2.96e8 - 1.0) < 0.05},
            "debit_rows": rows,
            "threshold_rows": thr}
     with open(os.path.join(HERE, "fD_calc7_residence.json"), "w",

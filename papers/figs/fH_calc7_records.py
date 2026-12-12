@@ -22,13 +22,22 @@ out = {}
 # 1. Per-pulsar DM comparison (H-n2 / H-P1) + pulsar B derivative sign
 # ---------------------------------------------------------------------------
 psr = json.load(open(os.path.join(PAPER_H, "data", "pulsars.json"), encoding="utf-8"))
+# Round 12 (Tim batch 19): tab:dmcomp and the pulsar-B Pdot pair use the
+# arXiv:2603.21845 v2 (A&A) timing tables A.1/A.2; pulsars.json keeps the v1
+# cells because the acceleration leg stays v1. Same cells as V2_TIMING_DM in
+# paper/figs/fF_expand_v1.py: (DM_0, err).
+V2_TIMING_DM = {"A": (100.3267, 3e-4), "B": (100.2859, 6e-4),
+                "C": (100.6680, 1.2e-3), "D": (96.5467, 8e-4),
+                "E": (94.3966, 4e-4)}
+V2_B_PDOT = {"value": -5.4337e-20, "uncertainty": 6e-24, "unit": "s/s",
+             "where": "TRAPUM2026 v2 (A&A) Table A.2",
+             "verbatim": "\u22125.4337(6) \u00d7 10\u207b\u00b2\u2070"}
 letters = "ABCDE"
 rows = []
 for L in letters:
     dai = psr["dai2023_crosscheck"]["pulsars"][L]["DM"]
-    tp = next(p for p in psr["pulsars"] if p["letter"] == L)["DM"]
     d, ed = dai["value"], dai["uncertainty"]
-    t, et = tp["value"], tp["uncertainty"]
+    t, et = V2_TIMING_DM[L]
     comb = math.hypot(ed, et)
     rows.append(dict(letter=L,
                      dai_dm=d, dai_err=ed, trapum_dm=t, trapum_err=et,
@@ -36,7 +45,8 @@ for L in letters:
                      significance_sigma=abs(t - d) / comb))
 out["dm_comparison"] = dict(
     unit="pc cm^-3", source_dai="Dai2023 Table 1 (via pulsars.json dai2023_crosscheck)",
-    source_trapum="TRAPUM2026 Tables D.1-D.3/Table 1 (via pulsars.json pulsars[*].DM)",
+    source_trapum="TRAPUM2026 v2 (A&A) Tables A.1/A.2 DM_0 (V2_TIMING_DM above; "
+                  "pulsars.json carries the v1 cells)",
     rows=rows,
     delta_range=[min(r["delta"] for r in rows), max(r["delta"] for r in rows)],
     abs_delta_min=min(abs(r["delta"]) for r in rows),
@@ -49,8 +59,8 @@ out["dm_comparison"] = dict(
 b_tr = next(p for p in psr["pulsars"] if p["letter"] == "B")
 b_dai = psr["dai2023_crosscheck"]["pulsars"]["B"]
 out["pulsar_B_derivative_sign"] = dict(
-    dai_Pdot=b_dai.get("Pdot"), trapum_Pdot=b_tr.get("Pdot"),
-    trapum_A_bound=b_tr.get("a_LOS_c"),
+    dai_Pdot=b_dai.get("Pdot"), trapum_Pdot=V2_B_PDOT,
+    trapum_A_bound_v1=b_tr.get("a_LOS_c"),
     note="TRAPUM bound sign carried in the verbatim table entry; Dai tabulates "
          "Pdot directly. Recorded verbatim; no repair attempted.")
 

@@ -271,8 +271,8 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
       <input type="range" id="sl-Rstar" min="0.3" max="10" step="0.1" value="0.75" oninput="slChange('Rstar',this.value)">
     </div>
     <div class="sl-row">
-      <div class="sl-lr"><span class="sl-lbl">OC distance d (kpc)</span><span class="sl-v" id="dv-dist">5.47</span></div>
-      <input type="range" id="sl-dist" class="amber-t" min="3" max="10" step="0.1" value="5.47" oninput="slChange('dist',this.value)">
+      <div class="sl-lr"><span class="sl-lbl">OC distance d (kpc)</span><span class="sl-v" id="dv-dist">5.49</span></div>
+      <input type="range" id="sl-dist" class="amber-t" min="3" max="10" step="0.01" value="5.49" oninput="slChange('dist',this.value)">
     </div>
   </div>
 </div>
@@ -313,7 +313,7 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
         <div class="out-unit">yr between events</div>
       </div>
     </div>
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-dim);line-height:1.5;margin-bottom:12px">OC published estimate (arXiv:2507.06316): Γ ≈ 5×10⁻⁸ yr⁻¹. This tool matches that estimate at OC default parameters.</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-dim);line-height:1.5;margin-bottom:12px">OC published estimate (arXiv:2507.06316): Γ ≈ 5×10⁻⁸ yr⁻¹. At the OC default parameters this tool gives about 1.1×10⁻⁸ yr⁻¹, a factor 4.6 below that estimate.</div>
   </div>
 
   <div class="panel" style="margin-bottom:14px">
@@ -371,7 +371,7 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
   <p><strong>Peak X-ray luminosity:</strong> L_peak = f_Edd × L_Eddington = f_Edd × 1.26×10³¹ × M/M_sun W. The Eddington fraction at peak is uncertain; f_Edd ~ 0.1 is often used.</p>
   <p><strong>Flux at Earth:</strong> F = L_peak / (4π d²) where d is the distance to OC. The Einstein Probe WXT sensitivity is ~10⁻¹¹ erg/cm²/s (0.5–4 keV, 1 ks exposure). Rubin LSST's 5σ depth in r-band is ~24.5 mag per visit, ~27.5 mag stacked.</p>
   <h3>OC published estimate</h3>
-  <p>arXiv:2507.06316 ("Growing the IMBH in Omega Centauri", 2025) estimates Γ_TDE ≈ 5×10⁻⁸ yr⁻¹ for OC-like clusters, consistent with this tool at default parameters. The corresponding mean waiting time is ~20 Myr. This means we would not expect an ongoing TDE from OC today — but monitoring for transients is motivated over multi-decade timescales.</p>
+  <p>arXiv:2507.06316 ("Growing the IMBH in Omega Centauri", 2025) estimates Γ_TDE ≈ 5×10⁻⁸ yr⁻¹ for OC-like clusters, about 4.6 times above this tool's default-parameter value (1.1×10⁻⁸ yr⁻¹). The corresponding mean waiting time is ~20 Myr. This means we would not expect an ongoing TDE from OC today — but monitoring for transients is motivated over multi-decade timescales.</p>
   <h3>References</h3>
   <span class="cite">Wang, J. & Merritt, D. (2004). ApJ 600:149. DOI: 10.1086/379767</span>
   <span class="cite">Stone, N. C. & Metzger, B. D. (2016). MNRAS 455:859. DOI: 10.1093/mnras/stv2281</span>
@@ -385,7 +385,7 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
 <script>
 const G=6.674e-11, M_sun=1.989e30, R_sun=6.957e8, PC=3.086e16, KPC=3.086e19, YR=3.156e7;
 const PRESETS={haberle:{logM:3.914},banares:{logM:3.778},chen:{logM:4.301}};
-const st={logM:3.914,sigma:16,logRho:4,mstar:0.7,Rstar:0.75,dist:5.47,fEdd:0.10};
+const st={logM:3.914,sigma:16,logRho:4,mstar:0.7,Rstar:0.75,dist:5.49,fEdd:0.10};
 function applyPreset(k){Object.assign(st,PRESETS[k]);document.getElementById('sl-M').value=st.logM;['haberle','banares','chen'].forEach(id=>document.getElementById('p-'+id).classList.toggle('active',id===k));compute();saveHash();}
 function slChange(k,v){const vf=parseFloat(v);if(k==='M')st.logM=vf;if(k==='sigma')st.sigma=vf;if(k==='rho')st.logRho=vf;if(k==='mstar')st.mstar=vf;if(k==='Rstar')st.Rstar=vf;if(k==='dist')st.dist=vf;if(k==='fEdd')st.fEdd=vf;['haberle','banares','chen'].forEach(id=>document.getElementById('p-'+id).classList.remove('active'));compute();saveHash();}
 

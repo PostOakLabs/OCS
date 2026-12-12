@@ -68,21 +68,21 @@ FACILITIES = [
     ("Gaia DR4",     None, None, "DR4: 2026 Dec 2"),          # marker row
     ("Roman",        2026.66, 2031.7, "launch 2026 Aug 30; 5-yr mission"),
     ("JWST",         2026.0, 2035.0, "P1 epochs \u00d72 (~6 mo apart)"),
-    ("MeerKAT",      2026.0, 2031.5, "P2 timing + SETI"),
+    ("MeerKAT",      2026.0, 2029.0, "P2 timing + SETI"),
     ("SKA-Mid",      2029.0, 2040.0, "science verification 2029"),
     ("ELT/MICADO",   2029.0, 2040.0, "first light 2029"),
     ("KM3NeT/ARCA",  2026.0, 2035.0, "build-out \u2192 230 DUs"),
-    ("CTAO-South",   2028.0, 2040.0, ""),
-    ("LISA",         2035.0, 2040.0, "launch ~2035"),
+    ("CTAO-South",   2027.0, 2040.0, ""),
+    ("LISA",         2035.0, 2040.0, "Colpi+24 ref. dates 2035"),
 ]
 
 # (label, start, end, colour-key)
 PROGRAMS = [
-    ("P1  JWST imaging + waste heat", 2026.0, 2029.0, "P1"),
-    ("P2  MeerKAT timing + SETI",     2026.0, 2031.5, "P2"),
-    ("P3  astrometry (DR4/Roman/ELT)", 2026.0, 2033.0, "P3"),
-    ("P5  KM3NeT/ARCA commensal",     2026.0, 2035.0, "P5"),
-    ("P6  Fermi archival + CTAO",     2026.0, 2035.0, "P6"),
+    ("P1  JWST imaging + waste heat", 2027.0, 2029.0, "P1"),
+    ("P2  MeerKAT timing + SETI",     2026.0, 2029.0, "P2"),
+    ("P3  astrometry (DR4/Roman/ELT)", 2026.0, 2035.0, "P3"),
+    ("P5  KM3NeT/ARCA commensal",     2026.0, 2040.0, "P5"),
+    ("P6  Fermi archival + CTAO",     2026.0, 2032.0, "P6"),
     ("P7  Rubin/LSST commensal",      2026.0, 2036.0, "P7"),
     ("P8  archival (X-ray/CW/UHECR)", 2026.0, 2029.0, "P8"),
 ]
@@ -165,11 +165,11 @@ for y in years:
     c = 1 if y <= 2036 else 0                           # Rubin
     c += 1 if 2026.66 <= y <= 2031.7 else 0             # Roman
     c += 1 if y <= 2035 else 0                          # JWST
-    c += 1 if y <= 2031.5 else 0                        # MeerKAT
+    c += 1 if y <= 2029 else 0                          # MeerKAT
     c += 1 if 2029 <= y else 0                          # SKA
     c += 1 if 2029 <= y else 0                          # ELT
     c += 1 if y <= 2035 else 0                          # KM3NeT
-    c += 1 if 2028 <= y else 0                          # CTAO
+    c += 1 if 2027 <= y else 0                          # CTAO
     c += 1 if 2035 <= y else 0                          # LISA
     for (_, s, e, _) in PROGRAMS:
         c += 1 if s <= y <= e else 0

@@ -1,4 +1,4 @@
-"""Fig 3: worked-example ln K per channel, H_eng vs H_q (best null), omega Cen today.
+"""Fig 3: worked-example ln K per channel, H_eng vs H_gas (best null), omega Cen today.
 
 Appendix B model, v1.0 continuous MIRI likelihood (OCS-MIRI-1, R5 5.3):
 
@@ -10,8 +10,8 @@ Channels and data (2026):
          predict silence in dormancy; likelihood ratio ~ 1 by construction
   R    : accretion never detected; channel inactive (ln K = 0)
   spin : no measurement yet (ln K = 0)
-  kin/MSP: identical point-mass predictions for H_eng and H_q (ln K = 0);
-         they act only in the H_q vs H_sub contest (mass-window cross-check)
+  kin/MSP: identical point-mass predictions for H_eng and H_gas (ln K = 0);
+         they act only in the H_gas vs H_sub contest (mass-window cross-check)
 
 H_eng priors (pre-registered, log-flat):
   P_comp  : log-uniform over [1, P_fuel] Lsun  (fuel ceiling from fig2/common)
@@ -29,7 +29,7 @@ component f_warm * L_waste and a cool component (1 - f_warm) * L_waste, each
 re-radiated as a blackbody from the same swarm radius r via the existing
 common.t_eff(L, r) -- so the SED is fixed by (L_waste, r, f_warm) with f_warm
 the only new free parameter. Each component's flux density at each MIRI
-filter's pivot wavelength is F_nu = pi * B_nu(T) * (r/d)^2 at d = 5.43 kpc.
+filter's pivot wavelength is F_nu = pi * B_nu(T) * (r/d)^2 at d = 5.49 kpc.
 A configuration is detected iff the summed (warm + cool) flux exceeds the
 crowding-penalized sensitivity in ANY filter (logical OR over filters, never
 a sum of per-filter significances). Filter bandpass width is not folded in:
@@ -76,7 +76,7 @@ boundaries are the levers.
   --crowding-factor  multiplicative crowding/confusion penalty on the MIRI
                      sensitivities (default 3.0, OCS-MIRI-DATA / Paper C)
 
-Structural note (referee R5-V1): because P(no detection | H_q) = 1, this
+Structural note (referee R5-V1): because P(no detection | H_gas) = 1, this
 channel is one-sided and its evidence is capped at ln K >= ln f_d for any
 depth of photometry. The script prints the capacity and the spent fraction
 alongside the value. The data-only statistic is xi = 1 - P(quiet | active),
@@ -96,7 +96,7 @@ import matplotlib.pyplot as plt
 from common import LSUN, AU, C, PC, mdot_bondi, t_eff, STYLE
 
 P_FUEL = mdot_bondi() * C**2 / LSUN
-DIST_M = 5.43e3 * PC          # Paper C adopted distance, 5.43 kpc
+DIST_M = 5.49e3 * PC          # SSOT distance, 5.49 kpc (oMEGACat VI); was 5.43 before E v2.27
 H_PLANCK = 6.62607015e-34     # J s
 K_BOLTZ = 1.380649e-23        # J K^-1
 
@@ -247,7 +247,7 @@ for yi, v, ch in zip(y, vals, channels):
     ax.text(0.04, yi, ch + note, va="center", fontsize=8.5)
 ax.axvline(0, color="0.2", lw=1)
 ax.set_yticks([]); ax.set_ylim(-1.9, len(channels) - 0.4)
-ax.set_xlabel(r"per-channel $\ln K$  ($H_{\rm eng}$ vs $H_{\rm q}$), 2026 data")
+ax.set_xlabel(r"per-channel $\ln K$  ($H_{\rm eng}$ vs $H_{\rm gas}$), forecast ETC depths")
 ax.set_xlim(min(lo * 1.3, -1.0), 0.6)
 total = sum(vals)
 ax.text(0.55, -0.7,
@@ -257,7 +257,7 @@ ax.text(0.55, -0.7,
         fontsize=8, va="top", ha="right",
         bbox=dict(fc="#eef0f6", ec="#3b4d8f", lw=0.6))
 if IS_DEFAULT:
-    fig.savefig("fig3_lnk.pdf"); fig.savefig("fig3_lnk.png", dpi=110)
+    fig.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig3_lnk.pdf")); fig.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig3_lnk.png"), dpi=110)
 cap = np.log(0.5)
 print(f"leak floor 1e{LEAK_FLOOR_DEX:.0f}  P_comp [1e{args.pcomp_floor_dex:.0f}, "
       f"{args.pcomp_ceiling:.2e}] Lsun  r [{R_MIN_AU:g}, {R_MAX_AU:g}] AU  "

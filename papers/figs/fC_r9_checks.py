@@ -191,14 +191,14 @@ out["C-R9-05_wander"] = {
 # ---------------------------------------------------------------------
 out["LOW_arithmetic"] = {
     "lisa_sqrtSn_2mHz_with_78pct_power": 3.0e-20 * math.sqrt(1.78),
-    "lisa_printed": 4.3e-20,
+    "lisa_printed": 4.0e-20,
     "cost_subtotal_kUSD": 7249.0,
     "cost_with_20pct_kUSD": 7249.0 * 1.2}
 
 # ---------------------------------------------------------------------
 # 3. Positional wander (C-R9-06 / C-R8-03)
 # ---------------------------------------------------------------------
-RHO0 = 3.0e3                               # Msun/pc^3, the paper's own core density
+RHO0 = 1.7e3                               # Msun/pc^3, Baumgardt GC db v4 log rho_c 3.23 (was 3.0e3)
 omega = math.sqrt(4.0 * math.pi * G_PC * RHO0 / 3.0)   # (km/s)/pc
 
 
@@ -262,7 +262,7 @@ DECADE_S = 10.0 * YEAR_S
 P5 = 0.5 * math.erfc(5.0 / math.sqrt(2.0))
 neut = {}
 for rate_name, rate in (("envelope_1e-7", 1.0e-7),
-                        ("realistic_4.75e-9", 4.75e-9)):
+                        ("realistic_0.53_per_yr", 0.53 / YEAR_S)):   # Paper A trigger-level rate (was 4.75e-9 = 0.15/yr)
     rows = {}
     for W in (1.0e2, 1.0e3, 1.0e4):
         mu = rate * W
@@ -288,7 +288,7 @@ out["C-R9-07_neutrino"] = {
                           "1000s": DECADE_S / 1.0e3,
                           "10000s": DECADE_S / 1.0e4},
     "printed_5e-7_reproduced_by_mismatched_pairing": mismatch,
-    "note": "the printed 3e6 windows is the count for 100-s windows; "
+    "note": "the printed 3e6 windows (C:501, ~3e6; C:513 prints 3.16e6) is the count for 100-s windows; "
             "applying it to the 1000-s expectation is what gives 5e-7",
     "cases": neut}
 
@@ -344,12 +344,16 @@ for p in psr:
                       "P_ms": p["P"]["value"], "T_yr": BASELINE_YR[L],
                       "baseline_source": p["timing_baseline"]["value"][:80]})
 
-# sigma_a,i  ~  P_i sigma_t,i / T_i^2 ; weights w_i = 1/sigma_a,i.
-w = [t["T_yr"] ** 2 / t["P_ms"] for t in timed]
+# sigma_a,i  ~  sigma_t,i / T_i^2 ; weights w_i = 1/sigma_a,i  (2026-11-21, D865:
+# a/c = Pdot/P, so the spin period cancels in the acceleration; the earlier
+# P_i sigma_t,i / T_i^2 weighting is kept below as a legacy variant only).
+w = [t["T_yr"] ** 2 for t in timed]
 neff = sum(w) ** 2 / sum(x * x for x in w)
-w2 = [t["T_yr"] ** 2 for t in timed]                       # period-free reading
-neff_noP = sum(w2) ** 2 / sum(x * x for x in w2)
+w_P = [t["T_yr"] ** 2 / t["P_ms"] for t in timed]          # legacy, period-weighted
+neff_P = sum(w_P) ** 2 / sum(x * x for x in w_P)
 neff_flat = float(len(timed))                              # equal-weight reading
+share = {t["letter"]: wi / sum(w) for t, wi in zip(timed, w)}
+share_long = sum(share[L] for L in share if BASELINE_YR[L] == T_MURRIYANG_FULL)
 
 # Does the common ToA-precision factor really cancel?  Scale every sigma_t by
 # an arbitrary constant and recompute; N_eff is a ratio of weight moments, so
@@ -361,8 +365,12 @@ out["C-R8-07_Neff"] = {"n_with_solution": len(timed), "n_total": len(psr),
                        "n_no_solution": len(NO_SOLUTION),
                        "n_single_epoch": len(SINGLE_EPOCH),
                        "printed": 9.8,
-                       "Neff_with_period_weight": neff,
-                       "Neff_baseline_only": neff_noP,
+                       "Neff_baseline_only": neff,
+                       "Neff_legacy_period_weight": neff_P,
+                       "ensemble_coefficient_1_over_sqrt_Neff": 1.0 / math.sqrt(neff),
+                       "ensemble_coefficient_legacy": 1.0 / math.sqrt(neff_P),
+                       "weight_share": share,
+                       "weight_share_long_baseline_seven": share_long,
                        "Neff_equal_weight": neff_flat,
                        "Neff_after_common_sigma_t_rescale": neff_scaled,
                        "common_factor_cancels": abs(neff_scaled - neff) < 1e-9,

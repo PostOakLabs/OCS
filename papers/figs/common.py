@@ -20,7 +20,9 @@ GM      = G * M_BH
 RG      = GM / C**2                      # 3.0e9 cm = 3.0e7 m
 SIGMA   = 21e3                           # m/s, 1-D dispersion near centre
 V_REL   = np.sqrt(2.0) * SIGMA           # typical relative velocity
-RHO0    = 3.0e3 * MSUN / PC**3           # kg m^-3, adopted core MASS density
+RHO0    = 1.7e3 * MSUN / PC**3           # kg m^-3, adopted core MASS density
+                                         # (Baumgardt GC database v4, Mar 2023:
+                                         # NGC 5139 log rho_c = 3.23; was 3.0e3)
 R_INFL  = GM / SIGMA**2                  # ~0.2 pc
 N_E     = 0.23e6                         # electrons m^-3; 47 Tuc analogy value
                                          # (Abbate 2018), NOT oMEGACat VII, whose
@@ -62,18 +64,20 @@ def remnant_mf(f_bh, f_ns=F_NS, m_bh=M_BH_PERT):
     return masses, weights / weights.sum()
 
 # --- number density normalized on the observed MASS density (R9 E-R9-07) ------
-# The observable is rho0 ~ 3e3 Msun/pc^3, not a number density.  Earlier drafts
-# fixed n_star = 1e4 pc^-3 and then added remnants at fixed total NUMBER, which
-# raises the implied mass density with f_BH: 4.75e3 / 7.50e3 / 1.36e4 Msun/pc^3
-# at f_BH = 0.001 / 0.01 / 0.03 against an adopted 3e3.  The 1e4 figure assumed
-# <m> = 0.3, which is not the mean of the mass function this Monte Carlo draws
-# from (0.425 with no remnants).  We now renormalize per branch,
-# n_star = rho0 / <m(f_BH)>, so every branch reproduces the observed mass
-# density; the encounter rate Gamma ~ n_star falls correspondingly, by 1.42x on
-# the remnant-free baseline and 1.58 / 2.50 / 4.54x across the f_BH grid, and
-# the lifetimes rise by the same factors.  Adopting <m> = 0.3 instead returns
-# n_star = 1e4 and the pre-R9 numbers; the whole discrepancy is the <m>
-# convention, and it is stated here rather than buried in a comment.
+# The observable is rho0 ~ 1.7e3 Msun/pc^3 (Baumgardt GC database v4, log
+# rho_c = 3.23; 3e3 was used through 2026-11-21), not a number density.  Earlier
+# drafts fixed n_star = 1e4 pc^-3 and then added remnants at fixed total NUMBER,
+# which raises the implied mass density with f_BH: 4.75e3 / 7.50e3 / 1.36e4
+# Msun/pc^3 at f_BH = 0.001 / 0.01 / 0.03 against the adopted 1.7e3.  The 1e4
+# figure assumed <m> = 0.3 at rho0 = 3e3, and 0.3 is not the mean of the mass
+# function this Monte Carlo draws from (0.425 with no remnants).  We now
+# renormalize per branch, n_star = rho0 / <m(f_BH)>, so every branch reproduces
+# the observed mass density; relative to the fixed 1e4 the encounter rate
+# Gamma ~ n_star falls by 2.50x on the remnant-free baseline and 2.79 / 4.41 /
+# 8.01x across the f_BH grid at 1.7e3 (1.42x and 1.58 / 2.50 / 4.54x at the
+# earlier 3e3), and the lifetimes rise by the same factors.  The fixed-number
+# switch (mode="number") reproduces the pre-R9 numbers; the gap is the <m>
+# convention plus the density source, and both are stated here.
 
 def mean_mass(f_bh=None, m_bh=M_BH_PERT):
     """Number-weighted mean perturber mass in kg, per f_BH branch."""
@@ -106,7 +110,7 @@ def n_star(f_bh=None, m_bh=M_BH_PERT, mode="mass"):
         raise ValueError("mode must be 'mass' or 'number'")
     return RHO0 / mean_mass(f_bh, m_bh)
 
-N_STAR = n_star()      # remnant-free baseline, 7.06e3 pc^-3
+N_STAR = n_star()      # remnant-free baseline, 4.0e3 pc^-3 (7.06e3 at the earlier 3e3)
 
 # --- adiabatic suppression of impulsive kicks (referee M5 / R5-O2) --------------
 # For a bound orbit of semi-major axis a perturbed by a star passing at impact
