@@ -2,12 +2,13 @@
 Conventions pre-committed in 0xAlpha/results/R7-CALC-C1.md section 0.1.
 Gates G-1, G-2.  Output: paper/figs/fC_calc7_neutrino.json
 """
+import os
 import json, math
 
 YEAR = 3.15576e7
 T = 10.0 * YEAR
 SIZES = [100.0, 1000.0, 10000.0]
-L_ENV, L_A = 1e-7, 0.15 / YEAR
+L_ENV, L_A = 1e-7, 0.53 / YEAR
 P5 = 2.867e-7
 
 def p3(mu):
@@ -93,7 +94,7 @@ def main():
         "note": "p_det=1 for bursts lasting >= 100 s; fluence-limited case "
                 "scales as 1/p_det(fluence) with p_det set by the ARCA "
                 "effective-area integral (not in repo; flagged UNVERIFIABLE)."}
-    with open("paper/figs/fC_calc7_neutrino.json", "w") as f:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fC_calc7_neutrino.json"), "w") as f:
         json.dump(out, f, indent=1)
     print(json.dumps({"gates": out["gates"],
                       "n_total": n_tot,

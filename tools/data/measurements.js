@@ -6,7 +6,7 @@
   Curated data tables: CC0 1.0 Universal
   Author: The Omega Centauri Society (Tim Swanson)
   Schema version: 1.0
-  Last updated: 2026-08-30
+  Last updated: 2026-12-12
 
   This file is the single source of truth for IMBH mass measurements,
   globular cluster properties, and Omega Centauri pulsar timing data
@@ -477,8 +477,8 @@ window.OCS_MEASUREMENTS = {
   clusterParams: {
     OC_distance_pc: 5490,   // parsecs; oMEGACat VI (arXiv:2503.04903) kinematic distance 5494±61 pc; literature spread 5.24 (Soltis 2021 parallax) – 5.43 (Baumgardt & Vasiliev 2021)
     OC_sigma0_kms:  18.2,   // km/s; core velocity dispersion, van de Ven et al. 2006 (A&A 445:513)
-    OC_ne_cm3:      0.23,   // cm^-3; central ionized intracluster-medium density, oMEGACat VII (arXiv:2510.00330), method precedent Freire et al. 2001 (47 Tuc MSP dispersion)
-    OC_rho0_msun_pc3: 3.0e3,// M☉/pc^3; core mass density (Chandra study ApJ 697:224 / Baumgardt & Vasiliev 2021 compilation)
+    OC_ne_cm3:      0.23,   // cm^-3; adopted prior median from the 47 Tuc analogy (Abbate et al. 2018, 0.23 ± 0.05); the OC-specific oMEGACat VII value 1.94 cm^-3 is an upper limit and is not used
+    OC_rho0_msun_pc3: 1.7e3,// M☉/pc^3; core mass density (Baumgardt & Hilker catalogue, log rho_c = 3.23; BaumgardtGCdb2023)
     // Galactic orbit (faq.html#oc-fate). Gaia EDR3 orbit: Vasiliev & Baumgardt 2021 (MNRAS 505, 5978), Baumgardt GC database orbits_table.txt, NGC_5139 row
     OC_pmra_masyr:   -3.236, // ±0.011 mas/yr
     OC_pmdec_masyr:  -6.731, // ±0.011 mas/yr

@@ -24,7 +24,9 @@ Construction (every stipulation named):
   treatment in fig3_lnk.py.
 
   Likelihood.  The TRAPUM 2026 timing ceiling (Colom i Bernadich et al. 2026) is
-  M < 1e5 Msun at 90 per cent.  Translating a quoted one-sided confidence level
+  M < 8e4 Msun at 90 per cent (published version 2, A&A 715, A312).  The
+  version 1 e-print quoted 1e5 Msun; this script used that value until
+  2026-11-21.  Translating a quoted one-sided confidence level
   into a likelihood ratio requires an assumption; we take
   lambda_T = (1 - C)/C = 0.111 at C = 0.90, which reads the quoted confidence as
   posterior odds under an equal prior split across the boundary.  That is a
@@ -38,11 +40,12 @@ Construction (every stipulation named):
   direction, and doing so here would decide H_gas vs H_sub as a side effect.
   Only the TRAPUM upper limit enters.
 """
+import os
 import json
 import numpy as np
 
 SPINUP_FACTOR = 2.2024          # Sec. 5 footnote, own numerical integration
-M_CEIL = 1.0e5                  # Msun, TRAPUM 2026 timing ceiling
+M_CEIL = 8.0e4                  # Msun, TRAPUM 2026 published ceiling, v2
 M_FLOOR = 8.2e3                 # Msun, Haberle 2024 kinematic lower bound
 M_GAS_LO, M_GAS_HI = 1.0e4, 5.0e4   # Sec. 5.3 H_gas mass prior
 M_ENDPOINT = 5.0e4              # GP2025 merger-only endpoint, point reading
@@ -99,11 +102,11 @@ for prior in ("range", "point"):
     block["confidence_curve_w0.5"] = conf_curve
     out[prior] = block
 
-LNK_MIR = -0.474        # fig3_lnk.py, unchanged by anything in this script
+LNK_MIR = -0.472        # fig3_lnk.py, unchanged by anything in this script
 out["lnK_MIR_unchanged"] = LNK_MIR
 out["total_range_w0.5"] = LNK_MIR + out["range"]["w=0.5"]["lnK"]
 out["total_point_w0.5"] = LNK_MIR + out["point"]["w=0.5"]["lnK"]
 
-with open("fE_mass_channel.json", "w") as fh:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fE_mass_channel.json"), "w") as fh:
     json.dump(out, fh, indent=1)
 print(json.dumps(out, indent=1))

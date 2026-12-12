@@ -1,6 +1,7 @@
 """R7-CALC-C1 / C-CALC-2: commensal SETI duty cycle + EIRP ladder.
 Gate G-3.  Output: paper/figs/fC_calc7_eirp.json
 """
+import os
 import json, math
 
 D_KPC = 5.49
@@ -32,7 +33,7 @@ def main():
             "eta_vs_hi": 70.0 / avail["2yr_hi"]}
     out = {"_meta": {"script": "paper/figs/fC_calc7_eirp.py"},
            "gates": {"G3_incoh_70h_W": gate,
-                     "G3_printed": "~4e15 W (:241/:246)",
+                     "G3_printed": "~4e15 W (:260/:282)",
                      "G3_pass": 3.8e15 < gate < 4.2e15,
                      "G3_coh_70h_W": coh,
                      "G3_coh_printed": "~5e14 W",
@@ -40,8 +41,8 @@ def main():
            "available_commensal_2yr_h": avail,
            "implied_duty_cycle": duty,
            "ladder": rows,
-           "arecibo_ratio": gate / 2e13}
-    with open("paper/figs/fC_calc7_eirp.json", "w") as f:
+           "arecibo_ratio": gate / 1e13}
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fC_calc7_eirp.json"), "w") as f:
         json.dump(out, f, indent=1)
     print(json.dumps({"gates": out["gates"], "avail": avail,
                       "duty": duty, "ladder": rows}, indent=1))

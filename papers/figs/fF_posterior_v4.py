@@ -34,7 +34,7 @@ switchable so that its effect can be isolated:
 
   C. Wind floor (F-R9-03 = F-R8-05/-06).  The n_e >= 0.05 cm^-3 floor was
      read off a "1e3 giants" estimate that the shipped recount
-     (fF_calc7_windfloor.py) replaces with 8.4 giants and a no-removal
+     (fF_calc7_windfloor.py) replaces with 8.1 giants and a no-removal
      steady state of n_e = 0.030 cm^-3.  The old floor sits ABOVE that
      steady state, so it was a ceiling.  v0.4 runs the floor at 0.02, at the
      recount's own 0.030, and not at all.

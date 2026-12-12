@@ -10,6 +10,7 @@ Formalisms:
   (iii) NVSS-anchor scaling: 0.45 mJy at (45", 1.4 GHz) scaled as theta^2
 Frequency scaling: S_1.4 = S_nu (nu/1.4)^0.7 (alpha = -0.7).
 """
+import os
 import json, math
 
 Q = 23.6
@@ -65,7 +66,7 @@ def main():
                      "anchor_status": "FAILED - see report section 3.3; formalism spread spans 0.02-70 uJy at 6 arcsec"},
            "bands": rows,
            "printed_claim": "~1-2 uJy beam^-1 at ~6 arcsec, L band (:252)"}
-    with open("paper/figs/fC_calc7_confusion.json", "w") as f:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fC_calc7_confusion.json"), "w") as f:
         json.dump(out, f, indent=1)
     print(json.dumps({"gates": out["gates"], "bands": rows}, indent=1))
 

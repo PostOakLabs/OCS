@@ -11,6 +11,7 @@ JWST/MIRI (warm, inner), WISE W3/W4 + Spitzer/MIPS 24 um (cool, mid), and
 Spitzer/MIPS 70 um (cold, outer) with limits degraded for confusion/crowding
 in the omega Cen core (limits from common.L_lim_mir).
 """
+import os
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -34,7 +35,7 @@ ax.set_xscale("log"); ax.set_yscale("log")
 ax.contourf(PP, LK, (PP * LK > L_LIM / LSUN).astype(int),
             levels=[0.5, 1.5], colors=["#c65b5b"], alpha=0.35)
 ax.plot(P, np.clip((L_LIM / LSUN) / P, 1e-6, 1), color="#c65b5b", lw=1.5)
-ax.text(2e7, 1.5e-2, "excluded by JWST waste heat\n(warm swarm, $r\\lesssim$ 3 AU)",
+ax.text(2e7, 1.5e-2, "excluded by JWST waste heat\n(warm swarm)",
         fontsize=7.5, color="#8a3030", ha="center")
 
 ax.axhspan(1e-6, LEAK_FLOOR, facecolor="none", edgecolor="0.75", hatch="//", lw=0.0, alpha=0.7)
@@ -98,5 +99,5 @@ ax2.set_xlim(2e-2, 4e3); ax2.set_ylim(1e-2, 1e7)
 ax2.set_title("(b)  temperature-resolved plane", fontsize=9)
 
 fig.tight_layout()
-fig.savefig("fig2_constraint_plane.pdf"); fig.savefig("fig2_constraint_plane.png", dpi=110)
+fig.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig2_constraint_plane.pdf")); fig.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig2_constraint_plane.png"), dpi=110)
 print("P_fuel_Lsun", P_FUEL, "L_edd_Lsun", L_EDD / LSUN)

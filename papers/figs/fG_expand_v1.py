@@ -4,7 +4,9 @@ Nothing here changes any v1.1 number.  The analysis of record remains
 paper/g/analysis/run_g.py (seed 20260814); this script imports its three modules
 as libraries, rebuilds the pipeline state in the same order with the same inputs,
 and asserts the reproduced frame offset, membership sums, MSP-like counts and
-residual against analysis/results_omega_cen.json before computing anything new.
+residual against the active registration's results file before computing anything new
+(analysis/results_omega_cen_5anchor.json under run_g.DEFAULT_ANCHOR_SET = "five",
+the registration of record; analysis/results_omega_cen.json under "six").
 
 New content is of four kinds.  G-1, G-2, G-3 and G-5 are pictures of numbers the
 v1.1 run already produced.  G-4 is a ranking of the existing 39-source MSP-like
@@ -40,7 +42,9 @@ import crossmatch as X        # noqa: E402
 import residual as R          # noqa: E402
 import run_g as G             # noqa: E402
 
-RESULTS = os.path.join(GDIR, "analysis", "results_omega_cen.json")
+RESULTS_NAME = ("results_omega_cen_5anchor.json" if G.DEFAULT_ANCHOR_SET == "five"
+                else "results_omega_cen.json")
+RESULTS = os.path.join(GDIR, "analysis", RESULTS_NAME)
 CONTROL = os.path.join(GDIR, "analysis", "results_control_47tuc.json")
 
 # ---------------------------------------------------------------------------
@@ -53,7 +57,7 @@ EROSITA_HEW_ARCSEC = 26.0    # Predehl+2021 A&A 647 A1, HEW averaged over the Fo
 
 
 def _w(name, obj):
-    with open(os.path.join(HERE, name), "w", encoding="utf-8") as fh:
+    with open(os.path.join(HERE, name), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(obj, fh, indent=1)
 
 
@@ -69,7 +73,8 @@ def rebuild():
     cat = X.load_omega_cen_catalogue()
     probes = X.load_omega_cen_probes()
     radii = [s["offset_rc"] * G.OMEGA_CEN_RC_ARCSEC for s in cat]
-    offset = X.estimate_frame_offset(cat, probes["tier1"], G.ZH_ANCHORS)
+    offset = X.estimate_frame_offset(cat, probes["tier1"],
+                                    G.ZH_ANCHOR_SETS[G.DEFAULT_ANCHOR_SET])
 
     xm1 = X.run_crossmatch(cat, probes["tier1"], G.OMEGA_CEN_CENTRE, "t1",
                            n_trials=G.N_TRIALS, seed=G.SEED, frame_offset=offset)
@@ -114,7 +119,7 @@ def rebuild():
     assert abs(got - pub_mem["sum_p_member"]) < 0.011, (got, pub_mem["sum_p_member"])
 
     print("[assert] v1.1 pipeline state reproduced: offset, membership, "
-          "MSP-like counts, aperture and background all match results_omega_cen.json")
+          "MSP-like counts, aperture and background all match " + RESULTS_NAME)
 
     return {
         "published": published, "cat": cat, "probes": probes, "radii": radii,
@@ -424,7 +429,9 @@ def g6_variability(S):
               for t in (1.5, 2.0, 3.0, 5.0, 10.0)]
 
     # eROSITA leg: depth and beam, both against the catalogue's own numbers.
-    flux_cgs = np.array([s["flux_total"] for s in S["cat_ap"] if s["flux_total"]])
+    # Merloni's limit is a 0.5-2 keV flux, so compare the catalogue's 0.5-2 keV soft
+    # flux (was flux_total, 0.5-6 keV, which gave 4 instead of 1; round-5 fix).
+    flux_cgs = np.array([s["flux_soft"] for s in S["cat_ap"] if s["flux_soft"]])
     n_above = int((flux_cgs * 1e-16 >= EROSITA_LIMIT_CGS).sum())
     ra = np.array([s["ra"] for s in S["cat_ap"]])
     dec = np.array([s["dec"] for s in S["cat_ap"]])

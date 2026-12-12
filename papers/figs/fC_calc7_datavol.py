@@ -1,6 +1,7 @@
 """R7-CALC-C1 / C-CALC-3b: spectrometer data volume.
 Gate G-5.  Output: paper/figs/fC_calc7_datavol.json
 """
+import os
 import json
 
 BW_HZ = 856e6          # MeerKAT L band 856-1712 MHz
@@ -33,7 +34,7 @@ def main():
                      "G5_pass2": 24.0 < vol_tb_hr(4.0, 2) < 25.5},
            "ladder": rows,
            "implied_bytes_per_ch_pol_at_printed": 0.7e12 / (CH_1HZ * 2 * 3600.0)}
-    with open("paper/figs/fC_calc7_datavol.json", "w") as f:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fC_calc7_datavol.json"), "w") as f:
         json.dump(out, f, indent=1)
     print(json.dumps({"gates": out["gates"],
                       "implied_B": out["implied_bytes_per_ch_pol_at_printed"],

@@ -26,6 +26,7 @@ order in which configurations are run.
 
 Outputs fig1_envelope.pdf + fig1_results.json (numbers quoted in the text).
 """
+import os
 import json
 import numpy as np
 import matplotlib
@@ -325,6 +326,11 @@ axB.loglog(b_AU, np.array(bound_fid["t_med"]), color="#9c3b3b", lw=2,
            label="bound-member diffusion, median")
 axB.loglog(b_AU, np.array(bound_fid["t_lo"]), color="#c46a3f", lw=1.4, ls="--",
            label="bound-member diffusion, 16th pct")
+# conditional on a bound black hole being drawn (R9-E-1 t_med_cond); added
+# 2026-11-21 because at rho0 = 1.7e3 presence stays below 16 per cent, so the
+# unconditional median and 16th percentile both sit at the cap
+axB.loglog(b_AU, np.array(bound_fid["t_med_cond"]), color="#5a1e1e", lw=1.4, ls=":",
+           label="bound-member diffusion, median given a bound BH")
 sec_line, = axB.loglog(sec_a[sec_window], np.array(secular["t_sec_yr"])[sec_window],
                         color="#c2185b", lw=1.6, ls="-.")
 if sec_window.any():
@@ -355,13 +361,12 @@ for x, lab in [(6 * RG / AU, r"$r_{\rm ISCO}$"),
                 color="0.25")
 
 for ax in (axA, axB):
-    ax.axhline(1e6, color="#b98a2e", ls="--", lw=1)
+    # (E v2.27) the unsourced 10^6 yr "passive-safety criterion" line is removed
     ax.axhline(1.2e10, color="0.6", ls="-", lw=0.8)
     ax.set_xlabel("structure semi-major axis  $a$  [AU]")
     ax.set_ylim(1e2, 5e10)
 axA.set_xlim(0.8 * A_MIN / AU, 5.5e3)
 axB.set_xlim(*AXB_XLIM)
-axA.text(2.2e-3, 1.3e6, "passive-safety criterion ($10^6$ yr)", fontsize=7.5, color="#7a5a1d")
 axA.text(2.2e-3, 1.5e10, "cluster age cap", fontsize=7.5, color="0.4")
 axA.set_ylabel("survival time against flybys  [yr]")
 axA.set_title("(a) unbound cluster field", fontsize=9)
@@ -381,7 +386,7 @@ axB.legend([sec_line], ["Kozai-Lidov cadence"], loc="upper right", fontsize=6.6,
            ncol=1, framealpha=0.92, title="maintenance cadence", title_fontsize=6.8)
 
 fig.tight_layout()
-fig.savefig("fig1_envelope.pdf"); fig.savefig("fig1_envelope.png", dpi=110)
+fig.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig1_envelope.pdf")); fig.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig1_envelope.png"), dpi=110)
 
 # numbers for the text: fiducial-case bins in the main arrays, full per-bin arrays
 # for every configuration (R5-V9: the JSON previously stored only the fiducial).
@@ -429,7 +434,7 @@ results["config_note"] = (
     "diagnostic-only comparison, D1.2.4). 'secular' is the Kozai-Lidov "
     "station-keeping cadence, D1.3, valid only over its GR/mass-quenched window. "
     "Grid starts at the 6 r_g ISCO.")
-with open("fig1_results.json", "w") as f:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig1_results.json"), "w") as f:
     json.dump(results, f, indent=1)
 print(json.dumps(summary, indent=1))
 

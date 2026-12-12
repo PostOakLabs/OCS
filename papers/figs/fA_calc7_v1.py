@@ -86,8 +86,9 @@ def gate_A2():
     LEdd_coeff = 4 * math.pi * G * m_p * c / sigma_T * Msun   # W per Msun of hole mass
     LEdd = LEdd_coeff * M_FID
     t_edd = ETA_REF * c ** 2 * Msun / LEdd / yr
-    # R9-A-1 (A-R9-08): anchor was 3e3 (the catalogued BV21 value quoted in
-    # Table 1); the King model this paper integrates has rho_c = 4.03e3, and
+    # R9-A-1 (A-R9-08): anchor was 3e3 (then quoted in Table 1 as the
+    # catalogued value and cited to BV21; the catalogue value is 1.7e3, Baumgardt
+    # GC db v4, log rho_c 3.23, since 2026-11-21); the King model this paper integrates has rho_c = 4.03e3, and
     # the prose at :231 uses 4e3. Flat-core M(<1pc) at 4e3 lands within 6%
     # of the profile's 1.58e4; at 3e3 it is 20% low.
     flat_M1 = (4 * math.pi / 3) * 4e3
@@ -345,7 +346,7 @@ for _ in range(60):
         hi = mid
 x_h = 0.5 * (lo + hi)
 rh_model_pc = x_h * rc_pc
-rh_harris_pc = RH_AMIN * PC_PER_AMIN * (D_KPC / 5.2)     # Harris angular value scaled to paper's distance
+rh_harris_pc = RH_AMIN * PC_PER_AMIN     # Harris angular value at the paper's distance (PC_PER_AMIN already carries D_KPC)
 
 MV_sun = 4.83
 LV = 10 ** (-0.4 * (-10.26 - MV_sun))                    # Lsun from paper's M_V,t = -10.26
@@ -363,7 +364,7 @@ print(f"log rho0,L(model)={log_rhol_model:.2f} vs Harris {LOG_RHO0_L}")
 profile_checks = {
     "conc_model": conc_model,
     "rh_model_pc": rh_model_pc, "rh_harris_scaled_pc": rh_harris_pc,
-    "rho_c_model": rho_c_true, "rho_c_paper_adopted": 3e3,
+    "rho_c_model": rho_c_true, "rho_c_paper_adopted": 1.7e3,
     "df_amplitude": df_amp,
     "log_rho0_L_model": log_rhol_model, "log_rho0_L_harris": LOG_RHO0_L,
     "ML_V_global": ML_global,
@@ -383,13 +384,13 @@ for r in radii:
 
 t_edd = gA2["t_edd_per_msun"]
 fuel_years = {r: prof_mass[r] * t_edd for r in radii}
-flat_M1 = (4 * math.pi / 3) * 3e3
+flat_M1 = (4 * math.pi / 3) * 1.7e3   # catalogue rho_c (Baumgardt GC db v4); was 3e3
 print(f"Eddington fuel years per Msun at eta=0.1, M=2e4: {t_edd:.0f} yr")
 
 dM = 24048.0
 dep_prof_2 = 100 * dM / prof_mass[2.0]
 dep_prof_10 = 100 * dM / prof_mass[10.0]
-dep_printed = dict(pct2=24.0, pct10=1.0)
+dep_printed = dict(pct2=21.9, pct10=1.27)
 dep_adj = dict(M2=gA1["inv_M2"], M10=gA1["inv_M10"], pct2=100 * dM / gA1["inv_M2"], pct10=100 * dM / gA1["inv_M10"])
 print(f"\ndelivered Phase-4 mass dM = {dM:.1f} Msun (= {(2.2024-1)*2e4:.1f})")
 print(f"profile reading: {dep_prof_2:.1f}% inside 2 pc, {dep_prof_10:.2f}% inside 10 pc")
@@ -403,7 +404,7 @@ check("G-A1b Table 5 vs King profile", max(abs(v) for v in tab5_dev.values()) < 
       "; ".join(f"{r:g} pc: {prof_mass[r]:.4g} vs printed {TAB5_PRINTED[r]:.2g} "
                 f"({100*tab5_dev[r]:+.1f}%)" for r in radii))
 check("G-A1b depletion vs :645", abs(dep_prof_2 / 22.5 - 1) < 2e-3 and abs(dep_prof_10 / 1.29 - 1) < 5e-3,
-      f"{dep_prof_2:.2f}% inside 2 pc (printed 22.5), {dep_prof_10:.3f}% inside 10 pc (printed 1.29)")
+      f"{dep_prof_2:.2f}% inside 2 pc (previously printed 22.5), {dep_prof_10:.3f}% inside 10 pc (previously printed 1.29)")
 
 # --- growth-aware Eddington durations for Table 5 (A-R8-01) -------------
 # The printed column is fuel mass expressed in Eddington-years at FIXED
@@ -466,7 +467,7 @@ t_S2 = c ** 2 * (int_eta_dlnm * Mi * Msun) / LEdd(Mi) / yr
 n_stars_spinup = dM / MEAN_STAR
 rate = n_stars_spinup / t_S1
 t_S1_growth = ETA_REF * c ** 2 * Mi * Msun / LEdd(Mi) * math.log(growth) / yr
-print(f"S1 (reproduction branch, eta=0.1 at mean mass {mean_M:.3e}): t = {t_S1:.3e} yr  (paper prints ~3.5e7)")
+print(f"S1 (reproduction branch, eta=0.1 at mean mass {mean_M:.3e}): t = {t_S1:.3e} yr  (paper prints 4.2-6.6e7 yr, A:710)")
 print(f"S1g (growth-aware, eta=0.1, t_S ln(Mf/Mi)):                  t = {t_S1_growth:.3e} yr")
 print(f"S2 (strict branch, geodesic track, a*=0.998 reached at m={m_cap if m_cap else ms_track[-1]:.5f}): "
       f"int eta dlnm = {int_eta_dlnm:.5f}; t = {t_S2:.4e} yr  ({t_S2/t_S1:.2f}x S1)")
@@ -495,7 +496,7 @@ print(f"track end a*={a_end:.4f}")
 print(f"delivered rest mass = {m_rest_delivered:.4e} Msun vs hole increment "
       f"{dM:.4e} Msun (ratio {m_rest_delivered/dM:.3f}); "
       f"{m_rest_delivered/MEAN_STAR:.3e} stars at 0.43 Msun")
-print(f"star cost: {n_stars_spinup:.3e} @0.43 (printed 1e4-5); rate {rate:.2e}/yr (printed 3e-4 - 3e-3)")
+print(f"star cost: {n_stars_spinup:.3e} @0.43 (printed 1e4-5); rate {rate:.2e}/yr (printed 1-2e-3 stars/yr, A:710)")
 
 # ---------------------------------------------------------------- Phase-4 tug pricing rescale (A-M3 rider, :476)
 print("\n--- :476 delta-v pricing rescale (linear in consumed mass) ---")

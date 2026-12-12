@@ -3,6 +3,7 @@ Anchor of record: paper/figs/miri_sensitivity.json (JDox ETC 6.0, S/N=10,
 10 ks, low background).  Gates G-6, G-7.  Output: fC_calc7_miri.json
 NIRCam depths are quoted as printed only (panel P-1: not touched).
 """
+import os
 import json, math
 
 D_CM = 5.49 * 3.085677581e21
@@ -57,7 +58,7 @@ def main():
                      "G6_F770W_printed": 70.0,
                      "G6_pass": abs(rescale(0.25) * 1e3 - 70.0) / 70.0 < 0.15,
                      "G7_F444W_10nJy_nuLn": nuLn_of_fnu_jy(1e-8, nu_of(4.44)),
-                     "G7_printed": "2.5e28 (:219)",
+                     "G7_printed": "2.4e28 (:244)",
                      "G7_pass": 2.3e28 < nuLn_of_fnu_jy(1e-8, nu_of(4.44)) < 2.7e28},
            "filters": rows,
            "variability_floor_F1000W": {
@@ -72,7 +73,7 @@ def main():
                "printed_ratio_range": "1e-13 - 1e-12 (:215)",
                "archival_ratio": 1e-9,
                "bol_gain_vs_archival": [1e-9 / bol_deliv_hi, 1e-9 / bol_deliv_lo]}}
-    with open("paper/figs/fC_calc7_miri.json", "w") as f:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fC_calc7_miri.json"), "w") as f:
         json.dump(out, f, indent=1)
     print(json.dumps({"gates": out["gates"], "filters": rows,
                       "var": out["variability_floor_F1000W"],

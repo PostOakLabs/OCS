@@ -9,7 +9,7 @@ epistemic register of Section 1.1 (Claims):
   red    = falsification framework (Section 6, T1-T6, decision tree Fig. 7)
 
 Every quantitative anchor is transcribed from the paper's own text:
-  P2  accretion 5.7-30 per cent (42 formal) vs fusion   (Sec. 4.1, Eq. 1)
+  P2  accretion 5.7-32 per cent (42 formal) vs fusion   (Sec. 4.1, Eq. 1)
       entropy sink 10^3-10^7 realized (0.05 thermal)    (Sec. 4.2, Fig. 5)
       storage ~10^86 bits at 2e4 Msun                   (Sec. 4.3 / abstract)
   Sel.  omega Cen: 4e6 Msun, 12.08 Gyr, 5.49 kpc, rho_c 4.0e3 Msun/pc^3
@@ -86,7 +86,7 @@ box(xs[0], ROW_Y, BOX_W, BOX_H, *C["green"],
     "computation is the\nuniversal currency")
 box(xs[1], ROW_Y, BOX_W, BOX_H, *C["blue"],
     "P2  Thermo.\ngradient",
-    "accretion 5.7\u201330%\nvs fusion 0.7%\nsink $10^{3}$\u2013$10^{7}$ realized\nstorage $10^{86}$ bits")
+    "accretion 5.7\u201332%\nvs fusion 0.7%\nsink $10^{3}$\u2013$10^{7}$ realized\nstorage $10^{86}$ bits")
 box(xs[2], ROW_Y, BOX_W, BOX_H, *C["green"],
     "P3  Quiet\nmigration",
     "electromagnetic\nquietness is a\nselection effect")
