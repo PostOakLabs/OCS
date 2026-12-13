@@ -237,7 +237,7 @@ window.OCS_MEASUREMENTS = {
         limitType: "lower",
         reference: "Häberle et al. 2024",
         doi: "10.1038/s41586-024-07511-z",
-        note: "Disputed by Bañares 2025 (3σ <6,000 M☉) and Chen 2025 (JWST accretion). Active tension in the literature. Whitaker 2026 (oMEGACat BH-2, see stellarBH[]) confirms the first member of the predicted ~10⁴ stellar-mass BH population — direct support for the extended-central-mass alternative."
+        note: "Disputed by Bañares 2025 (3σ <6,000 M☉) and Chen 2026 (JWST accretion). Active tension in the literature. Whitaker 2026 (oMEGACat BH-2, see stellarBH[]) confirms the first member of the predicted ~10⁴ stellar-mass BH population — direct support for the extended-central-mass alternative."
       }
     },
     {
