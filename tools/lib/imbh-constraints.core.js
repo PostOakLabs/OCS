@@ -78,7 +78,7 @@
   //                       earlier detection by the same group it superseded.)
   //   parameterDependent  the limit is a curve, not a scalar; it is only
   //                       realized once the caller supplies the nuisance
-  //                       parameters. (Chen 2025 JWST: depends on ADAF
+  //                       parameters. (Chen 2026 JWST: depends on ADAF
   //                       radiative efficiency ε and ambient density ρ∞.)
   var LIMIT_TYPES = ['detection', 'upper', 'lower', 'noEvidence', 'parameterDependent'];
 
@@ -146,7 +146,7 @@
   }
 
   // ---------------------------------------------------------------------
-  // Parameter-dependent limit: JWST accretion (Chen et al. 2025,
+  // Parameter-dependent limit: JWST accretion (Chen et al. 2026,
   // arXiv:2511.20945)
   // ---------------------------------------------------------------------
   //   L_predicted = ε · Ṁ_Bondi · c²        with  Ṁ_Bondi = 4π G² M² ρ∞ / c_s³

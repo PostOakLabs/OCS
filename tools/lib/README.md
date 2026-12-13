@@ -72,7 +72,7 @@ differently:
 | `upper` | `hi` | M < value at the quoted significance. |
 | `lower` | `lo` | M > value. |
 | `noEvidence` | neither | Consistent with zero — distinct from a numerical upper limit, and carries no number to bound with. Baumgardt 2017 is the type case. |
-| `parameterDependent` | `hi` | The limit is a curve. It is realized only when the caller supplies the parameters (Chen 2025 JWST: ADAF efficiency ε and ambient density ρ∞). |
+| `parameterDependent` | `hi` | The limit is a curve. It is realized only when the caller supplies the parameters (Chen 2026 JWST: ADAF efficiency ε and ambient density ρ∞). |
 
 Validate before trusting a set. Validation is pure and reports every problem at once
 rather than throwing on the first:
