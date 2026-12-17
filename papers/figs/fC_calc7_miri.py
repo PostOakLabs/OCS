@@ -64,13 +64,17 @@ def main():
            "variability_floor_F1000W": {
                "per_epoch_sigma_nJy": per_epoch_sig,
                "two_epoch_sigma_diff_nJy": sig_diff,
-               "printed_floor_uJy": 0.5,
+               "printed_floor_uJy": [3.5, 2.4],
+               "printed_floor_note": ("C:247: 3-sigma two-epoch floors at 20 and 30 per cent "
+                                      "amplitude for the printed 500 nJy (3 sigma) post-crowding "
+                                      "F1000W depth; floor_3sig_20pct_nJy uses the anchor-rescaled "
+                                      "post_crowding_3x_nJy depth; 0.5 uJy was the withdrawn v2.6 value"),
                "floor_3sig_20pct_nJy": floor_3s_20pct,
                "printed_floor_x_low": floor_3s_20pct / 500.0},
            "bolometric": {
                "L_Edd_2e4": led_2e4,
                "deliv_ratio_range": [bol_deliv_lo, bol_deliv_hi],
-               "printed_ratio_range": "1e-13 - 1e-12 (:215)",
+               "printed_ratio_range": "4e-14 - 4e-13 (C:211, C:245)",
                "archival_ratio": 1e-9,
                "bol_gain_vs_archival": [1e-9 / bol_deliv_hi, 1e-9 / bol_deliv_lo]}}
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fC_calc7_miri.json"), "w") as f:

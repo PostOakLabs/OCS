@@ -5,7 +5,11 @@
 % Tim Swanson -- The Omega Centauri Society / Post Oak Labs
 % Build: pdflatex axi-note && bibtex axi-note && pdflatex x2
 % BUILDER DRAFT (WU OCS-AXI-NOTE-1). Version line owned by the editorial
-% session; \date block now reads "Draft v0.13 (last revised 2026-12-12)".
+% session; \date block now reads "Draft v0.14 (last revised 2026-12-17)".
+% 2026-12-17 (round 24, v0.14): the v0.9 erratum is extended with Paper H's
+%   current systematics-to-statistics ratios (ten to seventy, four to sixty-two;
+%   D1475), and Sec. X-G-f states that the 16-configuration profile-leg match is
+%   a diagnostic against the flagd fit, not the gate reference (D1427).
 % 2026-12-12 (round 22, v0.13): tab:switch caption gives the s_edge_mass range as
 %   6.3e-59 to 9.8e-50 across the 36 readings (was 1e-52 to 1e-57; D1328);
 %   Data availability section added (batch 80 (4)) with the software cites.
@@ -63,7 +67,7 @@
 \author{Tim Swanson\\[2pt]
 \small The Omega Centauri Society / Post Oak Labs\\
 \small \texttt{tim@postoaklabs.com}}
-\date{September 2026 \\[4pt] \small Draft v0.13 (last revised 2026-12-12) --- methods note for the AXI campaign;\\ \small companion to the mass-tension paper (Paper H); prepared for omegacentauri.me}
+\date{September 2026 \\[4pt] \small Draft v0.14 (last revised 2026-12-17) --- methods note for the AXI campaign;\\ \small companion to the mass-tension paper (Paper H); prepared for omegacentauri.me}
 
 \begin{document}
 \maketitle
@@ -96,7 +100,7 @@ This campaign improves the visible model and may open the inner bins. The outer 
 
 The boundary comes from a radius-resolved terminality ruling on Paper H's profile leg. Beyond about $50\as$ the systematics budget runs 10 to 40 times the statistical errors, and those radii carry less than $10^{-3}$ of the dark component's enclosed-mass signal, so the bins that dominate the leg carry no verdict signal. Per the terminality ruling, a better error model does not create signal the geometry does not put there.
 
-\paragraph{Erratum (2026-11-25, v0.9).} The paragraph above is the frozen v0.8 text and is kept as registered, but its clause that the radii beyond about $50\as$ carry less than $10^{-3}$ of the dark component's enclosed-mass signal is withdrawn. Paper H has since recomputed that fraction \citep{Swanson2026Tension}: at $100\as$ the dark fraction of the enclosed mass runs from 0.0073 at the lowest corner of its prior grid to 0.624 at the extended solution, so the outer bins do carry substantial signal for the extended hypothesis. Paper H's current ground for the terminality of those bins is that the signal is buried under a component-differential systematic residual that no radial error model can separate from it. The scope boundary at about $50\as$, the 10-to-40 ratio of systematics budget to statistical error and every campaign outcome in this note are unchanged.
+\paragraph{Erratum (2026-11-25, v0.9; extended 2026-12-17, v0.14).} The paragraph above is the frozen v0.8 text and is kept as registered, but its clause that the radii beyond about $50\as$ carry less than $10^{-3}$ of the dark component's enclosed-mass signal is withdrawn. Paper H has since recomputed that fraction \citep{Swanson2026Tension}: at $100\as$ the dark fraction of the enclosed mass runs from 0.0073 at the lowest corner of its prior grid to 0.624 at the extended solution, so the outer bins do carry substantial signal for the extended hypothesis. Paper H's current ground for the terminality of those bins is that the signal is buried under a component-differential systematic residual that no radial error model can separate from it. Paper H's current ratio of systematics budget to statistical error is ten to seventy in the best-measured bins and four to sixty-two across the verdict-dominant bins, replacing the 10-to-40 stated above. The scope boundary at about $50\as$ and every campaign outcome in this note are unchanged.
 
 The boundary permits, narrowly: the inner bins ($\lesssim 10\as$), where signal-to-systematics is of order unity, are marginal rather than terminal, and a campaign that closed the component-differential residual there might make them usable. That route runs through decision criterion~5 of the plan and needs its own ratified amendment to Paper H's pre-registration. It forbids, by pre-commitment: no re-scoring of Paper H's criteria 2, 3 or 4 from this campaign's output, no restoration of the profile leg to the configuration that Paper H's own misspecification gate dropped, and no relaxation of Paper H's standing embargo list. This note makes no statement of any kind about the cluster's dark component, and it quotes no dark-component posterior.
 
@@ -149,7 +153,7 @@ The \dD{} knot prior is Normal$(0, 0.5\ {\rm km\,s^{-1}})$, derived before any f
 \subsection{The pre-real-data reproduction check: PASS}
 \label{sec:gates-f}
 
-Against the artifact the gate originally named, the check failed: log-evidence moved by 0.065 to 0.291 nats in all 16 configurations. The traced cause is not M1. The profile leg is the only object M1 changes, and the M1 profile-leg likelihood cube reproduces the reference exactly in all 16 configurations, with the whole discrepancy sitting in the acceleration leg, which the campaign does not touch, and accounted for by a reconciliation of the two pulsar spatial distributions committed one day after the reference was recorded \citep{AXIGatesReport2026}. No code in the repository could reproduce the superseded kernel, so the gate as written tested a property of its reference. The reproduction-reference amendment repointed it to the same driver re-executed under the reconciled kernel, against which the same run reproduces every scalar, every posterior array, every log-likelihood cube, all 288 prior cells and the gate record. No code and no number changed between the failure and the pass.
+Against the artifact the gate originally named, the check failed: log-evidence moved by 0.065 to 0.291 nats in all 16 configurations. The traced cause is not M1. The profile leg is the only object M1 changes, and the M1 profile-leg likelihood cube reproduces the reference exactly in all 16 configurations, with the whole discrepancy sitting in the acceleration leg, which the campaign does not touch, and accounted for by a reconciliation of the two pulsar spatial distributions committed one day after the reference was recorded \citep{AXIGatesReport2026}. The record of that 16-configuration profile-leg match, \texttt{xgf\_comparison\_flagd.json}, is a diagnostic comparison against the \texttt{flagd} fit, which is not the X-G-f gate reference. No code in the repository could reproduce the superseded kernel, so the gate as written tested a property of its reference. The reproduction-reference amendment repointed it to the same driver re-executed under the reconciled kernel, against which the same run reproduces every scalar, every posterior array, every log-likelihood cube, all 288 prior cells and the gate record. No code and no number changed between the failure and the pass.
 
 \subsection{Injection and recovery: FAIL, with a calibrated region}
 \label{sec:gates-a}

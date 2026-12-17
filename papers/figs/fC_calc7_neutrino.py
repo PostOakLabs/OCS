@@ -59,7 +59,7 @@ def main():
         "G1_p3_mu1e-4": {"exact": g1, "leading": p3_lead(mu_1e3),
                          "printed": "~2e-13 (:399)",
                          "pass": 1.5e-13 < g1 < 2.5e-13},
-        "G2_posttrials_1e3s_x_totalN": {"value": g2, "printed": "5e-7 (:401)",
+        "G2_posttrials_1e3s_x_totalN": {"value": g2, "printed": "5e-7 action boundary (C:512); 5.3e-7 is the withdrawn v2.6 pairing",
                                         "pass": 4e-7 < g2 < 7e-7}}
     # false-alarm table
     table = []
