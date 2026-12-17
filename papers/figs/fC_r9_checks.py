@@ -365,6 +365,7 @@ out["C-R8-07_Neff"] = {"n_with_solution": len(timed), "n_total": len(psr),
                        "n_no_solution": len(NO_SOLUTION),
                        "n_single_epoch": len(SINGLE_EPOCH),
                        "printed": 9.8,
+                       "printed_status": "withdrawn: a Draft v2.6 value, listed in the C v3.3 revision record",
                        "Neff_baseline_only": neff,
                        "Neff_legacy_period_weight": neff_P,
                        "ensemble_coefficient_1_over_sqrt_Neff": 1.0 / math.sqrt(neff),
@@ -391,6 +392,8 @@ for nbytes, tag in ((4, "float32"), (2, "int16"), (1, "int8")):
 bits_per_sample = 0.7e12 / 3600.0 * 8.0 / (BW_HZ / CHAN_HZ * POL)
 out["C-R9-09_datarate"] = {
     "printed_TB_per_hr": 0.7,
+    "printed_pointer": ("0.7 TB/hr is not printed in the current text; C:701 prints "
+                        "~100 TB yr^-1 (0.7 TB/hr x 130 h/yr = 91 TB/yr, fC_calc7_datavol.py)"),
     "bits_per_spectral_sample_implied": bits_per_sample,
     "ladder_TB_per_hr": rate_rows,
     "note": "0.7 TB/hr requires stated averaging, not raw 1-s dumps"}

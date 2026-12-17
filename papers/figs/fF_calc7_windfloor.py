@@ -1,4 +1,4 @@
-﻿"""R7-CALC-GAXIF / F-CALC-2: wind-floor giant recount + Appendix A exchange rate.
+"""R7-CALC-GAXIF / F-CALC-2: wind-floor giant recount + Appendix A exchange rate.
 Pre-committed spec: section 0.5.  Output: paper/figs/fF_calc7_windfloor.json
 """
 import json, math, os

@@ -1,4 +1,4 @@
-﻿"""R7-CALC-C2D / D-CALC-1: residence-survival propagation for Paper D.
+"""R7-CALC-C2D / D-CALC-1: residence-survival propagation for Paper D.
 
 Pre-committed spec: 0xAlpha/results/R7-CALC-C2D.md section 0.2.
 Closed form; no Monte Carlo.  Output: paper/figs/fD_calc7_residence.json

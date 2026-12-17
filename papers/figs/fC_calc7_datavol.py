@@ -27,7 +27,7 @@ def main():
     out = {"_meta": {"script": "paper/figs/fC_calc7_datavol.py",
                      "channels_1Hz": CH_1HZ, "hrs_yr": HRS_YR},
            "gates": {"G5_internal_consistency_TB_yr": printed_yr,
-                     "G5_printed": "~90 TB/yr (:534)",
+                     "G5_printed": "~100 TB/yr (C:701)",
                      "G5_pass": 89.0 < printed_yr < 92.0,
                      "G5_verify2_float32_2pol_TB_hr": vol_tb_hr(4.0, 2),
                      "G5_verify2_claim": "~24.7 TB/hr (~35x)",
