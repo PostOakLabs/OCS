@@ -325,7 +325,7 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
 
       <h3>Why the chart's pulsars sit so far below the published bounds</h3>
       <p>The formula above is the formal sensitivity for an idealised, isolated pulsar with the intrinsic spin-down rate <em>independently known</em>. In practice, a constant line-of-sight acceleration produces a constant <code>ΔP/P</code> shift that is mathematically degenerate with intrinsic pulsar spin-down — the standard timing fit absorbs it, leaving the IMBH signature in higher-order terms (jerk, snap) that are much smaller. Real OC pulsar timing also has to contend with: the cluster's mean gravitational potential (which produces an acceleration of order GM_cluster/r_h² independent of any IMBH), binary orbital motion (for the majority of MSPs), interstellar dispersion variations, and confusion from other accelerating masses.</p>
-      <p>The practical consequence is that published combined bounds — Bañares et al. 2025's 6,000 M☉ (3σ) and TRAPUM 2026's 10⁵ M☉ (90% CL) — are <strong>weaker than per-pulsar formal sensitivities by factors of order 100–1000</strong>. The gap on this chart between the purple pulsar dots and the amber published-bound lines IS that systematics penalty. Closing it requires multi-pulsar joint analyses with kinematic priors on the cluster potential, which is what the published papers do.</p>
+      <p>The practical consequence is that published combined bounds — Bañares et al. 2025's 6,000 M☉ (3σ) and TRAPUM 2026's 8 × 10⁴ M☉ (90% CL) — are <strong>weaker than per-pulsar formal sensitivities by factors of order 100–1000</strong>. The gap on this chart between the purple pulsar dots and the amber published-bound lines IS that systematics penalty. Closing it requires multi-pulsar joint analyses with kinematic priors on the cluster potential, which is what the published papers do.</p>
 
       <h3>How to read the chart</h3>
       <p>The teal curve is M_min(r) at your current σ_t and T sliders. The purple dots are real OC pulsars at their <em>own</em> measured σ_t (from the discovery papers) and your T slider value. Where a pulsar's dot lies on the chart is its individual sensitivity; the most sensitive pulsar (lowest-y point) sets the de-facto upper limit at its r. The horizontal amber dashed lines are the published combined upper limits — the tightest ones come from joint analyses that exploit multiple pulsars and cluster-kinematics priors simultaneously.</p>
@@ -370,7 +370,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 // Published combined upper limits
 const PUBLISHED = [
   { name: 'Bañares 2025 (3σ)', value: OCS_BANARES, color: 'var(--amber-bright)' },
-  { name: 'TRAPUM 2026 (90% CL)', value: 1e5, color: 'var(--amber-mid)' }
+  { name: 'TRAPUM 2026 (90% CL)', value: 8e4, color: 'var(--amber-mid)' }
 ];
 
 function supDigits(n){const m={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','.':'·'};return String(n).split('').map(c=>m[c]||c).join('')}
@@ -511,7 +511,7 @@ function renderOutputs() {
   let ctx;
   if (m_min < 1000) ctx = 'extraordinarily tight — would resolve any IMBH if other systematics could be controlled';
   else if (m_min < 6000) ctx = 'tighter than Bañares 2025 (6,000 M☉) — this pulsar would be load-bearing in a published constraint';
-  else if (m_min < 1e5) ctx = 'between Bañares and TRAPUM bounds — informative but not the tightest';
+  else if (m_min < 8e4) ctx = 'between Bañares and TRAPUM bounds — informative but not the tightest';
   else ctx = 'weaker than current published bounds — wouldn\'t move the needle';
   document.getElementById('mmin-ctx').textContent = ctx;
 }
