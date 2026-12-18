@@ -47,6 +47,8 @@ function Pandoc(doc)
       meta.title = pandoc.MetaInlines(b.content)
     elseif state == 'start' and b.t == 'Para' and paras == 0 then
       meta.authorline = pandoc.MetaInlines(b.content); paras = 1
+    elseif state == 'start' and b.t == 'Para' and paras == 1 and pandoc.utils.stringify(b.content):sub(1, 4) == 'DOI:' then
+      meta.doi = pandoc.MetaInlines(b.content); paras = 2
     elseif b.t == 'Header' and b.level == 2 and pandoc.utils.stringify(b.content) == 'Abstract' then
       state = 'abstract'
     elseif state == 'abstract' and b.t ~= 'Header' then
