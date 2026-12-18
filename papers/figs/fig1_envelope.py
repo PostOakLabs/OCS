@@ -18,9 +18,10 @@ Referee-5 update (2026-07-30), three changes:
     5 r_g, where circular orbits do not exist and v_orb = 0.44 c;
   * the perturber BH mass is 31 Msun (Gonzalez Prieto et al. 2025) not 10 Msun;
   * an adiabatically-corrected curve is produced alongside the impulsive one.
-    The impulsive curves remain the quoted conservative floor; the corrected
-    curve is the physical estimate and shows that unbound cluster stars are
-    decoupled from every orbit in the envelope.
+    The impulsive curves remain the quoted conservative floor.
+  Valency C W2 (2026-12-18): the corrected curve now evaluates x at the focused
+    pericentre speed; x ~ 0.7 at b ~ a at every radius, so unbound stars are
+    only partly suppressed (A(0.7) ~ 0.37), not adiabatically decoupled.
 Each configuration is now independently seeded, so results do not depend on the
 order in which configurations are run.
 
@@ -76,17 +77,22 @@ def total_rate(a, n_star_tot=None):
     b_max = B_MAX_FACTOR * a
     return n_star_tot * np.pi * b_max**2 * V_REL * (1 + 2 * GM / (b_max * V_REL**2))
 
-def run_mc(masses, weights, adiabatic=False, seed=SEED, n_star_tot=None):
+def run_mc(masses, weights, adiabatic=False, seed=SEED, n_star_tot=None,
+           focused_kick=False):
     """Run the full radius grid for one mass function; return per-bin results.
 
     adiabatic=False reproduces the conservative impulsive estimate quoted in the
     text.  adiabatic=True applies the Gnedin & Ostriker (1999) correction
     A(x) = (1 + x^2)^{-5/2} per encounter, with x = (b/a)(v_orb/v), which is the
     physical estimate for encounters whose duration exceeds the orbital period.
+    focused_kick=True (diagnostic only, Valency C W2) also evaluates the kick
+    amplitude at the focused pericentre speed v_p instead of v_inf, the
+    consistent focused-speed treatment; it brackets the kernel run from above.
     """
     rng = np.random.default_rng(seed)
     out = {"a_AU": [], "t_med": [], "t_lo": [], "t_hi": [],
-           "p_dis": [], "kick_var": [], "rate_per_yr": [], "x_ad_pen": []}
+           "p_dis": [], "kick_var": [], "rate_per_yr": [], "x_ad_pen": [],
+           "x_ad_pen_focused": []}
     for a in a_grid:
         b, m, v = sample_encounters(rng, a, N_ENC_SAMPLE, masses, weights)
         lam = total_rate(a, n_star_tot)                      # encounters / s
@@ -94,8 +100,18 @@ def run_mc(masses, weights, adiabatic=False, seed=SEED, n_star_tot=None):
         geom = np.minimum(1.0, (a / b) ** 2)
         delta = 2 * (m / M_BH) * geom * (v_orb(a) / v)
         d2 = delta ** 2
-        # adiabatic parameter x = omega_orb * tau_enc = (b/a)(v_orb/v)
-        x_ad = (b / a) * (v_orb(a) / v)
+        # adiabatic parameter x = omega_orb * tau_enc = (b/a)(v_orb/v_p).
+        # b is the focused pericentre distance (the sampling above inverts the
+        # focused cross-section), so the encounter speed at the swarm element is
+        # the pericentre speed v_p = sqrt(v^2 + 2GM/b), not v_inf.  Valency C W2
+        # (2026-12-18): earlier versions used v = v_inf here, which overstated x
+        # by v_p/v_inf (~20x at b ~ a).  The impulsive kick (delta, above) keeps
+        # v_inf, which overstates it and leaves the quoted impulsive floor
+        # conservative; only the adiabatic-corrected curve changes.
+        v_p = np.sqrt(v ** 2 + 2 * GM / b)
+        x_ad = (b / a) * (v_orb(a) / v_p)
+        if focused_kick:
+            d2 = d2 * (v / v_p) ** 2
         if adiabatic:
             d2 = d2 * adiabatic_factor(x_ad)
         mu, sd = np.mean(d2), np.std(d2)
@@ -120,7 +136,9 @@ def run_mc(masses, weights, adiabatic=False, seed=SEED, n_star_tot=None):
         out["p_dis"].append(float(p_dis))
         out["kick_var"].append(float(mu))
         out["rate_per_yr"].append(float(lam * YR))
-        out["x_ad_pen"].append(float(v_orb(a) / V_REL))      # x at b = a, v = v_rel
+        out["x_ad_pen"].append(float(v_orb(a) / V_REL))      # legacy: x at b = a, v = v_rel (unfocused)
+        out["x_ad_pen_focused"].append(                       # x at b = a, v = v_p (focused)
+            float(v_orb(a) / np.sqrt(V_REL ** 2 + 2 * v_orb(a) ** 2)))
     return out
 
 SQRT2 = np.sqrt(2.0)
@@ -268,8 +286,11 @@ configs[f"fbh_{F_BH_FID:g}_m10"] = (m10, w10, False,
 # physical (adiabatically corrected) run at the fiducial mass function
 mf, wf = remnant_mf(F_BH_FID)
 configs[f"fbh_{F_BH_FID:g}_adiabatic"] = (mf, wf, True, n_star(F_BH_FID))
+# Valency C W2 diagnostic (not plotted): kernel AND kick at the focused speed
+configs[f"fbh_{F_BH_FID:g}_adiabatic_focusedkick"] = (mf, wf, True, n_star(F_BH_FID))
 
-all_res = {name: run_mc(m, w, adiabatic=ad, seed=SEED + 17 * i, n_star_tot=ns)
+all_res = {name: run_mc(m, w, adiabatic=ad, seed=SEED + 17 * i, n_star_tot=ns,
+                        focused_kick=name.endswith("_focusedkick"))
            for i, (name, (m, w, ad, ns)) in enumerate(configs.items())}
 base = all_res["stars_only"]
 fid = all_res[f"fbh_{F_BH_FID:g}"]
@@ -316,7 +337,7 @@ for f_bh, ls in [(0.001, ":"), (0.03, "-.")]:
     axA.loglog(np.array(r["a_AU"]), np.array(r["t_med"]), color="0.45", lw=1, ls=ls,
                label=rf"$f_{{\rm BH}}={100*f_bh:g}\%$")
 axA.loglog(np.array(adia["a_AU"]), np.array(adia["t_med"]), color="#1f7a4d", lw=2,
-           label=r"adiabatically corrected (physical), $f_{\rm BH}=1\%$")
+           label=r"adiabatic kernel at focused speed, $f_{\rm BH}=1\%$")
 
 # panel (b): bound-member diffusion + secular cadence
 b_AU = np.array(bound_fid["a_AU"])
@@ -429,7 +450,10 @@ results["config_note"] = (
     "main arrays = fiducial remnant MF (f_BH=1%, f_NS=2%, m_BH=31 Msun, impulsive); "
     "per_config gives full per-bin arrays for every configuration, including the "
     "pre-R5 10 Msun comparison (_m10), the adiabatically-corrected unbound run "
-    "(_adiabatic, Gnedin & Ostriker 1999 kernel), and the bound-cusp channel "
+    "(_adiabatic, Gnedin & Ostriker 1999 kernel with x at the focused pericentre "
+    "speed, Valency C W2 2026-12-18; x_ad_pen is the legacy v_rel value, "
+    "x_ad_pen_focused the corrected one; _adiabatic_focusedkick is a diagnostic "
+    "that also evaluates the kick at the focused speed, not plotted), and the bound-cusp channel "
     "(bound_fid/bound_lo/bound_hi, kernel applied; bound_fid_nokernel is a "
     "diagnostic-only comparison, D1.2.4). 'secular' is the Kozai-Lidov "
     "station-keeping cadence, D1.3, valid only over its GR/mass-quenched window. "
@@ -450,8 +474,11 @@ for f_bh in F_BH_GRID:
                                "frac_spread": (max(mins) - min(mins)) / np.mean(mins)}
 print("seed-to-seed spread on envelope minima:")
 print(json.dumps(spread, indent=1))
-print("adiabatic parameter x at b=a (first, mid, last bin):",
+print("adiabatic parameter x at b=a, legacy v_rel (first, mid, last bin):",
       [f"{v:.3g}" for v in (fid["x_ad_pen"][0], fid["x_ad_pen"][20], fid["x_ad_pen"][-1])])
+print("adiabatic parameter x at b=a, focused v_p (first, mid, last bin):",
+      [f"{v:.3g}" for v in (fid["x_ad_pen_focused"][0], fid["x_ad_pen_focused"][20],
+                            fid["x_ad_pen_focused"][-1])])
 
 # D1.1.2 consistency check
 n_bh_infl = float(N_enclosed(R_INFL, GAMMA_BH, F_BH_BOUND_FID,
