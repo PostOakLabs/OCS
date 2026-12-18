@@ -1,0 +1,158 @@
+% ---------------------------------------------------------------------------
+% rnaas-j.tex -- Paper J RNAAS note, AASTeX 7.0.1 (aastex701; no RNAAS class
+% option exists in 7.0.1). Format and bib model: the K research note,
+% research/ds01-archival-1/context/rnaas-note-ds01.tex.
+% Tim ruling 2026-12-11 (GRADER-LOG batch 76): J-DRAFT.tex stays the master;
+% this note reports the registered design and the negative outcomes already
+% on record. J-DRAFT.tex and EJ-PREREGISTRATION.md are unchanged.
+% Number provenance: every number carries a %-comment naming its line in
+% paper/j/J-DRAFT.tex (pinned to J v0.27, merge 7a0fe398; not re-pointed, batch 82 (3)) or paper/j/EJ-PREREGISTRATION.md. No new
+% analysis, no Gaia query.
+% 2026-12-12 (round 22, batch 82 (3)): source-comment pointers pinned to J v0.27; comments only, no text change.
+% Bib: rnaas-j.bib, entries copied verbatim from paper/references.bib.
+% RNAAS limits (journals.aas.org/research-note-preparation-guidelines/, read
+% 2026-12-11): 1,500 words including title, headers, captions, references
+% and acknowledgments, 150 reserved for the abstract; one figure or one table;
+% table contents not counted; no reference-count cap; first person singular.
+% ---------------------------------------------------------------------------
+\documentclass{aastex701}
+\date{last revised 2026-12-11}
+
+\begin{document}
+
+\title{A pre-registered Gaia count test of globular-cluster ejecta predictions:
+design and negative outcomes before Gaia DR4}
+
+\author[0009-0003-6176-5840]{Tim Swanson}
+\affiliation{Post Oak Labs / The Omega Centauri Society}
+\email{tim@postoaklabs.com}
+
+\begin{abstract}
+I registered a blinded count test of two published predictions for stars
+ejected from Milky Way globular clusters by compact-object encounters, one
+arm per prediction, with a power gate evaluated before any signal-region
+count. No verdict exists for either arm. The Cabrera and Rodriguez arm is
+closed: its ejecta archive stores a sentinel in every position and velocity
+field of the 500\,Myr window the test needs, no cluster passes the
+registered information floor, and the design's expected significance is at
+most 0.09. The Evans et al.\ arm was not run; its template model was never
+implemented, and its one testable region, the NGC~7099 box, has 0 of 8 valid
+rotated controls. No traceback-only candidate list forms in DR3. A Gaia DR4
+run waits under a registered kill rule until a DR4 selection-function
+product exists.
+\end{abstract}
+
+\section{Registered design}
+
+\citet{Evans2025} predict $290^{+28}_{-23}$ Gaia-detectable ejected stars in % J-DRAFT.tex:166
+aggregate, and \citet{CabreraRodriguez2023} publish per-cluster sky and
+proper-motion credible regions for 149 clusters with no detectability model. % J-DRAFT.tex:167
+I test each as a separate arm (Arm E and Arm C). The registration was adopted % J-DRAFT.tex:168
+on 2026-10-11; its amendment history is tabulated in the master paper. % J-DRAFT.tex:490 (EJ-PREREGISTRATION.md:4), :494-520
+
+Selection keeps Gaia DR3 \citep{GaiaCollaboration2023} sources with
+$13.0 \le G \le 20.7$\,mag and $\mathrm{RUWE} < 1.4$ and removes $|b| < 10$\,deg. % J-DRAFT.tex:315,316,328
+The background in each predicted region comes from eight copies rotated about
+the Galactic $z$-axis; a control is dropped when more than $f_{\rm drop} = 0.10$ % J-DRAFT.tex:405,410
+of its area overlaps excluded or uncovered sky, and a cluster with fewer than
+four valid controls leaves the arm. A cluster enters an arm only if its % J-DRAFT.tex:411
+information contribution $S_k^2/B_k$ (predicted signal squared over expected
+background) reaches $F_I = 10^{-4}$, and kill rule K7 stops an arm with fewer % J-DRAFT.tex:381,482
+than five such clusters. Stage~1 counts control regions only. A power gate,
+from $10^5$ pseudo-experiments, opens the signal regions only if the median % J-DRAFT.tex:456,460-461
+expected $Z_0$ under the alternative is at least 3 or the median
+$\mathrm{CL_s}(\mu=1)$ under the null is at most 0.05. The selection function
+is the empirical DR3 map of \citet{CantatGaudin2023}, and kill rule K6 makes % J-DRAFT.tex:372
+the run wait if no selection function exists for the target release. % J-DRAFT.tex:481
+
+The registered calendar switch fired on 2026-11-15, making DR4 the primary
+release; no DR3 verdict or Stage~1 hash existed when DR4 was released, and % J-DRAFT.tex:156,303-304
+that gap is a recorded deviation.
+
+\section{Outcomes on record}
+
+Table~\ref{tab:out} lists each outcome with the rule that produced it. Neither
+arm has a verdict, no signal-region count has been computed, and no Gaia % J-DRAFT.tex:612
+catalogue has been queried. % J-DRAFT.tex:298
+
+\textit{Arm C.} The archive's per-cluster ejecta tables carry the literal
+sentinel $X=Y=Z=U=V=W=-1.0$ on 36863 of 36863 rows in the 500\,Myr window, % J-DRAFT.tex:595
+across 144 of 149 tables. The pipeline maps the sentinel to one sky position, % J-DRAFT.tex:595
+$(l,b) = (352.01, -7.93)$\,deg, inside the latitude cut, so the detectability % J-DRAFT.tex:596
+transform has no input and the registered validation against the Evans
+evaluation of about 130 detectable stars cannot be scored. Independently, % J-DRAFT.tex:476,545
+the floor excludes every cluster: the median background over the 148 % J-DRAFT.tex:623
+K4-surviving clusters is $1.38\times10^8$, so one cluster needs 118 % J-DRAFT.tex:623
+detectable stars against an arm-wide total of about 130. Whatever the % J-DRAFT.tex:625
+archive contained, $\sum_k S_k^2/B_k \le 130^2/(2.0\times10^6) = 8.4\times10^{-3}$, % J-DRAFT.tex:631
+so the expected $Z_0$ is at most 0.09, with 0.18 per cent power against a % J-DRAFT.tex:157,631
+0.13 per cent null tail at $Z_0 \ge 3$. These are limits on the test and
+carry no information for or against the prediction. Arm C is closed under % J-DRAFT.tex:579,692
+amendment A2.10(c), with no fresh DR4 registration. % J-DRAFT.tex:159
+
+\textit{Arm E.} The re-implementation of the ejection model and its % J-DRAFT.tex:612
+validation were never built, so the pooled gate and Stage~1 did not run. The
+one region testable without that model, the NGC~7099 feasibility box, % J-DRAFT.tex:612
+overlaps excluded tiles at 0.667, and 0 of its 8 rotated controls are valid % J-DRAFT.tex:612; EJ-PREREGISTRATION.md:669
+against the 4 required. Under amendment A2.11 the box is dropped from the % J-DRAFT.tex:612
+arm. The cause is a pre-data design defect shared with Arm C: $f_{\rm drop}$ % J-DRAFT.tex:613; EJ-PREREGISTRATION.md:666,668 (A2.11 R3)
+is an absolute overlap fraction, and the exclusion mask removes 55.8 per cent % J-DRAFT.tex:613
+of the sky (1713 of 3072 tiles). The information floor was not evaluated for
+Arm E, so this is not a power result. % J-DRAFT.tex:613
+
+\textit{Candidates and exploratory items.} The traceback-only candidate list % J-DRAFT.tex:671
+(tier B) is not expected to form in DR3, because under the registered flat
+radial-velocity prior on $[-600, 600]$\,km\,s$^{-1}$ the probability of
+origin is not expected to reach 0.5, and no arm reached Stage~2. At most 2 of % J-DRAFT.tex:672,673
+the 290 predicted stars carry a DR3 radial velocity, against $28^{+6}_{-3}$ % J-DRAFT.tex:673; EJ-PREREGISTRATION.md:573
+predicted for DR4 \citep{Evans2025}. Position recovery from the archive's
+cluster orbit files is permitted only as labelled exploratory work with its % J-DRAFT.tex:550,666
+own gate; no such analysis has been run.
+
+\begin{deluxetable}{lll}
+\tablecaption{Registered rules and the outcomes on record.\label{tab:out}}
+\tablehead{\colhead{Item} & \colhead{Rule} & \colhead{Outcome}}
+\startdata
+Arm C validation & K5 (Evans evaluation $\approx130$, $\pm20$\%) & unscorable: archive sentinel (A2.9) \\
+Arm C floor & K7 ($F_I = 10^{-4}$, $\ge5$ clusters) & 0 of 130 candidates pass \\
+Arm C controls & $f_{\rm drop}=0.10$, $\ge4$ of 8 & 0 of 1184 placements valid \\
+Arm C power & $Z_0 \ge 3$ & expected $Z_0 \le 0.09$ \\
+Arm E model & K5 validation & not implemented \\
+Arm E NGC~7099 box & $f_{\rm drop}=0.10$, $\ge4$ of 8 & 0 of 8 valid; dropped (A2.11) \\
+Tier B list & $P_{\rm origin} \ge 0.5$ & not expected in DR3; no traceback run \\
+Exploratory positions & own gate first (A2.9) & not run \\
+DR4 run & K6 & waiting \\
+\enddata
+% Table sources: J-DRAFT.tex:476,545 (K5, A2.9); :626 (0 of 130); :652, EJ-PREREGISTRATION.md:670 (0 of 1184);
+% :631 (Z_0 <= 0.09); :612 (Arm E model; 0 of 8; dropped); :671 (tier B); :666 (exploratory); EJ-PREREGISTRATION.md:760 (K6).
+\end{deluxetable}
+
+\section{Status}
+
+The DR4 schema has been recorded, but no DR4 selection-function or
+astrometric-selection product, and no DR4 form of the measurement-error model
+behind $S_k$, is published. Under K6 the run waits, and no DR3 map is % EJ-PREREGISTRATION.md:760
+substituted. K6 lifts when a DR4 selection-function product exists at the % EJ-PREREGISTRATION.md:651 (A2.11 (l) item 7)
+point of use, with the $S_k$ error model recorded in its released form. % EJ-PREREGISTRATION.md:649 (A2.11 (l) item 5)
+Lifting K6 does not by itself yield a verdict: the NGC~7099 box and Arm C are
+not re-run on DR4, and any other Arm E region needs the template model and its % J-DRAFT.tex:752,612
+validation first.
+
+\section*{Data availability}
+
+The preregistration, amendments, pipeline code and the records behind
+every number here are in the project repository with the master paper. The
+ejecta archive is the Zenodo record of \citet{CabreraRodriguez2023} (concept
+DOI 10.5281/zenodo.7599870), and the cluster list is that of % J-DRAFT.tex:213,621,764
+\citet{VasilievBaumgardt2021}. No Gaia catalogue was queried.
+
+\begin{acknowledgments}
+Analysis code, citation checks and drafting were performed with substantial
+assistance from a large language model (Claude, Anthropic), under the
+author's direction.
+\end{acknowledgments}
+
+\bibliographystyle{aasjournalv7}
+\bibliography{rnaas-j}
+
+\end{document}

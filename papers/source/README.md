@@ -21,3 +21,13 @@ or drop the `../` prefixes for a local build:
 
 The mirrored `.tex` is deliberately left unedited so it stays a faithful copy of the source
 that produced the published PDF. The seven other papers build here without any adjustment.
+
+## Papers K and L and the three notes
+
+These keep the directory layout of the working repository, so they build in place:
+`ds01/mnras/` (Paper K, with its own `ds01-mnras.bib` and figure file `fig_lc.pdf`, which the full-text page serves
+as `/papers/figs/fK_lc.png`, and the analysis code is in `/papers/ds01/`), `gamma/` (Paper L;
+its `\bibliography{../references,gamma-extra}` resolves to `references.bib` in this directory),
+`ds01-rnaas/` (K-RN note), `j/` (J-RNAAS note) and `msp-jwst-note/` (Markdown note; the PDF is
+rendered by `build_pdf.sh` with pandoc and AASTeX 7). The two RNAAS-format notes build with the
+AASTeX 7.0.1 class (`aastex701`).

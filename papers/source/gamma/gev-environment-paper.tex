@@ -1,0 +1,597 @@
+% =====================================================================
+% The GeV Environment of Omega Centauri after the TRAPUM Census
+% Preregistered sections (WU GAMMA-DRAFT, lane drafted 2026-10-23); Results and
+% Discussion from the frozen rerun #3 outputs (2026-12-01)
+% Build: latexmk -pdf gev-environment-paper   (pdflatex + bibtex)
+%
+% Authority: research/omega-cen-gamma-1/PREREG.md
+%   sha256 2bedf74c7e4d4b1bbe3ac774d0db45404057d623564d216d4c9f3771447a270b
+%   (amendments A1, A2, A3, A4, A5, A6, A7 appended; original text unchanged).
+% Results numbers come from research/omega-cen-gamma-1/out-rerun3/ (rerun #3,
+% FREEZE.json sha256 bf09f86b...) through results-fill.tex.
+% Every number in Secs. 2 and 3 is taken verbatim from PREREG.md; the section of
+% PREREG that carries it is cited in the text.
+% 2026-11-21: claims row 15 keeps the v1 IMBH limit (ruling 2026-11-03) and
+%   gains a v2 pointer, 8e4 Msun at 90% (ruling 2026-11-21, GRADE-D873 item 9).
+% =====================================================================
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage[round,authoryear]{natbib}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The GeV Environment of Omega Centauri after the TRAPUM Census: a Preregistered Fermi-LAT Study},pdfauthor={Tim Swanson},pdfsubject={Paper L of the Omega Centauri Society paper set},pdfkeywords={Omega Centauri, Fermi-LAT, gamma rays, millisecond pulsars, pre-registration}}
+\usepackage{xcolor}
+
+\newcommand{\msun}{\ensuremath{M_\odot}}
+\newcommand{\ocen}{$\omega$~Cen}
+\newcommand{\jname}{4FGL~J1325.4$-$4706}
+\newcommand{\jshort}{J1325.4$-$4706}
+\newcommand{\Edot}{\ensuremath{\dot E}}
+\newcommand{\Lgam}{\ensuremath{L_\gamma}}
+\newcommand{\Shard}{\ensuremath{S_{\mathrm{hard}}}}
+\newcommand{\specbox}[1]{\par\smallskip\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{Epistemic status:} #1}}\smallskip\par}
+% Placeholder for text that may be written only after a frozen output exists.
+\newcommand{\todo}[1]{\par\smallskip\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{TODO (gated).} #1}}\smallskip\par}
+% Items that are Tim's to rule.
+\newcommand{\openitem}[1]{\par\smallskip\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{OPEN ITEM (Tim).} #1}}\smallskip\par}
+
+% Results macros (L-G table wiring): every placeholder prints [TBD] until a run is filled in.
+% results-fill.tex is written by research/omega-cen-gamma-1/tools/fill_results.py --paper
+% from out-rerun3/ and is committed unedited (2026-12-01).
+\input{results-skeleton}
+\IfFileExists{results-fill.tex}{\input{results-fill}}{}
+
+\title{\textbf{The GeV Environment of Omega Centauri after the TRAPUM Census: a Preregistered Fermi-LAT Study}}
+\author{Tim Swanson\\[2pt]
+\small The Omega Centauri Society / Post Oak Labs\\
+\small \texttt{tim@postoaklabs.com}}
+% 2026-11-22 (round 6): C Pdot_Sh misprint diagnosis (Sec. data-psr), A5(a) superseded note, claims row 19 provenance. No input or numeric changes; no fit.
+% 2026-11-22 (round 8): abstract Q3 '19 timed millisecond pulsars' -> '19 known pulsars' (the source table's wording); claims-table row 10 cites Ballet2023. The fixed-wording residual statement of Sec. q3 (preregistered text) is not edited. No input or numeric changes; no fit.
+% 2026-11-22 (round 7): abstract Q1 label 'a blazar candidate' -> 'an AGN candidate', matching Sec. q1. No input or numeric changes; no fit.
+% 2026-11-24 (round 9): claims row 19 source cell attributes the JCAP abstract and the Table I value to ReynosoCordova2021 and cites Brown2019 for the dark-matter reading only; ColomiBernadich2026v1 Tables 3 and 4 read Tables D.1 and D.2 (tab:psr caption, timing-inputs prose, claims row 20); claims row 16 quotes ``a population of 20 to 30''; N1 and N2 source cells reworded; Amerio2025 luminosity-function sentence added to the introduction; McLaughlinvdM2005 page range. No number changes.
+% 2026-11-25 (round 10): the IEM-STD minus IEM-V06 systematic of the L_gamma uncertainty is stated as evaluated at fit time and reported with the result (no value exists before the fit). No number changes.
+% 2026-11-26 (round 11): claims row 18 cites arXiv:1811.06957v2 and \date changed to 11-26; no number changes.
+% 2026-11-28 (round 12): Ballet2023 added in the abstract, de Menezes count, 4-sigma threshold note, L_gamma input origin, N1, R05 wording, claims rows 16 and 22; no number changes.
+% 2026-11-29 (round 13): introduction's de Menezes clause states the N = L_gamma/(<Edot> eta) estimate and its regression on the encounter rate (ruling batch 25); the Abdo2010 band locator drops "and Sec. 3.2". No number changes.
+% 2026-12-01 (results): Results filled from the frozen rerun #3 outputs (out-rerun3/, results-fill.tex), abstract and Discussion written, four gated boxes and the Introduction's placeholder sentence removed; residual-statement note (ruling batch 31) and TS_curv nesting sentence (ruling batch 34) added. No input, threshold or label change; no fit.
+% 2026-12-01 (Tim rulings, popup): abstract Q3 text cut to the model-dependent statement under K3a (no residual numbers in the abstract; Results and Discussion unchanged); display only: e-notation fill values typeset through \Lsci (S_hard, Q2 limit cells) and the freeze sentence's file counts reworded. No value, threshold, label or selection change.
+% 2026-12-03 (round 15): abstract TS_ext values carry IEM labels and the King-profile upper limit its qualifiers (one-sided, 0.1--100 GeV, larger of the two IEMs); claims row 6 significance unit sigma. No number changes.
+% 2026-12-02 (round 14): deMenezes2019 bib entry prints $\gamma$-rays (was $gamma$) and pages 851--867; round-11 and round-12 header lines added. No number changes.
+% 2026-12-03 (round 16): fermipy and astropy cited in the software paragraph; Acknowledgements section (HEASARC, VizieR, ADS) before the appendix; PDF metadata. No number changes.
+% 2026-12-04 (round 17): source comment above the VizieR acknowledgement removed (wording checked against the CDS page). No text or number changes.
+% 2026-12-10 (round 20): Data availability section added after the Acknowledgements (archives and run outputs the paper already names). No text or number changes elsewhere.
+% 2026-12-12 (round 22, batch 83 (1)): software paragraph cites numpy (Harris2020) and scipy (Virtanen2020). No other changes.
+% 2026-12-12 (round 21): tab:scen N1 row prints the de Menezes estimate as 25 (was 25.0; D1014). No other changes.
+% 2026-12-07 (round 19): abstract expands IEM at first use; the King concentration is written c_King, apart from the speed of light. No number changes.
+% 2026-12-17 (round 24): the projected radius in the a_max equation is written R_perp (R is the luminosity ratio of the population test); IMBH is expanded at its only use (claims table). No number changes.
+% 2026-12-17 (round 25): Acknowledgements add the WISE acknowledgement from IRSA; amendment A3 carries a dated note that its item (d) value is a luminosity. The Fermi FSSC text could not be verified and is not added. No number changes.
+% 2026-12-17 (style pass): Style pass: wording only; no change to numbers, equations, citations or claims.
+% 2026-12-17 (final): Final for publication; DRAFT label removed; no text change.
+\date{v1.0 (last revised 2026-12-17)\\[4pt]
+\small Preregistration: OCS-GAMMA-1, sha256 \texttt{2bedf74c\ldots 270b}.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The 14-year Fermi-LAT catalogue (4FGL-DR4; \citealt{Ballet2023}) lists a new unassociated source, \jname, 25.5 arcmin from the centre of Omega Centauri and inside the cluster tidal radius. We preregistered three questions before any LAT photon was downloaded. Q1: is the source an interstellar-emission residual, an AGN candidate, or unexplained? Q2: is the GeV emission of the cluster point-like or extended? Q3: can the 19 known pulsars of \citet{ColomiBernadich2026v1} supply the observed gamma-ray luminosity, and how much is left for a non-pulsar component? Each question has frozen thresholds, labels and kill criteria. Q1 is not evaluable: the relocalisation of \jshort\ failed the preregistered acceptance test under both interstellar emission models (IEM), so none of the three labels is assigned; its TS depends on the diffuse model, \LqoneTsBzeroStd\ under IEM-STD and \LqoneTsBzeroVsix\ under IEM-V06. For Q2 the primary extension test gives $\mathrm{TS}_{\rm ext}$ = \LqtwoPrimaryStd\ (IEM-STD) and \LqtwoPrimaryVsix\ (IEM-V06) against thresholds of 16 and 9, and the 95 per cent upper limit on a King-profile component is $4.59\times10^{-11}$~erg~cm$^{-2}$~s$^{-1}$ (one-sided, 0.1--100 GeV, larger of the two IEMs). Q3 is model-dependent: the category changes with the spin-down prior.\LqoneRiderCutsDiffer\ \LpsixSelected
+\end{abstract}
+
+\bigskip
+\noindent\textbf{Keywords:} globular clusters: individual: NGC 5139 (Omega Centauri); gamma rays: general; pulsars: general; methods: statistical
+
+\newpage
+
+\section{Introduction}
+\label{sec:intro}
+
+The Fermi Large Area Telescope \citep[LAT;][]{Atwood2009} detects a population of gamma-ray globular clusters, whose emission is usually attributed to the summed magnetospheric emission of millisecond pulsars \citep{Abdo2010}. Omega Centauri (NGC 5139) is one of them, and its 4FGL entry, 4FGL~J1326.6$-$4729, carries the association label glc with a detection significance of 25.8848$\sigma$ in 4FGL-DR4 (claims-table row 5 of the preregistration, reproduced in Appendix~\ref{app:claims}). Two readings of that emission have been published. One is a population of millisecond pulsars, with an estimate from the gamma-ray luminosity, $N = L_\gamma/(\langle\dot E\rangle\,\eta)$, and a regression of that number on the encounter rate \citep{deMenezes2019}. The other is annihilation of dark matter around a central black hole or in the halo \citep{Brown2019,ReynosoCordova2021}. The arXiv versions of these papers date from 2018 and 2019, before the first millisecond pulsars of the cluster were reported \citep{Dai2020}.
+
+The TRAPUM and Parkes programme now reports 19 millisecond pulsars in the cluster, a new isolated pulsar (S), significant period derivatives for eight, no detection of gamma-ray pulsations, and no folded pulsar contributing more than about 10 per cent of the flux \citep[claims-table row 15]{ColomiBernadich2026v1}. Their gamma-ray luminosity of $3.6 \pm 0.3\times10^{34}$~erg~s$^{-1}$ is described as consistent with 20 to 30 millisecond pulsars, by reference to a figure of about 25 that they attribute to \citet{deMenezes2019} (row 16; that paper prints no pulsar count, and 24.8 follows from its $L_\gamma = 3.57\times10^{34}$~erg~s$^{-1}$, mean $\dot E = 1.8\times10^{34}$~erg~s$^{-1}$ and efficiency 0.08); both figures are as \citet{ColomiBernadich2026v1} print them in version 1 of 2026-03-23, and their version 2 of 2026-10-30 gives the range as 10 to 30 and attributes the luminosity to \citet{Abdo2010} in its Sec.~1 (its Sec.~7.2 gives the value as reported by \citealt{deMenezes2019}). Across the Galactic globular-cluster system the millisecond-pulsar population has a mean gamma-ray luminosity of $(1$--$8)\times10^{33}$~erg~s$^{-1}$ (0.1--100~GeV) with a log-normal width of 1.4--2.8 \citep{Amerio2025}; that mean applied to $3.6\times10^{34}$~erg~s$^{-1}$ gives 4.5 to 36 pulsars, a spread set by the population mean (our arithmetic; that paper gives no \ocen{} count). The measured spin-down powers of the eight are not summed in that paper, and no spatial analysis of the LAT data accompanies it. Version 2 of that paper (Sec.~1) attributes the $3.6\times10^{34}$~erg~s$^{-1}$ figure to \citet{Abdo2010}, who give $2.8 \pm 0.7\times10^{34}$~erg~s$^{-1}$ at $4.8 \pm 0.3$~kpc in the $>100$~MeV band (their Table~4 for the luminosity and distance; their Table~3 note (9) for the $>100$~MeV band); how $3.6\times10^{34}$ follows from that value is not established here.
+
+A second feature of the LAT field is a catalogue entry that no paper discusses. 4FGL-DR4 \citep{Ballet2023} lists \jname\ at RA 201.3618$^\circ$, Dec $-47.1146^\circ$ with a detection significance of 5.111$\sigma$, a LogParabola spectrum, no association, and analysis flag 16, which is Flag~5, the confusion flag (rows 1, 2 and 4). It does not appear in 4FGL-DR3 \citep{Abdollahi2022} (row 7). It lies 25.54 arcmin from the cluster centre (25.80 arcmin from the Harris centre used by \citealt{ColomiBernadich2026v1}), inside the tidal radius of 48.0 arcmin implied by the King fit of \citet{McLaughlinvdM2005} (row 9). The scour of 2026-10-19 that led to this study searched ADS full text and abstracts for the source designation and found zero records; the preregistration repeats four such queries (row 8). The OCS preregistration for the DS-01 field \citep{OCSDS01Fermi1} is the only document known to the authors that names the source. Zero ADS records do not prove absence, because full-text coverage is incomplete; the claim is only that no paper was found. The relation between the 5.111$\sigma$ of the catalogue and a likelihood-ratio test statistic is not stated by HEASARC and is not settled (row 3), so this paper quotes only TS values computed from its own fits.
+
+\paragraph{Questions.}
+The study asks three questions, each answered by a rule fixed in advance.
+\begin{description}
+\item[Q1.] What is \jname? The labels are IEM residual, AGN candidate and unexplained, with a fourth outcome for a failed localisation (Sec.~\ref{sec:q1}).
+\item[Q2.] Is the GeV emission of Omega Centauri point-like? The labels are extended and not extended with upper limits (Sec.~\ref{sec:q2}).
+\item[Q3.] Can the timed pulsars power the emission, and how much, if any, is left for a dark-matter component? The labels are listed in Sec.~\ref{sec:q3}.
+\end{description}
+
+\paragraph{Why preregistration.}
+The data are public, the analysis choices are numerous (interstellar emission model, source model, energy band, counterpart radius, pulsar efficiency prior), and \jshort\ is a faint source (5.111$\sigma$) at Galactic latitude $b=+15.3613^\circ$ with a confusion flag, so its status depends on the diffuse model. A preregistration prevents the labels from being chosen after the likelihood values are known. It was written on 2026-10-19 before any LAT photon was downloaded and before any likelihood was evaluated on this question. Amendments A1 to A6 were appended before the first fit, and A7 after it, on 2026-11-03. Sec.~\ref{sec:amend} lists them. A runner that evaluates the rules records the sha256 of the preregistration at setup and refuses to produce a verdict if the hash differs \citep{OCSGamma1Prereg}.
+
+\paragraph{Relation to the DS-01 Fermi test.}
+OCS-DS01-FERMI-1 \citep{OCSDS01Fermi1} asks whether the same source keeps TS~$\ge 25$ with Omega Centauri modelled as a King profile on a 14-year dataset centred on the DS-01 position, and whether DS-01 falls inside the relocalised ellipse. The present study does not read, reuse or alter that verdict. It uses a region centred on the cluster and a longer span, and it asks a different question. A reader will find two TS values for the same source; both are reported with their datasets. The sequencing clause of the preregistration (Sec.~\ref{sec:seq}) forbade any likelihood evaluation here until the DS-01 verdict had been recorded; that verdict was recorded as ``inconclusive'' on 2026-10-20.
+
+\paragraph{Outline.}
+Section~\ref{sec:data} fixes the data. Section~\ref{sec:methods} gives the models, the three decision rules, the kill criteria and the amendment log. \LpeightSentenceFilled\ Appendix~\ref{app:claims} reproduces the claims table of the preregistration with its sources.
+
+\specbox{Sections~\ref{sec:data} and~\ref{sec:methods} state rules and inputs. No LAT photon had been downloaded and no flux had been fitted when the preregistration was written, and none of the numbers in those sections is a result of this study.}
+
+\section{Data}
+\label{sec:data}
+
+\subsection{Photon selection and span}
+\label{sec:data-photons}
+
+Events are Fermi-LAT Pass~8 Release~3, event class SOURCE (evclass 128), event type front+back (evtype 3), from 100~MeV to 1~TeV. The 4FGL-DR4 analysis used 50~MeV to 1~TeV; the difference is deliberate and matches OCS-DS01-FERMI-1. The region of interest (ROI) has a radius of 10$^\circ$ centred on Omega Centauri (RA 201.69125$^\circ$, Dec $-47.4769^\circ$, the adopted cluster centre), not on DS-01, and the model region (src\_roiwidth) is 15$^\circ$ about the same centre. The 15$^\circ$ model square covers 56 per cent of the 20$^\circ$ data square, so catalogue sources beyond 7.5$^\circ$ from the centre in the square's corners are not modelled (A6(d); D295 counted 36 such sources on its test field). One sensitivity row outside all labels repeats the Q1 B0-STD fit of \jshort\ with src\_roiwidth 30$^\circ$, reporting TS and the energy flux beside the primary values. The selection applies zmax of 90$^\circ$ and the gtmktime filter \texttt{DATA\_QUAL>0 \&\& LAT\_CONFIG==1}. The IRFs are P8R3\_SOURCE\_V3, with energy dispersion enabled for all sources except the isotropic template. The likelihood is binned, with 8 bins per decade in energy and 0.05$^\circ$ pixels (preregistration Sec.~2); the T2 TS map of Sec.~\ref{sec:q1} is binned at 0.02$^\circ$ pixels (A6(f)(i)).
+
+The time span runs from the first event time (TSTART of the first weekly file) to a stop time fixed once in \texttt{FREEZE.json}. The stop is the nominal end of the last week listed on the HEASARC weekly directory on the freeze date, reached by 7-day stepping from the w513 boundary; \texttt{FREEZE.json} records it in those terms under \texttt{fssc\_query.stop\_basis} and records the realised first and last event times from the fetch beside it. The freeze record holds the week list, the per-file sha256 and the UTC freeze time, and is committed before the first fit. After the freeze no later data are added. The frozen span, in \texttt{FREEZE.json} as regenerated on 2026-11-03, runs from MET 239557417 to 814928642 (w009 to w960, with w512 absent), about 18.2 years. A companion dataset of the same events restricted to the 4FGL-DR4 span (the TSTART and TSTOP keywords of \texttt{gll\_psc\_v35.fit}; catalogue page: 2008-08-04 to 2022-08-02) is used only in secondary outputs marked ``DR4 span''.
+
+\subsection{Fetch route}
+\label{sec:data-route}
+
+By Amendment A3(c) the primary route is the FSSC LAT Data Server ROI query with the Sec.~2 region (10$^\circ$ around RA 201.69125$^\circ$, Dec $-47.4769^\circ$), 100~MeV to 1~TeV, and a time range recorded in \texttt{FREEZE.json} before the fetch. Its start is the TSTART of the first weekly file (w009, MET 239557417) and its stop is the end of the last complete week listed by HEASARC on the freeze date (w960, MET 814928642, in the freeze of 2026-11-03). The same query returns the spacecraft file. The first and last event times of the result are read from the files and recorded, and the run stops if either differs from the query bounds by more than one day. The HEASARC weekly files are the fallback; a switch of source is recorded in the manifest. Photon files go to a shared cache with a manifest row (sha256, source URL, UTC time) and are never committed to git. The auxiliary files of Table~\ref{tab:iem} are served by the FSSC host in both routes.
+
+\subsection{Week 512 and the safe-hold gap}
+\label{sec:data-w512}
+
+The HEASARC weekly directory has no file for mission week 512, photon or spacecraft. The LAT took no science data between MET 542868807 and 544458120 (2018-03-16 04:53:22 to 2018-04-03 14:21:55 UTC, 18.39~d) because of the solar-array-drive safe hold. The sources are the FSSC LAT data-gap table, the FSSC news items of 2018-03-20 and 2018-04-03, and Sec.~2.1 of \citet{Abdollahi2022}. By Amendment A3(a) the freeze accepts this gap and records ``A3'' as the reason. The fetch loop skips w512 and does not synthesise a file. The gap is an interval of zero exposure. A light-curve bin lying wholly inside it is reported as zero exposure with no flux value, and a bin that overlaps it only in part is flagged with the overlapping fraction of its length. Any other missing week stops the freeze. The weekly files contain warm-up data from 2018-04-03 14:21 UTC although normal partial-survey operations resumed on 2018-04-08; by A3(b) no extra time cut is added.
+
+\subsection{Source model and diffuse templates}
+\label{sec:data-iem}
+
+Point sources come from \texttt{gll\_psc\_v35.fit} (4FGL-DR4) within the model region. The extended-source templates of \texttt{LAT\_extended\_sources\_14years.tgz} are included, among them the Cen~A lobes (4FGL~J1324.0$-$4330e, 3.6$^\circ$ from the cluster). Table~\ref{tab:iem} lists the interstellar emission models (IEM) and the isotropic template. All fits pair an IEM with \texttt{iso\_P8R3\_SOURCE\_V3\_v1.txt}; the isotropic normalisation is free in every fit, which absorbs the pairing difference for the older IEM. The two files of 464817600 bytes have identical sizes and the preregistration does not verify whether their contents differ, which is why IEM-V07 carries no rule weight. File hashes are recorded at the freeze.
+
+\begin{table}[ht]
+\centering\small
+\caption{Diffuse templates (preregistration Sec.~2). Sizes are the HTTP HEAD values of 2026-10-19.}
+\label{tab:iem}
+\begin{tabular}{@{}llp{6.2cm}r@{}}
+\toprule
+Label & File & Role & Bytes \\
+\midrule
+IEM-STD & \texttt{gll\_iem\_uw1216\_v13.fits} & primary; shipped with the 14-year catalogue, used in OCS-DS01-FERMI-1 & 464817600 \\
+IEM-V06 & \texttt{gll\_iem\_v06.fits} & alternative; the model 4FGL DR1 used to define its Flags 1 to 3 & 498021120 \\
+IEM-V07 & \texttt{gll\_iem\_v07.fits} & descriptive check; the FSSC P8R3 Galactic model & 464817600 \\
+ISO & \texttt{iso\_P8R3\_SOURCE\_V3\_v1.txt} & isotropic template & 3600 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{King template}
+\label{sec:data-king}
+
+The cluster template of model B1 is the single-mass King fit of \citet{McLaughlinvdM2005}: scale radius $r_0 = 141.2$~arcsec, concentration $c_{\rm King} = \log(r_t/r_0) = 1.31$ ($r_t = 48.0$~arcmin), as a unit-integral TAN-projected map 2.2$^\circ$ across with 0.025$^\circ$ pixels. The file is \texttt{omega\_cen\_king\_mvm05.fits} on branch \texttt{ocs-ds01-fermi-1} (sha256 {\footnotesize\texttt{cfc2efc600e3dcd89b0113504be2a77ae6152001dfb4854533ec1c10300b4925}} at commit 5c68248). If the hash on that branch differs at freeze, the template is rebuilt from
+\begin{equation}
+\Sigma(r) = k\left[\left(1+(r/r_0)^2\right)^{-1/2} - \left(1+(r_t/r_0)^2\right)^{-1/2}\right]^2, \qquad r<r_t,
+\label{eq:king}
+\end{equation}
+\citep{King1962}.
+
+\subsection{Pulsar timing inputs}
+\label{sec:data-psr}
+
+The pulsar set is the 19 pulsars of Table~1 of \citet{ColomiBernadich2026v1}. These inputs are frozen from arXiv v1 of that paper (23 March 2026) and the run uses them as frozen, although v2 (30 October 2026) revises some values, for example the Shklovskii term of A from $1.62\times10^{-21}$ to $2.6\times10^{-21}$~s~s$^{-1}$ and the set of pulsars folded with LAT photons (A, G, H and K in v1 Sec.~5.1; G, H and K in v2). Eight have a measured period derivative (A, B, C, D, E, G, H, K) and eleven have a period only. Table~\ref{tab:psr} gives the inputs as printed there and recorded in claims-table row 20. The distance is $d = 5494 \pm 61$~pc \citep{Haeberle2025}. The moment of inertia is $I = 10^{45}$~g~cm$^2$ and $\dot E = 4\pi^2 I \dot P_{\rm int}/P^3$, the convention of the Third Pulsar Catalog \citep[3PC;][]{Smith2023}.
+
+\begin{table}[ht]
+\centering\small
+\caption{The eight pulsars with measured $\dot P$ (claims-table row 20). $\theta$ is the projected offset; $\dot P_{\rm Sh}$ and $\dot P_{\rm G}$ are the Shklovskii and Galactic terms from Tables~D.1 and~D.2 of \citet{ColomiBernadich2026v1} (arXiv v1), in s~s$^{-1}$.}
+\label{tab:psr}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+PSR & $P$ (ms) & $\dot P_{\rm obs}$ (s s$^{-1}$) & $\theta$ (arcmin) & $\dot P_{\rm Sh}$ & $\dot P_{\rm G}$ \\
+\midrule
+A & 4.10878613 & $+2.7331\times10^{-20}$ & 1.93 & $1.62\times10^{-21}$ & $-1.42\times10^{-21}$ \\
+B & 4.79186916 & $-5.4336\times10^{-20}$ & 0.76 & $8.81\times10^{-21}$ & $-1.66\times10^{-21}$ \\
+C & 6.86785969 & $+1.0136\times10^{-20}$ & 1.98 & $1.88\times10^{-21}$ & $-2.38\times10^{-21}$ \\
+D & 4.57883346 & $-4.1184\times10^{-20}$ & 2.50 & $7.56\times10^{-21}$ & $-1.59\times10^{-21}$ \\
+E & 4.20771704 & $+1.6265\times10^{-20}$ & 1.58 & $4.17\times10^{-21}$ & $-1.46\times10^{-21}$ \\
+G & 3.30438324 & $+2.7739\times10^{-20}$ & 1.96 & $3.31\times10^{-21}$ & $-1.14\times10^{-21}$ \\
+H & 2.52042788 & $+3.9874\times10^{-20}$ & 0.56 & $2.88\times10^{-21}$ & $-8.73\times10^{-21}$ \\
+K & 4.71580475 & $-9.0847\times10^{-21}$ & 1.89 & $4.00\times10^{-21}$ & $-1.63\times10^{-21}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The eleven pulsars without $\dot P$ have periods (ms) F 2.273, I 18.95, J 3.686, L 3.537, M 4.604, N 6.884, O 6.160, P 2.795, Q 4.130, R 10.29 and S 4.538. The claims-table checks (rows 21 to 23) find that six of the eight line-of-sight accelerations reproduce from these terms to 0.1 per cent, that C and H do not, and that the printed spin-frequency derivative of H lacks an exponent sign. The C mismatch is a factor-10 misprint of its $\dot P_{\rm Sh}$ in the v1 table of \citet{ColomiBernadich2026v1}: the printed proper motion and distance give $1.88\times10^{-20}$ against the printed $1.88\times10^{-21}$, and the corrected value gives $a_{\rm up} = -2.74\times10^{-10}$~m~s$^{-2}$, which reproduces the tabulated $-2.75\times10^{-10}$~m~s$^{-2}$; the inputs keep the printed value (Sec.~7.2). Amendment A1 records a hypothesis for H (a typographical error in the printed Galactic term, $-8.73\times10^{-21}$) and states that no input value is changed. The proper-motion errors of the Shklovskii term enter the hard bound by sampling; the fractional errors were derived from the proper motions and errors of Tables~D.1 and~D.2 of \citet{ColomiBernadich2026v1} (work unit D220, branch \texttt{ocs-gamma-inputs-1}). That work also noted that the printed $\dot P_{\rm Sh}$ of A, C, D and H does not follow from the printed proper motion at $d=5494$~pc, while B, E, G and K do. The preregistration uses the printed values (Sec.~7.2), so the discrepancy does not change the rule and is carried to the Discussion as an input caveat.
+
+\subsection{Counterpart catalogues (T5)}
+\label{sec:data-t5}
+
+The counterpart census of test T5 uses the tables below. They were retrieved on 2026-10-22 by work unit D220 with the query text fixed in its \texttt{METHOD.md} before the first row was retrieved. Radio coverage is a 10.0$^\circ$ cone about the cluster centre, which holds the target field and the 3 to 10$^\circ$ control annulus of Sec.~\ref{sec:q1}. The X-ray and infrared catalogues cover a 1.5$^\circ$ cone about each of two positions, the catalogue position of \jshort\ and RA 200.509$^\circ$, Dec $-47.687^\circ$. The second position is the corner of the scan grid returned by a failed localisation in the DS-01 run; no relocalised position exists, and it serves only as a query centre.
+
+\begin{table}[ht]
+\centering\small
+\caption{Counterpart catalogues of test T5. Frequencies are the native survey frequencies; flux densities are scaled to 843~MHz with spectral index $-0.7$ by the pipeline.}
+\label{tab:t5}
+\begin{tabular}{@{}lp{3.8cm}p{5.6cm}@{}}
+\toprule
+Catalogue & Reference & Table and frequency \\
+\midrule
+SUMSS & \citet{Mauch2003} & VizieR \texttt{VIII/81B/sumss212}, V2.1r; 843~MHz \\
+RACS-low & \citet{Hale2021} & CASDA \texttt{AS110.racs\_dr1\_sources\_\allowbreak galacticcut\_v2021\_08\_v02}; 887.5~MHz \\
+RACS-mid & \citet{Duchesne2023} & CASDA \texttt{AS110.racs\_mid\_sources\_v01}; 1367.5~MHz \\
+RACS-high & \citet{Duchesne2025} & CASDA \texttt{AS110.racs\_high\_sources\_v01}; 1655.5~MHz \\
+eRASS1 & \citet{Merloni2024gamma} & VizieR \texttt{J/A+A/682/A34}, main, soft and hard tables \\
+4XMM & \citet{Webb2020} & 4XMM-DR13, VizieR \texttt{IX/69}; release number recorded \\
+AllWISE & \citet{Wright2010} & IRSA \texttt{allwise\_p3as\_psd} \\
+CatWISE2020 & \citet{Marocco2021} & IRSA \texttt{catwise\_2020} \\
+WIBRaLS2, KDEBLLACS & \citet{DAbrusco2019} & VizieR \texttt{J/ApJS/242/4}, tables 3 and 5, retrieved in full \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Duplicate rows of the CASDA source lists (one per field in which a source was extracted) are collapsed to the row with the largest total flux. Membership of a radio source in WIBRaLS2 or KDEBLLACS is a positional match at the fixed radius stated below.
+
+\paragraph{Match radius.}
+By Amendment A4(a) the primary WIBRaLS2/KDEBLLACS match radius is 10~arcsec, fixed before any fit. T5 and every label that depends on it use the 10~arcsec table only. The 20 and 30~arcsec tables are sensitivity rows, reported and entering no label or verdict.
+
+\section{Methods and decision rules}
+\label{sec:methods}
+
+\subsection{Status of the rules}
+\label{sec:seq}
+
+The rules of Secs.~\ref{sec:models}--\ref{sec:q3} are frozen from the commit that added the preregistration \citep{OCSGamma1Prereg}, whose sha256 is {\footnotesize\texttt{2bedf74c7e4d4b1bbe3ac774d0db45404057d623564d216d4c9f3771447a270b}} with amendments A1 to A7 appended. Thresholds, labels and kill criteria below are copied from it without change. The \texttt{prereg\_sha256} field inside \texttt{FREEZE.json} holds this hash: \texttt{FREEZE.json} was regenerated on 2026-11-03 after A7, replacing the value written at the first freeze on 2026-10-23 (\texttt{051d44a8\ldots b453}).\footnote{The full earlier value is \texttt{051d44a8d0892ad5c7279fcb0225f912374ad6736ecf505e60efbbb30154b453}.} The sequencing clause has four parts. No likelihood evaluation of any kind (gtlike, fermipy optimize, fit, localize, extension, sed, lightcurve, tsmap) and no LAT photon download beyond listing and HEAD probes may take place before the OCS-DS01-FERMI-1 verdict has been recorded on the project board as one of its three verdict strings. No heavy compute for this study runs on the workstation while the DS-01 fit is running. Both parts lapsed on 2026-10-20, when the DS-01 verdict was recorded as ``inconclusive''. Catalogue, literature and archive-table queries without LAT photons are allowed before the verdict. The Q3 spin-down calculation uses no LAT data except the final value of $L_\gamma$; its inputs may be coded and tested before the verdict, and its comparison with $L_\gamma$ is not run until the freeze and the Q1 and Q2 fits that produce $L_\gamma$ exist.
+
+\subsection{Models common to all questions}
+\label{sec:models}
+
+Free parameters in every fit are the normalisations of all sources within 5$^\circ$ of the cluster centre, the spectral shape parameters of sources within 3$^\circ$ that have a 4FGL-DR4 detection significance of at least 10$\sigma$, the Galactic IEM normalisation and index, and the isotropic normalisation. Everything else is frozen at catalogue values. No weighted likelihood is used, whereas the catalogue used weights; this is recorded as a difference. The test statistic for any source or component is $\mathrm{TS} = 2(\ln\mathcal L_{\rm with} - \ln\mathcal L_{\rm without})$, recomputed by delete-source refit and not read from an approximation \citep{Mattox1996}.
+
+\begin{description}
+\item[B0 (catalogue-like).] Omega Cen (4FGL~J1326.6$-$4729) as a point source at its catalogue position with a LogParabola seed, and \jname\ as a point source at its catalogue position with a LogParabola seed.
+\item[B1 (King).] As B0 with Omega Cen replaced by the King template of Sec.~\ref{sec:data-king}.
+\item[B2 (Gaussian).] As B0 with Omega Cen replaced by a symmetric Gaussian centred on the cluster centre, with width scanned on a 10-point logarithmic grid from 0.02 to 1.0$^\circ$.
+\end{description}
+
+Omega Cen's position in B0 is fixed at the catalogue position. The Q2 point reference P0 is fixed at the cluster centre instead, so that it is compared with the extended models at the same centre; the 1.4 arcmin offset between the two positions is reported.
+
+\subsection{Q1: the nature of \jname}
+\label{sec:q1}
+
+Tests are run in this order, all on the full-mission dataset unless marked ``DR4 span''.
+\begin{description}
+\item[T1.] TS of \jshort\ in B0 under IEM-STD, IEM-V06 and IEM-V07, and in B1 under IEM-STD and IEM-V06 (annotation only). DR4-span TS in B0-STD for continuity.
+\item[T2.] Relocalisation in B0-STD and B0-V06 by the A6(f) procedure. The full model is fitted with \jshort\ removed and a TS map of 2$^\circ$ half-width at 0.02$^\circ$ pixels is made, with sources within 1.5$^\circ$ and the diffuse normalisations free. The seed is the highest local TS maximum with TS~$\ge 4$ within 0.5$^\circ$ of the 4FGL-DR4 position; no such peak counts as a failed localisation. The localisation uses dtheta\_max 0.5$^\circ$, nstep 9, free\_radius 1.5$^\circ$ and update off. The 95 per cent ellipse is accepted only if fermipy reports both fit\_success and fit\_inbounds true and the fitted position lies within 0.5$^\circ$ of the 4FGL-DR4 position. The offset from the catalogue position is reported with the ellipse.
+\item[T3.] Spectral curvature: LogParabola versus PowerLaw, $\mathrm{TS}_{\rm curv} = 2(\ln\mathcal L_{\rm LP} - \ln\mathcal L_{\rm PL})$ in B0-STD. The PowerLaw refit starts from the tangent to the fitted LogParabola at its pivot, with prefactor equal to the LogParabola norm, index equal to minus alpha, and the scale held fixed at the LogParabola pivot energy (A6(b)). Its prefactor is bounded above at $10^{-7}$ in physical units (\texttt{gamma\_core.py}, \texttt{powerlaw\_tangent\_pars}, called by \texttt{run\_gamma.py} for the T3 refit and for the A6(g) rows, at commit \texttt{3fec7f60}). A fit that fermipy reports as unsuccessful stops the stage with a data flag instead of returning its log-likelihood (A6(c)). Two rows outside all labels repeat $\mathrm{TS}_{\rm curv}$ on B0-V06 and B0-V07, reported beside the B0-STD value. The DS-01 localization diagnosis found a 3 to 5$\sigma$ north-south residual gradient at 0.1 to 0.3~GeV around this source under the standard Galactic diffuse model, and on the same source the LogParabola-versus-PowerLaw TS was 1707 to 1942 across the three DS-01 rows, so $\mathrm{TS}_{\rm curv}$ on B0-STD may reflect curvature in the background as well as in the source. $\mathrm{TS}_{\rm curv}$ is not $\chi^2$-distributed, because the PowerLaw sits at $\beta = 0$ on the edge of the LogParabola parameter space (A6(g)).
+\item[T4.] Light curve in 1-year bins from the start of the span, with the \jshort\ normalisation free per bin and everything else frozen at the full-span fit. The variability statistic $\mathrm{TS}_{\rm var}$ follows the 4FGL convention. The source is ``variable'' if $\mathrm{TS}_{\rm var}$ exceeds the 99 per cent quantile of $\chi^2$ with $N_{\rm bins}-1$ degrees of freedom, computed from the data-derived $N_{\rm bins}$. A final bin shorter than 0.5 year is merged into the previous one. If the full-span TS in B0-STD is below 10, no per-bin numbers are quoted.
+\item[T5.] Counterpart census inside the relocalised 95 per cent ellipse of B0-STD and, separately, inside the catalogue ellipse, using the catalogues of Table~\ref{tab:t5}. Radio flux densities are scaled to 843~MHz with spectral index $-0.7$, a stated assumption.
+\end{description}
+
+The labels are evaluated top to bottom and exactly one applies.
+\begin{enumerate}
+\item \textbf{IEM residual} if TS~$<25$ in B0-STD (full mission) or TS~$<25$ in B0-V06.
+\item \textbf{AGN candidate} if not (1) and all of the following hold.
+  \begin{enumerate}
+  \item At least one radio source with $S_{843} \ge 10$~mJy lies inside the relocalised 95 per cent ellipse of B0-STD.
+  \item That radio source is a member of WIBRaLS2 or KDEBLLACS \citep{DAbrusco2019}.
+  \item $\mathrm{TS}_{\rm curv} < 25$ (the spectral energy distribution is not strongly curved as a pulsar spectrum would be).
+  \item The chance rate $p_c \le 0.10$, where $p_c$ is the fraction of 1000 control ellipses (same semi-axes and position angle, centres drawn uniformly in the annulus 3 to 10$^\circ$ from the cluster centre, rejecting positions inside any 4FGL-DR4 95 per cent ellipse or extended template) for which (a) and (b) hold.
+  \end{enumerate}
+\item \textbf{Unexplained} otherwise.
+\end{enumerate}
+
+A fourth outcome, \textbf{not evaluable: localization failed}, applies when the T2 ellipse is not accepted. Label (1) still applies when its own condition holds, and when (2)(c) fails ($\mathrm{TS}_{\rm curv} \ge 25$) the outcome is \textbf{Unexplained}, because neither condition depends on the ellipse. The T5 census and labels (2)(a), (2)(b) and (2)(d) are not evaluated in that case.
+
+Sensitivity runs for (a) use $S_{843}$ cuts of 5 and 25~mJy. The label is reported for all three cuts; the frozen label is the one at 10~mJy. If the label differs across cuts the abstract says so. The radio flux cut of 10~mJy was set with the knowledge of a 24.4~mJy SUMSS source about 3.9 arcmin from the LAT centroid and two faint eRASS1 sources inside the catalogue ellipse (preregistration Sec.~0, row 27), which is why the cut is tested at 5 and 25~mJy as well.
+
+One annotation, which is not a label: ``cluster-halo degenerate'' if TS~$\ge25$ in B0-STD but TS~$<25$ in B1-STD. It links Q1 to Q2 and does not alter the label. X-ray detections (eRASS1, 4XMM) and light-curve variability are reported and carry no weight in the label.
+
+\paragraph{Kill criteria.} (K1a) A label of IEM residual removes the claim that the catalogue entry is a new astrophysical source; it is reported as ``not robust to the interstellar emission model''. (K1b) An AGN candidate whose $p_c > 0.10$ is relabelled ``unexplained''. (K1c) If TS in B0-STD (full mission) is below 25, T2 to T5 are still run and reported, and no sentence calls the source detected.
+
+\subsection{Q2: extension of the Omega Centauri emission}
+\label{sec:q2}
+
+The point reference P0 is Omega Cen as a point source fixed at the cluster centre, with B0 otherwise. The competing models are B1 (King, shape fixed, normalisation free) and B2 (Gaussian, best width on the grid). The shape fixed in B1 is the spatial template, which stays fixed; the spectral shape is not fixed by that phrase (A6(a2)). $\mathrm{TS}_{\rm ext} = 2(\ln\mathcal L_{\rm ext} - \ln\mathcal L_{\rm P0})$ is defined as in \citet{Lande2012}, with the extended models at the cluster centre; for B2, whose centre is fixed, this is a ratio against the same point-source null and not a nested comparison of B1 against B2. A Gaussian with free centre is run as a descriptive offset-halo test, the analogue of the UKS~1 offset reported by \citet{Shin2025}, with no rule weight.
+
+The primary test uses the energy band 3~GeV to 1~TeV, IEM-STD, and the larger of $\mathrm{TS}_{\rm ext}$(B1) and $\mathrm{TS}_{\rm ext}$(B2 best width). It is one test; the penalty for the width scan is not subtracted, and the paper states this. The secondary tests carry no rule weight: the full 100~MeV to 1~TeV band; the bands 100~MeV to 1~GeV, 1 to 3~GeV, 3 to 10~GeV and 10~GeV to 1~TeV separately; and the same tests under IEM-V06.
+
+\begin{enumerate}
+\item \textbf{Extended} if the primary $\mathrm{TS}_{\rm ext} \ge 16$ and the same test under IEM-V06 gives $\mathrm{TS}_{\rm ext} \ge 9$. The threshold of 16 (about $4\sigma$ for one added degree of freedom) is this study's choice. No simulation calibrates the null distribution of the maximum over B1 and the B2 widths, so the $4\sigma$ equivalence holds for a single test only.
+\item \textbf{Not extended} otherwise. The result is then a set of upper limits.
+\end{enumerate}
+
+\paragraph{Upper limits.} If the emission is not extended, an extended component is added to the point source and the model refitted. The component is the King template and, in separate runs, Gaussians of width 0.1, 0.25, 0.5 and 1.0$^\circ$ centred on the cluster. The 95 per cent one-sided limit on its energy flux (0.1 to 100~GeV) is the value at which the profile TS of the component falls by 2.71 from its maximum (boundary at zero). Limits are quoted as flux, as luminosity at 5494~pc, and as a fraction of the point-source flux, under IEM-STD and IEM-V06; the larger limit is the quoted one.
+
+\paragraph{Kill criterion.} If $\mathrm{TS}_{\rm ext} < 16$ in the primary test, no morphological claim appears in the title or abstract and the upper limits are the result of Q2.
+
+\subsection{Q3: the pulsar energy budget}
+\label{sec:q3}
+
+\paragraph{Inputs.}
+$L_\gamma = 4\pi d^2 F_E$, with $F_E$ the 0.1 to 100~GeV energy flux of Omega Cen from this study's own full-mission fit (B0-STD; B1-STD as sensitivity; Sec.~\ref{sec:models}), not a catalogue value, and $d = 5494 \pm 61$~pc. The uncertainty combines the statistical error, the distance, and the difference between IEM-STD and IEM-V06 treated as a $1\sigma$ systematic; that difference is evaluated at fit time from the two full-mission fits and reported with the $L_\gamma$ result (Sec.~\ref{sec:res-q3}). For reference only, the catalogue energy flux $9.0707\times10^{-12}$~erg~cm$^{-2}$~s$^{-1}$ gives $3.28\times10^{34}$~erg~s$^{-1}$ at this distance; \citet{ColomiBernadich2026v1} quote $3.6 \pm 0.3\times10^{34}$~erg~s$^{-1}$ and, in version 2 (Sec.~1), attribute it to \citet{Abdo2010}, whose value is for the $>100$~MeV band at $4.8 \pm 0.3$~kpc, not for the 0.1 to 100~GeV band used here.
+
+\paragraph{Hard upper bound on the spin-down of the eight.}
+For pulsar $i$ with projected offset $\theta_i$ (Table~\ref{tab:psr}), $a_{{\rm up},i} = c(\dot P_{\rm obs} - \dot P_{\rm Sh} - \dot P_{\rm G})/P$. The tables of \citet{ColomiBernadich2026v1} report $a_{\rm up}$ in the column $a_{\rm LOS,c}$; this study uses the recomputed value. The largest line-of-sight acceleration that a King potential allows at projected radius $R_{\perp}=\theta_i d$ is
+\begin{equation}
+a_{{\rm max},i} = \max_z \; a_c(r)\,\frac{z}{r}, \qquad r=\sqrt{R_{\perp}^2+z^2},
+\end{equation}
+\begin{equation}
+a_c(r) = \frac{9\sigma_v^2 d}{r_c}\,\frac{1}{r'^2}\left[\sinh^{-1}(r') - \frac{r'}{\sqrt{1+r'^2}}\right], \qquad r' = r/r_c,
+\end{equation}
+the integral of the King density of Eq.~5 of \citet{ColomiBernadich2026v1}. Their Eq.~3 has the opposite overall sign, and in arXiv v1 it also has $1-r'^2$ under the square root (v2 prints $1+r'^2$); that form is not used. The parameters are $r_c = 2.88$~arcmin and $\sigma_v = 0.81$~mas~yr$^{-1}$ (primary) or $0.70$~mas~yr$^{-1}$ (variant), both as adopted there. Both are angular, so the prefactor carries one factor of the distance $d$. Then
+\begin{equation}
+\dot E_{{\rm max},i} = \frac{4\pi^2 I\,(a_{{\rm up},i} + a_{{\rm max},i})}{c\,P_i^2},
+\end{equation}
+set to 0 if the bracket is not positive. The hard budget is $\Shard = \sum \dot E_{{\rm max},i}$ over the eight. It bounds the spin-down of those eight pulsars from above under the King potential. Proper-motion errors enter $a_{\rm up}$ through the Shklovskii term and are propagated by sampling. Where the recomputed and tabulated $a_{\rm up}$ of C or H change $\dot E_{\rm max}$ by more than a factor 2, both are carried as variants and the larger $\dot E_{\rm max}$ is used in the hard budget (preregistration Sec.~12).
+
+\paragraph{Population Monte Carlo.}
+Each of $10^5$ draws proceeds as follows.
+\begin{enumerate}
+\item For each pulsar without $\dot P$, draw $\log_{10}B \sim \mathcal N(8.47, 0.33)$ \citep{Prager2017} and set $\dot P_{\rm int}$ from $B$ and $P$ with the relation of the spin-down prior variant.
+\item For each of the eight, draw $B$ the same way and keep the draw only if $\dot P_{\rm int}$ is below the hard bound. This is a truncated prior. If the acceptance rate for a pulsar is below $10^{-3}$, set $\dot E_i = \dot E_{{\rm max},i}$ and flag the pulsar.
+\item For the undetected pulsars, $N_{\rm und} = N_{\rm tot} - 19$, resample $P$ with replacement from the 19 known periods and draw $B$ as in step 1.
+\item Apply an efficiency model pulsar by pulsar.
+\item $L_{\rm pred} = \sum_i \eta_i \dot E_i$ over all pulsars, and $R = L_{\rm pred}/L_\gamma$ with $L_\gamma$ drawn from its uncertainty.
+\end{enumerate}
+The seed is fixed and recorded in the freeze file. The population scenarios are a stated prior, not a fit.
+
+\begin{table}[ht]
+\centering\small
+\caption{Population scenarios for $N_{\rm tot}$ (preregistration Sec.~7.3). The 29 to 67 interval in the N2 row is the central value 45 with the published $+22/-16$ uncertainty of \citet{ReynosoCordova2021}; the runs use the central value 45 only.}
+\label{tab:scen}
+\begin{tabular}{@{}llp{7cm}@{}}
+\toprule
+Label & $N_{\rm tot}$ & Source \\
+\midrule
+N0 & 19 & the TRAPUM count of \citet{ColomiBernadich2026v1}, no undetected pulsars \\
+N1 & 25 & 20 to 30 of \citet{ColomiBernadich2026v1} v1 (midpoint 25; v2 gives 10 to 30); $N = L_\gamma/(\dot E_{\rm mean}\,\eta)$ with the \citet{deMenezes2019} constants gives 25 (about $\pm10$ from the 39 per cent error on $\dot E_{\rm mean}$, $(1.8 \pm 0.7)\times10^{34}$~erg~s$^{-1}$) \\
+N2 & 45 (29 to 67) & \citet{ReynosoCordova2021}, $45^{+22}_{-16}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+N1 is circular with $L_\gamma$ by construction under the constant-efficiency variant, since \citet{deMenezes2019} derive $N$ from $N = L_\gamma/(\dot E_{\rm mean}\,\eta)$ with $\dot E_{\rm mean} = (1.8 \pm 0.7)\times10^{34}$~erg~s$^{-1}$ and $\eta = 0.08$ (\citealt{Abdo2010}, via \citealt{deMenezes2019}). It is retained because the paper being tested against is built on it, and its circularity is stated wherever it appears. The required number $N_{\rm req}$ below does not depend on any of the three scenarios.
+
+\paragraph{Spin-down prior variants.}
+\textbf{V-ATNF} (primary): $\dot P_{\rm int} = (B/3.2\times10^{19}\,{\rm G})^2/P$, the ATNF and 3PC definition of the surface field and the convention of the catalogue to which the $B$ distribution was fitted. \textbf{V-Prager}: the constant of \citet{Prager2017} as printed and reused by \citet{ColomiBernadich2026v1}, $c\,\dot P_{\rm int}/P = 7.96\times10^{-10}\,(B/2\times10^8\,{\rm G})^2\,(2\,{\rm ms}/P)^2$~m~s$^{-2}$, so that $\dot P_{\rm int} = 7.96\times10^{-10}\,(B/2\times10^8\,{\rm G})^2\,(2\,{\rm ms}/P)^2\,P/c$. For $B = 2\times10^8$~G and $P = 2$~ms the two relations give $\dot P_{\rm int}$ of $1.95\times10^{-20}$ and $5.3\times10^{-21}$ s~s$^{-1}$, a ratio of 3.7. The origin of the difference is not resolved. Both variants are run, and the primary was chosen on the consistency argument above, before any result (ratified in Amendment A2).
+
+\paragraph{Efficiency variants.}
+\textbf{E-3PC} (primary): $\log_{10}\eta_i = \log_{10}\sqrt{10^{33}\,{\rm erg\,s^{-1}}/\dot E_i} + \delta_i$ with $\delta_i \sim \mathcal N(-0.253, 0.514)$ and $\eta_i$ truncated at 1. The relation is the heuristic luminosity of Eq.~25 of \citet{Smith2023}; the offset and scatter are measured on the 125 millisecond pulsars ($P<30$~ms) of the 3PC FITS file that have a catalogued gamma-ray luminosity and $\dot E$ (row 25). The 3PC sample consists of gamma-ray-detected pulsars, so it is biased toward high efficiency, and the 3PC notes two decades of dispersion at fixed $\dot E$. \textbf{E-0.08}: $\eta = 0.08$ for every pulsar, the value used by \citet{Abdo2010} and \citet{deMenezes2019}.
+
+\paragraph{Outputs and verdict.}
+For each scenario N0, N1, N2 and each of 8 variants (2 efficiency $\times$ 2 spin-down prior $\times$ 2 $\sigma_v$) the study reports the median and the 5, 16, 84 and 95 percentiles of $R$, the hard budget $\Shard$, and $N_{\rm req}$, the smallest number of additional pulsars (drawn as in step 3, 0 to 500) for which the median $R$ reaches 1. The primary verdict uses E-3PC, V-ATNF and $\sigma_v=0.81$:
+\begin{itemize}
+\item \textbf{Known pulsars suffice} if $N_{\rm req}=0$.
+\item \textbf{Within published populations} if $0 < N_{\rm req} \le 26$ (the excess of N2 over 19).
+\item \textbf{Exceeds published populations} if $N_{\rm req} > 26$.
+\end{itemize}
+If the category differs in any of the eight variants the verdict is \textbf{model-dependent}, no budget claim enters the abstract, and the table is published as a sensitivity result.
+
+The residual statement has fixed wording, filled by the fit: ``The 19 timed pulsars supply at least $X$ per cent of $L_\gamma$ at 95 per cent confidence ($R_{05}$ under N0), and a population of $N_{\rm tot}=45$ supplies at least $Y$ per cent ($R_{05}$ under N2). The luminosity left for a non-pulsar component, including the dark-matter readings of \citet{Brown2019} and \citet{ReynosoCordova2021}, is therefore at most $1-X$ and $1-Y$ of $L_\gamma$ respectively.'' $X$ and $Y$ are floored at zero. $R_{05}$ is the fifth percentile of the prior-predictive distribution of $R$ over the simulated populations, not a bound with demonstrated frequentist coverage, and ``95 per cent confidence'' in the fixed wording carries that meaning. No annihilation cross-section, J-factor or particle mass is derived, and the dark-matter readings are neither confirmed nor excluded by the statement.
+
+\paragraph{Kill criteria.} (K3a) A model-dependent category removes the budget claim from the abstract. (K3b) If three or more of the eight pulsars have $\dot E_{{\rm max},i} = 0$ under $\sigma_v = 0.81$, the hard budget is not published as a bound and the paper reports a tension with the King potential. (K3c) If more than two of the eight are flagged as outside the truncated prior, the V-ATNF and V-Prager results are shown side by side and neither is called primary in the text.
+
+\subsection{Software}
+\label{sec:software}
+
+The fits use Fermitools and fermipy \citep{Wood2017fermipy} in a Linux environment of the class used for OCS-DS01-FERMI-1 (fermipy 1.3.1 and Fermitools 2.4); the resolved package list is exported at setup and is the version record. The orchestration layer (fetch, checkpoint, configuration build, verdict) is plain Python with numpy \citep{Harris2020}, scipy \citep{Virtanen2020} and astropy \citep{Astropy2013,Astropy2018,Astropy2022}. A host without Fermitools stops at the first stage that needs them and does not attempt an install.
+
+\subsection{Amendment log}
+\label{sec:amend}
+
+Amendments are appended as dated blocks; the original text is not edited. After the first fit only corrections of recorded errors are allowed, and a change of threshold or label rule after the first fit voids the preregistered status of the affected question. Amendments A1 to A6 below were written before any fit and, for A3, before any photon download. A7 was appended after the first fit, on 2026-11-03.
+
+\begin{description}
+\item[A1 (2026-10-19).] Independent verification of claims-table row 22. For H, the mismatch between the recomputed $a_{\rm up}$ ($5.44\times10^{-9}$~m~s$^{-2}$) and the tabulated $4.58(43)\times10^{-9}$ (2.0 tabulated $\sigma$; the recomputed value carries no stated error) is explained if the printed Galactic term $-8.73\times10^{-21}$ is a typographical error; with $-1.4\times10^{-21}$ the recomputed value is $4.57\times10^{-9}$. This is a hypothesis, and no input value is changed. For C, the recomputed $+4.64\times10^{-10}$ differs from the tabulated $-2.75 \pm 13.6\times10^{-10}$ by 0.54 of the tabulated $1\sigma$. No effect on the rules.
+\item[A2 (2026-10-20).] Pre-freeze rulings by the author: efficiency prior primary ``3PC heuristic''; B-to-$\dot P$ relation primary ``ATNF relation''; Q1 radio cut ``Keep 10 mJy''. The primaries in the rules are ratified as written. An independent read of the paper verified Eq.~14 of \citet{Prager2017} verbatim (row 26), so the factor 3.7 stands. The branch was opened as a pull request before the DS-01 verdict (``PR now''); the sequencing clause is unchanged.
+\item[A3 (2026-10-22).] (a) Week 512 is an accepted gap (Sec.~\ref{sec:data-w512}). (b) No extra time cut for early April 2018. (c) The FSSC ROI query is the primary fetch route and the HEASARC weekly files the fallback (Sec.~\ref{sec:data-route}). (d) Disclosure: during build, one development smoke call of the Q3 simulator used the catalogue energy flux ($3.3\times10^{34}$~erg~s$^{-1}$) as $L_\gamma$ and its printout was seen before the freeze; the numbers were not recorded or used, and no $L_\gamma$ from a fit existed at that time. (e) Row 28 is unaffected. No threshold, label rule, model or selection changes. [Note added 2026-12-17: the quantity labelled the catalogue energy flux in (d) is a luminosity, $4\pi d^{2}$ times the 4FGL-DR4 energy flux of Omega Cen.]
+\item[A4 (2026-10-23).] (a) The primary WIBRaLS2/KDEBLLACS match radius is 10~arcsec, and T5 and every label that depends on it use the 10~arcsec table only (Sec.~\ref{sec:data-t5}). (b) T5 is also evaluated with the 20 and 30~arcsec tables; those results are sensitivity rows and enter no label or verdict. Tim ruling 2026-10-23: ``10$^{\prime\prime}$ primary, 20/30 as rows (Recommended)''. No threshold, label rule, model or selection changes.
+\item[A5 (2026-10-23).] (a) A trailing weekly photon file is complete when its header span is at least 0.9 of the nominal week (544320~s). Trailing files below that floor are dropped and recorded in \texttt{FREEZE.json}, which fixes the stop at w959 (MET 814323842, 2026-10-22T01:03:57Z with leap seconds counted; the amendment prints 01:04:02Z) and drops w960 [note added 2026-11-22: superseded by the 2026-11-03 regeneration of \texttt{FREEZE.json}, which fixes the stop at w960, MET 814928642, and drops the incomplete w961; Sec.~\ref{sec:data-photons}]. (b) The floor applies to trailing files only, so the partial first file w009 and the partial w513 that follows the A3(a) gap are kept. Tim ruling 2026-10-23: ``Cap at w959 now (Recommended)''; the 0.9 fraction is the orchestrator's implementation of that ruling. No threshold, label rule, model or selection changes.
+\item[A6 (2026-10-24).] (a2) The replacement components of B1 and B2 have no 4FGL-DR4 row and take the detection significance of 4FGL~J1326.6$-$4729, the source they replace, so their shape parameters are freed as B0's catalogue source is; ``B1 (King, shape fixed)'' refers to the spatial template and does not fix the spectral shape (Sec.~\ref{sec:q2}). (b) The PowerLaw refit of T3 starts from the tangent to the fitted LogParabola at its pivot, with prefactor equal to the LogParabola norm, index equal to minus alpha, and the scale held fixed at the LogParabola pivot energy (Sec.~\ref{sec:q1}). (c) A likelihood fit that fermipy reports as unsuccessful stops the stage with a data flag instead of returning its log-likelihood (Sec.~\ref{sec:q1}). (d) The 15$^\circ$ model square covers 56 per cent of the 20$^\circ$ data square, so catalogue sources beyond 7.5$^\circ$ from the centre in the square's corners are not modelled (D295 counted 36 such sources on its test field), and one sensitivity row repeats the Q1 B0-STD fit of \jshort\ with src\_roiwidth 30$^\circ$ outside all labels. (f) T2 is fixed before any fit: a TS map of 2$^\circ$ half-width at 0.02$^\circ$ pixels, a seed at the highest local TS maximum with TS~$\ge 4$ within 0.5$^\circ$ of the 4FGL-DR4 position, a localization with dtheta\_max 0.5$^\circ$, nstep 9, free\_radius 1.5$^\circ$ and update off, and acceptance only if fit\_success, fit\_inbounds and a fitted position within 0.5$^\circ$ all hold; otherwise Q1 takes the fourth outcome ``not evaluable: localization failed'' (Sec.~\ref{sec:q1}). (g) The DS-01 localization diagnosis found a 3 to 5$\sigma$ north-south residual gradient at 0.1 to 0.3~GeV around this source under the standard Galactic diffuse model, and $\mathrm{TS}_{\rm curv}$ is not $\chi^2$-distributed because the PowerLaw sits at $\beta = 0$ on the edge of the LogParabola parameter space; two rows report $\mathrm{TS}_{\rm curv}$ on B0-V06 and B0-V07 outside all labels. Tim rulings 2026-10-24 (``Map to J1326.6'', ``Preregister procedure'') and 2026-10-25 (``Add to A6''). Effect on the rules: none on thresholds or label definitions; (a2), (b) and (c) correct the implementation of Secs.~\ref{sec:models} and \ref{sec:q1} as stated, (f) fixes the T2 procedure and its failure outcome before any fit, and (d), (f) and (g) add reported rows outside all labels.
+\item[A7 (2026-11-03).] Appended after the first fit: a q1 launch on the frozen data wrote no results file. (a) Every listed q1 fit must reach fit quality 3, where fermipy accepts quality 2 (A6(c)). The retry ladder is fixed, at most three attempts, each from the parameter state the original fit returned: MINUIT again, NEWMINUIT, MINUIT with tol $10^{-4}$. It covers both legs of the six T1 TS rows, the T2 seed refits in B0-STD and B0-V06, both legs (LogParabola and PowerLaw) of T3's $\mathrm{TS}_{\rm curv}$, and T4's per-bin fits; Q2, the A6(d) row and the A6(g) rows are outside it (Sec.~\ref{sec:q1}). A T2 seed refit that exhausts the ladder gives ``not evaluable: localization failed''; any other listed row that exhausts it stops the stage with a data flag and no label is formed. T4's bins are read, not laddered: unless every exposed bin shows fit\_success, fit\_success\_fixed and quality 3, T4 is not evaluable and no $\mathrm{TS}_{\rm var}$ is quoted, and none is ever quoted over a subset of bins. (b) The results writer converts a SkyCoord to ra\_deg and dec\_deg and refuses any other unknown object; no number changes. (e) The offset-halo test of Sec.~\ref{sec:q2}, a Gaussian with free centre, runs in 3~GeV to 1~TeV under IEM-STD at the best grid width of the primary test, held fixed. The centre starts at the cluster centre and is fitted by localize with nstep 9, free\_radius 1.5$^\circ$ and a search radius of 1.0$^\circ$; it is used only if fit\_success, fit\_inbounds and the 1.0$^\circ$ bound hold. It reports $\mathrm{TS}_{\rm offset} = 2(\ln\mathcal L_{\rm free} - \ln\mathcal L_{\rm centred})$, with no threshold and no label. Effect on the rules: none on thresholds or label definitions; the preregistered status of Q1 and Q2 is not voided.
+\end{description}
+
+\subsection{Deliverables}
+\label{sec:deliv}
+
+Whatever the outcome, the paper reports the Q1 test table (T1 to T5) with all labels, the Q2 $\mathrm{TS}_{\rm ext}$ and upper-limit tables, the Q3 budget table for all scenarios and variants, and the claims table of Appendix~\ref{app:claims} re-verified at submission. Every outcome is written up, including IEM residual, not extended and model-dependent.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Freeze and data}
+\label{sec:res-freeze}
+
+\LponeSentenceFreeze
+
+All numbers below are read from the outputs of the third run on the frozen data (\texttt{out-rerun3/}), whose \texttt{FREEZE.json} is the record of Sec.~\ref{sec:res-freeze}. The DS-01 gate value recorded in \texttt{VERDICT.json} is ``inconclusive''.
+
+\subsection{Q1 test table and label}
+\label{sec:res-q1}
+
+\LqoneVerdictSentence\ \LqoneRiderNoDetection\ \LqoneRiderCutsDiffer\ \LqoneRiderHalo
+
+\LqoneTtwoSentence\ Under IEM-STD the localisation returned fit\_success and fit\_inbounds both false, and the fitted position lies 1.0445$^\circ$ from the 4FGL-DR4 position. Under IEM-V06 fit\_success is true and fit\_inbounds false, and the fitted position lies 0.5861$^\circ$ away. Both positions fall outside the 0.5$^\circ$ radius of the acceptance test, no 95 per cent ellipse was written in either model, and the T2 cells of Table~\ref{tab:q1} print n/a. The T5 census on the relocalised ellipse is therefore not evaluable. No label among IEM residual, AGN candidate and unexplained is assigned: label (1) needs TS~$<25$, which neither B0-STD nor B0-V06 gives, and the unexplained outcome that A6(f) leaves open without an ellipse needs $\mathrm{TS}_{\rm curv} \ge 25$, which T3 does not give.
+
+The preregistered secondary census inside the catalogue ellipse finds $N_{\rm radio} = \LqoneCatRadioCount$ radio sources, none of them a WIBRaLS2 or KDEBLLACS member at any of the three cuts, with a chance rate $p_c = \LqoneCatChance$ at 10~mJy. This census enters no label.
+
+The TS of \jshort\ is \LqoneTsBzeroVseven\ under IEM-V07 (descriptive) and \LqoneTsDrfour\ in B0-STD on the DR4 span. With Omega Cen modelled as the King template the TS is \LqoneTsBoneStd\ under IEM-STD and \LqoneTsBoneVsix\ under IEM-V06; in the same B1-STD fit the King component carries an energy flux of $1.4995\times10^{-11}$~erg~cm$^{-2}$~s$^{-1}$ (0.1 to 100~GeV), against $9.836\times10^{-12}$ for the cluster point source in B0-STD. A negative delete-source TS means that the fit with \jshort\ returned a lower likelihood than the fit without it. The A6(d) sensitivity row with src\_roiwidth 30$^\circ$ gives TS 40.49 and an energy flux of $2.24\times10^{-12}$~erg~cm$^{-2}$~s$^{-1}$ for \jshort, against TS \LqoneTsBzeroStd\ in the primary B0-STD fit; the run does not write the primary energy flux of \jshort, so that cell has no primary counterpart. The light curve has \LqoneVarBins\ bins and $\mathrm{TS}_{\rm var} = \LqoneVar$, below the 99 per cent threshold of \LqoneVarThreshold, so the source is not variable under the T4 rule.
+
+\LqoneTthreeSentence\ The LogParabola model contains the PowerLaw ($\beta = 0$), so a negative value means the LogParabola fit did not reach the PowerLaw optimum; no curvature is detected.
+
+\begin{table}[ht]
+\centering\small
+\caption{Q1 test table. Cells are filled from \texttt{q1\_results.json} of rerun \#3 only; n/a marks a cell whose branch was not taken because no T2 ellipse was accepted.}
+\label{tab:q1}
+\begin{tabular}{@{}p{2.7cm}p{4.0cm}p{5.2cm}p{2.4cm}@{}}
+\toprule
+Test & Setting & Value & Rule threshold \\
+\midrule
+T1 TS & B0-STD, B0-V06, B0-V07, B1-STD, B1-V06, DR4 span & \LqoneTsBzeroStd; \LqoneTsBzeroVsix; \LqoneTsBzeroVseven; \LqoneTsBoneStd; \LqoneTsBoneVsix; \LqoneTsDrfour & 25 \\
+T2 localisation & B0-STD, B0-V06 & B0-STD: \LqoneSmajBzeroStd$\times$\LqoneSminBzeroStd~deg, PA \LqonePaBzeroStd~deg, offset \LqoneOffsetBzeroStd~deg, accepted \LqoneAcceptBzeroStd; B0-V06: \LqoneSmajBzeroVsix$\times$\LqoneSminBzeroVsix~deg, PA \LqonePaBzeroVsix~deg, offset \LqoneOffsetBzeroVsix~deg, accepted \LqoneAcceptBzeroVsix & 95\% ellipse \\
+T3 $\mathrm{TS}_{\rm curv}$ & B0-STD & \LqoneCurv & 25 \\
+T4 $\mathrm{TS}_{\rm var}$ & 1-year bins & \LqoneVar\ in \LqoneVarBins\ bins, 99\% threshold \LqoneVarThreshold; variable: \LqoneVariable & 99\% $\chi^2$ quantile \\
+T5 radio, $S_{843}$ cuts 5, 10, 25 mJy & relocalised and catalogue ellipse & relocalised ellipse: $N_{\rm radio} = \LqoneRadioCount$, $N_{\rm member} = \LqoneRadioMembers$ at 10 mJy; catalogue ellipse: $N_{\rm radio} = \LqoneCatRadioCount$ & 10 mJy (frozen) \\
+$p_c$ & 1000 control ellipses & 10 mJy: \LqoneChance; 5 mJy: \LqoneChanceFive; 25 mJy: \LqoneChanceTwentyfive; catalogue ellipse, 10 mJy: \LqoneCatChance & 0.10 \\
+Label & 10 mJy (frozen), 5 and 25 mJy reported & 10 mJy: \LqoneLabel; 5 mJy: \LqoneLabelFive; 25 mJy: \LqoneLabelTwentyfive & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Q2 extension test and limits}
+\label{sec:res-q2}
+
+\LqtwoVerdictSentence\ \LqtwoSentenceWidthPenalty\ \LqtwoRiderNoMorphology
+
+The King model alone gives $\mathrm{TS}_{\rm ext}$ = \LqtwoBoneStd\ under IEM-STD and \LqtwoBoneVsix\ under IEM-V06, so the primary value in each model is the Gaussian one, at the best grid width of \LqtwoWidthStd$^\circ$ (the third of the ten grid points) in both. The secondary rows of Table~\ref{tab:q2} carry no rule weight. Their values are in the thousands for the full band and for 100~MeV to 1~GeV, and \LqtwoSecTengevStd\ (IEM-STD) and \LqtwoSecTengevVsix\ (IEM-V06) for 10~GeV to 1~TeV; they are reported as computed and not interpreted here. The free-centre Gaussian of A7(e), with its width held at the primary best width, gives \LqtwoOffsetHalo, the centre offset being measured from the cluster centre; the row has no threshold and no label.
+
+The upper limits are the result of Q2. For each morphology the quoted limit is the larger of the IEM-STD and IEM-V06 limits, which is the IEM-V06 value for the King template and the 0.1 and 0.25$^\circ$ Gaussians and the IEM-STD value for the 0.5 and 1.0$^\circ$ Gaussians; the fraction in Table~\ref{tab:q2} is taken against the point-source flux of the same model. The King limit is $4.592\times10^{-11}$~erg~cm$^{-2}$~s$^{-1}$, or $1.658\times10^{35}$~erg~s$^{-1}$ at 5494~pc and \LqtwoUlKingFraction\ times the point-source flux. Every quoted limit exceeds the point-source flux of its model.
+
+\begin{table}[ht]
+\centering\small
+\caption{Q2 table. Cells are filled from \texttt{q2\_results.json} of rerun \#3 only. Upper limits are 95 per cent one-sided limits on the 0.1 to 100~GeV energy flux of the added component, the larger of the two IEMs.}
+\label{tab:q2}
+\begin{tabular}{@{}p{2.3cm}p{4.0cm}p{6.5cm}p{1.6cm}@{}}
+\toprule
+Test & Band and model & $\mathrm{TS}_{\rm ext}$ or limit & Rule threshold \\
+\midrule
+Primary (STD) & 3~GeV to 1~TeV, larger of B1 and B2 & \LqtwoPrimaryStd\ (B1: \LqtwoBoneStd; B2 best width: \LqtwoWidthStd~deg) & 16 \\
+Primary (V06) & same & \LqtwoPrimaryVsix\ (B1: \LqtwoBoneVsix; B2 best width: \LqtwoWidthVsix~deg) & 9 \\
+Secondary & five other bands, STD and V06 & 100~MeV to 1~TeV: \LqtwoSecFullStd, \LqtwoSecFullVsix; 100~MeV to 1~GeV: \LqtwoSecMeVtoGeVStd, \LqtwoSecMeVtoGeVVsix; 1 to 3~GeV: \LqtwoSecOnetothreeStd, \LqtwoSecOnetothreeVsix; 3 to 10~GeV: \LqtwoSecThreetotenStd, \LqtwoSecThreetotenVsix; 10~GeV to 1~TeV: \LqtwoSecTengevStd, \LqtwoSecTengevVsix & none \\
+Offset halo & 3~GeV to 1~TeV, STD, B2 width fixed & \LqtwoOffsetHalo & none \\
+Upper limits & King; 0.1, 0.25, 0.5, 1.0$^\circ$ Gaussians & Energy flux (erg~cm$^{-2}$~s$^{-1}$), luminosity at 5494~pc (erg~s$^{-1}$), fraction of the point-source flux. King: \Lsci{\LqtwoUlKing}, \Lsci{\LqtwoUlKingLuminosity}, \LqtwoUlKingFraction. 0.1$^\circ$: \Lsci{\LqtwoUlGaussTen}, \Lsci{\LqtwoUlGaussTenLuminosity}, \LqtwoUlGaussTenFraction. 0.25$^\circ$: \Lsci{\LqtwoUlGaussQuarter}, \Lsci{\LqtwoUlGaussQuarterLuminosity}, \LqtwoUlGaussQuarterFraction. 0.5$^\circ$: \Lsci{\LqtwoUlGaussHalf}, \Lsci{\LqtwoUlGaussHalfLuminosity}, \LqtwoUlGaussHalfFraction. 1.0$^\circ$: \Lsci{\LqtwoUlGaussOne}, \Lsci{\LqtwoUlGaussOneLuminosity}, \LqtwoUlGaussOneFraction & 2.71 profile drop \\
+Label & & \LqtwoLabel & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Q3 hard bound and budget table}
+\label{sec:res-q3}
+
+The fitted energy flux of Omega Cen (0.1 to 100~GeV) is $9.836\times10^{-12}$~erg~cm$^{-2}$~s$^{-1}$ in B0-STD (fractional error 0.0974) and $9.9215\times10^{-12}$ in B0-V06 (0.0628), so the IEM-STD minus IEM-V06 systematic is $8.55\times10^{-14}$~erg~cm$^{-2}$~s$^{-1}$. With $d = 5494 \pm 61$~pc the sampled $L_\gamma$ has a median of $3.55\times10^{34}$~erg~s$^{-1}$ and a 5 to 95 per cent range of 2.97 to $4.14\times10^{34}$~erg~s$^{-1}$. The B1-STD flux used as sensitivity is $1.4995\times10^{-11}$ (fractional error 0.0732).
+
+The hard bound is taken from the tracked file \texttt{out/q3\_hard.json} (commit 62ad27a1, sha256 \texttt{1ea5c98f\ldots e91f}), which uses no LAT data; the copy written by rerun \#3 has the same hash. \LqthreeVerdictSentence\ \LqthreeRiderTwoPrimaries\ \LqthreeHardSentence\ Two of the eight, B and D, reach a zero bound at $\sigma_v = 0.70$~mas~yr$^{-1}$. For C and H the recomputed and tabulated accelerations change $\dot E_{\rm max}$ by less than the factor 2 that would carry both as variants, so the hard budget uses the recomputed values at both $\sigma_v$.
+
+$N_{\rm req}$ is 0 in the four V-ATNF variants and 4, 5, 16 and 16 in the four V-Prager variants (Table~\ref{tab:q3}). The category is therefore ``known pulsars suffice'' under V-ATNF and ``within published populations'' under V-Prager, under both efficiency models and both values of $\sigma_v$, and the primary variant gives $N_{\rm req} = \LqthreePrimaryNreq$.
+
+\LqthreeSentenceResidual\ Under N2 the fifth percentile $R_{05}$ is \LqthreeVoneStwoRfive, above 1, so the N2 bound is vacuous and only the N0 statement constrains a non-pulsar component: the 19 pulsars supply at least \LqthreeResidualX\ per cent of \Lgam\ and the residual is at most \LqthreeResidualXInv\ per cent.
+
+\begin{table}[ht]
+\centering\small
+\caption{Q3 budget table, one block per scenario N0, N1, N2, filled from \texttt{q3\_results.json} of rerun \#3 only. $N_{\rm req}$ does not depend on the scenario and is repeated in each block. The verdict is model-dependent, so the table is published as a sensitivity result.}
+\label{tab:q3}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Variant (efficiency, prior, $\sigma_v$) & $R_{05}$ & $R_{16}$ & median $R$ & $R_{84}$ & $R_{95}$ & $N_{\rm req}$ \\
+\midrule
+\multicolumn{7}{@{}l}{Scenario N0} \\
+E-3PC, V-ATNF, 0.81 (primary) & \LqthreeVoneSzeroRfive & \LqthreeVoneSzeroRsixteen & \LqthreeVoneSzeroRfifty & \LqthreeVoneSzeroReightyfour & \LqthreeVoneSzeroRnintyfive & \LqthreeVoneNreq \\
+E-3PC, V-ATNF, 0.70 & \LqthreeVtwoSzeroRfive & \LqthreeVtwoSzeroRsixteen & \LqthreeVtwoSzeroRfifty & \LqthreeVtwoSzeroReightyfour & \LqthreeVtwoSzeroRnintyfive & \LqthreeVtwoNreq \\
+E-3PC, V-Prager, 0.81 & \LqthreeVthreeSzeroRfive & \LqthreeVthreeSzeroRsixteen & \LqthreeVthreeSzeroRfifty & \LqthreeVthreeSzeroReightyfour & \LqthreeVthreeSzeroRnintyfive & \LqthreeVthreeNreq \\
+E-3PC, V-Prager, 0.70 & \LqthreeVfourSzeroRfive & \LqthreeVfourSzeroRsixteen & \LqthreeVfourSzeroRfifty & \LqthreeVfourSzeroReightyfour & \LqthreeVfourSzeroRnintyfive & \LqthreeVfourNreq \\
+E-0.08, V-ATNF, 0.81 & \LqthreeVfiveSzeroRfive & \LqthreeVfiveSzeroRsixteen & \LqthreeVfiveSzeroRfifty & \LqthreeVfiveSzeroReightyfour & \LqthreeVfiveSzeroRnintyfive & \LqthreeVfiveNreq \\
+E-0.08, V-ATNF, 0.70 & \LqthreeVsixSzeroRfive & \LqthreeVsixSzeroRsixteen & \LqthreeVsixSzeroRfifty & \LqthreeVsixSzeroReightyfour & \LqthreeVsixSzeroRnintyfive & \LqthreeVsixNreq \\
+E-0.08, V-Prager, 0.81 & \LqthreeVsevenSzeroRfive & \LqthreeVsevenSzeroRsixteen & \LqthreeVsevenSzeroRfifty & \LqthreeVsevenSzeroReightyfour & \LqthreeVsevenSzeroRnintyfive & \LqthreeVsevenNreq \\
+E-0.08, V-Prager, 0.70 & \LqthreeVeightSzeroRfive & \LqthreeVeightSzeroRsixteen & \LqthreeVeightSzeroRfifty & \LqthreeVeightSzeroReightyfour & \LqthreeVeightSzeroRnintyfive & \LqthreeVeightNreq \\
+\midrule
+\multicolumn{7}{@{}l}{Scenario N1} \\
+E-3PC, V-ATNF, 0.81 (primary) & \LqthreeVoneSoneRfive & \LqthreeVoneSoneRsixteen & \LqthreeVoneSoneRfifty & \LqthreeVoneSoneReightyfour & \LqthreeVoneSoneRnintyfive & \LqthreeVoneNreq \\
+E-3PC, V-ATNF, 0.70 & \LqthreeVtwoSoneRfive & \LqthreeVtwoSoneRsixteen & \LqthreeVtwoSoneRfifty & \LqthreeVtwoSoneReightyfour & \LqthreeVtwoSoneRnintyfive & \LqthreeVtwoNreq \\
+E-3PC, V-Prager, 0.81 & \LqthreeVthreeSoneRfive & \LqthreeVthreeSoneRsixteen & \LqthreeVthreeSoneRfifty & \LqthreeVthreeSoneReightyfour & \LqthreeVthreeSoneRnintyfive & \LqthreeVthreeNreq \\
+E-3PC, V-Prager, 0.70 & \LqthreeVfourSoneRfive & \LqthreeVfourSoneRsixteen & \LqthreeVfourSoneRfifty & \LqthreeVfourSoneReightyfour & \LqthreeVfourSoneRnintyfive & \LqthreeVfourNreq \\
+E-0.08, V-ATNF, 0.81 & \LqthreeVfiveSoneRfive & \LqthreeVfiveSoneRsixteen & \LqthreeVfiveSoneRfifty & \LqthreeVfiveSoneReightyfour & \LqthreeVfiveSoneRnintyfive & \LqthreeVfiveNreq \\
+E-0.08, V-ATNF, 0.70 & \LqthreeVsixSoneRfive & \LqthreeVsixSoneRsixteen & \LqthreeVsixSoneRfifty & \LqthreeVsixSoneReightyfour & \LqthreeVsixSoneRnintyfive & \LqthreeVsixNreq \\
+E-0.08, V-Prager, 0.81 & \LqthreeVsevenSoneRfive & \LqthreeVsevenSoneRsixteen & \LqthreeVsevenSoneRfifty & \LqthreeVsevenSoneReightyfour & \LqthreeVsevenSoneRnintyfive & \LqthreeVsevenNreq \\
+E-0.08, V-Prager, 0.70 & \LqthreeVeightSoneRfive & \LqthreeVeightSoneRsixteen & \LqthreeVeightSoneRfifty & \LqthreeVeightSoneReightyfour & \LqthreeVeightSoneRnintyfive & \LqthreeVeightNreq \\
+\midrule
+\multicolumn{7}{@{}l}{Scenario N2} \\
+E-3PC, V-ATNF, 0.81 (primary) & \LqthreeVoneStwoRfive & \LqthreeVoneStwoRsixteen & \LqthreeVoneStwoRfifty & \LqthreeVoneStwoReightyfour & \LqthreeVoneStwoRnintyfive & \LqthreeVoneNreq \\
+E-3PC, V-ATNF, 0.70 & \LqthreeVtwoStwoRfive & \LqthreeVtwoStwoRsixteen & \LqthreeVtwoStwoRfifty & \LqthreeVtwoStwoReightyfour & \LqthreeVtwoStwoRnintyfive & \LqthreeVtwoNreq \\
+E-3PC, V-Prager, 0.81 & \LqthreeVthreeStwoRfive & \LqthreeVthreeStwoRsixteen & \LqthreeVthreeStwoRfifty & \LqthreeVthreeStwoReightyfour & \LqthreeVthreeStwoRnintyfive & \LqthreeVthreeNreq \\
+E-3PC, V-Prager, 0.70 & \LqthreeVfourStwoRfive & \LqthreeVfourStwoRsixteen & \LqthreeVfourStwoRfifty & \LqthreeVfourStwoReightyfour & \LqthreeVfourStwoRnintyfive & \LqthreeVfourNreq \\
+E-0.08, V-ATNF, 0.81 & \LqthreeVfiveStwoRfive & \LqthreeVfiveStwoRsixteen & \LqthreeVfiveStwoRfifty & \LqthreeVfiveStwoReightyfour & \LqthreeVfiveStwoRnintyfive & \LqthreeVfiveNreq \\
+E-0.08, V-ATNF, 0.70 & \LqthreeVsixStwoRfive & \LqthreeVsixStwoRsixteen & \LqthreeVsixStwoRfifty & \LqthreeVsixStwoReightyfour & \LqthreeVsixStwoRnintyfive & \LqthreeVsixNreq \\
+E-0.08, V-Prager, 0.81 & \LqthreeVsevenStwoRfive & \LqthreeVsevenStwoRsixteen & \LqthreeVsevenStwoRfifty & \LqthreeVsevenStwoReightyfour & \LqthreeVsevenStwoRnintyfive & \LqthreeVsevenNreq \\
+E-0.08, V-Prager, 0.70 & \LqthreeVeightStwoRfive & \LqthreeVeightStwoRsixteen & \LqthreeVeightStwoRfifty & \LqthreeVeightStwoReightyfour & \LqthreeVeightStwoRnintyfive & \LqthreeVeightNreq \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{The failed localisation.}
+The limiting result of this study is T2. In all three B0 fits the TS of \jshort\ exceeds 25 (\LqoneTsBzeroStd, \LqoneTsBzeroVsix\ and \LqoneTsBzeroVseven), so the label rule cannot call the catalogue entry an IEM residual. The A6(f) procedure nevertheless returns no accepted position: under IEM-STD the fit neither converged nor stayed in bounds and ended 1.0445$^\circ$ from the catalogue position, and under IEM-V06 it converged against a boundary 0.5861$^\circ$ away. Q1 therefore stays at the fourth outcome, and the paper assigns none of the labels IEM residual, AGN candidate or unexplained. The TS values measure the likelihood gain from a point source held at the catalogue position; without an accepted ellipse they carry no information on where the emission sits or what produces it. The difference between the two diffuse models (\LqoneTsBzeroStd\ against \LqoneTsBzeroVsix) and the north-south residual gradient at 0.1 to 0.3~GeV found by the DS-01 localization diagnosis (Sec.~\ref{sec:q1}, T3) both involve the diffuse model, and this study did not test whether either one caused the localisation to fail.
+
+\paragraph{The King model and the halo annotation.}
+With Omega Cen as a King template, the TS of \jshort\ is \LqoneTsBoneStd\ under IEM-STD and \LqoneTsBoneVsix\ under IEM-V06, and the King component carries $1.4995\times10^{-11}$~erg~cm$^{-2}$~s$^{-1}$ against $9.836\times10^{-12}$ for the B0-STD point source. The cluster-halo annotation follows from the first of these numbers. The negative value records that the B1-STD fit with \jshort\ returned a lower likelihood than the fit without it. It is reported as computed, as is the negative $\mathrm{TS}_{\rm curv}$ of T3; the rules set no floor on either, and neither enters a label, because the annotation does not alter the Q1 outcome and condition (2)(c) is not reached once T2 has failed.
+
+\paragraph{Two TS values for one source.}
+OCS-DS01-FERMI-1 \citep{OCSDS01Fermi1} recorded its own TS for \jshort\ with Omega Cen modelled as a King profile, on a 14-year dataset centred on the DS-01 position, and reached the verdict ``inconclusive''. The present B1-STD value, \LqoneTsBoneStd, comes from a region centred on the cluster, a model region of 15$^\circ$ and the 18.2-year span, and the B0-STD value is \LqoneTsBzeroStd. The two analyses differ in region, span, centre and model, and the present study does not read, reuse or alter the DS-01 verdict; the values are listed with their datasets and are not reconciled here.
+
+\paragraph{DR4 span against full mission.}
+On the 4FGL-DR4 span the B0-STD TS is \LqoneTsDrfour, against \LqoneTsBzeroStd\ on the full mission, a difference of 0.26. Claims-table row 3 leaves open how the catalogue's 5.111$\sigma$ converts to a TS (about 26 or about 36 depending on the convention), so no comparison with the catalogue significance is drawn, and only TS values computed from this study's fits are quoted.
+
+\paragraph{Extension.}
+The primary test gives $\mathrm{TS}_{\rm ext}$ = \LqtwoPrimaryStd\ under IEM-STD, below 16, and \LqtwoPrimaryVsix\ under IEM-V06, below 9. It takes the larger of the King and best-width Gaussian statistics with no penalty for the width scan; subtracting a penalty could only lower the statistic, so its omission cannot move the label away from ``not extended''. Every quoted upper limit exceeds the point-source flux of its model, from \LqtwoUlGaussTenFraction\ times for the 0.1$^\circ$ Gaussian to \LqtwoUlGaussOneFraction\ times for the 1.0$^\circ$ Gaussian, so the limits do not require an extended component to be fainter than the point source. The large secondary values below 1~GeV and in the full band, and the 10~GeV to 1~TeV values of \LqtwoSecTengevStd\ and \LqtwoSecTengevVsix, have no rule weight; the preregistration fixes no check of the models in those bands, and they are not read as evidence for or against extension. The offset-halo statistic, $\mathrm{TS}_{\rm offset} = 3.5$, carries no threshold.
+
+\paragraph{The pulsar budget and its inputs.}
+The Q3 verdict is model-dependent because of the spin-down prior alone: the four V-ATNF variants give $N_{\rm req} = 0$ and the four V-Prager variants give 4 to 16, whichever efficiency model and $\sigma_v$ are used. The two relations differ by the factor 3.7 of claims-table row 26, whose origin is not resolved (Sec.~\ref{sec:q3}), so the category rests on an unresolved constant. Four input caveats bear on the hard bound. First, the C and H accelerations do not reproduce from the tabulated terms (rows 22 and 23); in the run they change $\dot E_{\rm max}$ by less than a factor 2, so no variant was carried, but H alone contributes $2.13\times10^{35}$ of the $\Shard = 4.19\times10^{35}$~erg~s$^{-1}$ at $\sigma_v = 0.81$~mas~yr$^{-1}$ (\texttt{q3\_hard.json}), and the A1 hypothesis of a misprinted Galactic term for H, which would lower its acceleration, was not evaluated. Second, the printed Shklovskii terms of A, C, D and H do not follow from the printed proper motions at 5494~pc (Sec.~\ref{sec:data-psr}); the inputs keep the printed values, and D is one of the two pulsars that reach a zero bound at $\sigma_v = 0.70$~mas~yr$^{-1}$. Third, version 2 of \citet{ColomiBernadich2026v1} revises some inputs, among them the Shklovskii term of A; the run uses the frozen version 1 values. Fourth, the C misprint of Sec.~\ref{sec:data-psr} is kept as printed.
+
+\paragraph{Scenarios and the residual statement.}
+N1 is circular with $L_\gamma$ under the constant-efficiency variant (Sec.~\ref{sec:q3}), so its primary $R_{05}$ of \LqthreeVoneSoneRfive\ is not an independent test of the pulsar reading. The residual statement is printed with its frozen wording, and its N2 clause is vacuous because $R_{05}$ under N2 is \LqthreeVoneStwoRfive. The N0 clause is the one that constrains a non-pulsar component: at least \LqthreeResidualX\ per cent of $L_\gamma$ from the 19 pulsars and at most \LqthreeResidualXInv\ per cent left over. $R_{05}$ is a percentile of the prior-predictive distribution, without demonstrated frequentist coverage, and the statement neither confirms nor excludes the dark-matter readings of \citet{Brown2019} and \citet{ReynosoCordova2021}.
+
+\paragraph{Data that would change each verdict.}
+Any change of threshold or label rule after the first fit voids the preregistered status of the affected question (Sec.~\ref{sec:amend}), so each item below would be a new analysis outside this preregistration. For Q1, the outcome changes only if a localisation of \jshort\ converges in bounds within 0.5$^\circ$ of the catalogue position under both IEM-STD and IEM-V06; a diffuse model that removes the residual gradient near the source, or a longer exposure, could allow it, and the T5 census and labels (2)(a), (2)(b) and (2)(d) would then become evaluable. For Q2, an extended label needs the primary $\mathrm{TS}_{\rm ext}$ to reach 16 under IEM-STD and 9 under IEM-V06 from the present \LqtwoPrimaryStd\ and \LqtwoPrimaryVsix, and only data beyond the frozen span above 3~GeV could give a different value under the same rule. For Q3, the verdict would stop being model-dependent if the factor 3.7 between the two spin-down relations were resolved, because the four variants of each relation already agree with one another; measured period derivatives for more of the eleven pulsars without $\dot P$, a resolution of the C, H and Shklovskii discrepancies, and a frozen adoption of the version 2 inputs would each change the inputs of the hard bound and the population draws.
+
+\section*{Acknowledgements}
+
+This research has made use of data obtained through the High Energy Astrophysics Science Archive Research Center Online Service, provided by the NASA/Goddard Space Flight Center. This research has made use of the VizieR catalogue access tool, CDS, Strasbourg, France (DOI: 10.26093/cds/vizier). This publication makes use of data products from the Wide-field Infrared Survey Explorer, which is a joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, funded by the National Aeronautics and Space Administration. The author thanks the maintainers of the NASA Astrophysics Data System and arXiv, on which the citation verification for this work relied.
+
+\section*{Data availability}
+
+All inputs are public. The Fermi-LAT photon and spacecraft data come from the FSSC LAT Data Server, with the HEASARC weekly files as the fallback route (Sec.~\ref{sec:data-route}); the 4FGL-DR4 catalogue, the extended-source templates and the interstellar emission models are the files named in Sec.~\ref{sec:data-iem} and Table~\ref{tab:iem}; the pulsar inputs are Table~1 of \citet{ColomiBernadich2026v1} (arXiv v1); and the counterpart catalogues of Sec.~\ref{sec:data-t5} were retrieved from VizieR. The frozen time span is recorded in \texttt{FREEZE.json}, and the numbers of Sec.~\ref{sec:results} are read from the run outputs in \texttt{out-rerun3/}.
+
+\appendix
+
+\section{Claims table of the preregistration}
+\label{app:claims}
+
+The table reproduces the claims table of the preregistration (Sec.~10) in condensed form. All query dates are 2026-10-19. ``TAP'' is the HEASARC TAP service \texttt{heasarc.gsfc.nasa.gov/xamin/vo/tap} (table \texttt{fermilpsc}, the Fermi LAT 14-Year Point Source Catalog, 4FGL-DR4); ``arXiv HTML'' is \texttt{arxiv.org/html/2603.21845v1}. The status column is the one printed in the preregistration. It is to be re-verified at submission.
+
+{\small
+\begin{longtable}{@{}r p{7.4cm} p{3.6cm} p{2.0cm}@{}}
+\toprule
+\# & Claim & Source or query & Status \\
+\midrule
+\endhead
+1 & \jname: RA 201.3618, Dec $-47.1146$, $l$ 308.9213, $b$ 15.3613; 95\% semi-axes 0.1211 $\times$ 0.1138 deg, PA $-40.73$; data\_release 4 & TAP, name query & re-queried \\
+2 & Same row: detection\_significance 5.111$\sigma$; energy flux $2.4469\times10^{-12} \pm 6.19\times10^{-13}$ erg cm$^{-2}$ s$^{-1}$; LogParabola, index 2.7055 $\pm$ 0.2625, $\beta$ 0.3891 $\pm$ 0.1641, $E_{\rm peak}$ 668.6 MeV, pivot 1655.4 MeV, curve significance 2.98; PL index 2.4458 $\pm$ 0.1277; variability index 16.347; unassociated; analysis\_flags 16 & TAP, same query & re-queried \\
+3 & Conversion of 5.111$\sigma$ to TS: $\mathrm{TS}=\sigma^2$ gives about 26; a 4-degree-of-freedom conversion would give about 36; the HEASARC column does not state the convention & scipy conversion; FSSC page; \citet{Abdollahi2020} & UNVERIFIED which convention applies \\
+4 & analysis\_flags 16 is bit 5, Flag~5, the confusion flag; the alternative diffuse model for Flags 1 to 3 was \texttt{gll\_iem\_v06} & \citet{Abdollahi2022} near Table~4; \citet{Abdollahi2020} Secs.~3.7.1, 3.7.3 & re-read; in-text statement relied on \\
+5 & Omega Cen: 4FGL~J1326.6$-$4729, RA 201.6654, Dec $-47.4930$, semi-axes 0.0283 $\times$ 0.0276 deg, detection\_significance 25.8848$\sigma$, energy flux $9.0707\times10^{-12} \pm 7.01\times10^{-13}$, LogParabola, $\beta$ 0.5477, $E_{\rm peak}$ 1609 MeV, glc, association ``Omega Cen'' (Bayesian 0.9979), flags 0 & TAP & re-queried \\
+6 & Neighbour 4FGL~J1328.5$-$4727: BL Lac (2MASS J13284063$-$4727496), significance 19.9046$\,\sigma$, energy flux $8.1177\times10^{-12}$ & TAP & re-queried \\
+7 & \jshort\ absent from 4FGL-DR3; omega Cen there has Signif\_Avg 27.74655, Energy\_Flux100 $1.07638\times10^{-11}$ & CDS IX/67 \texttt{4fgldr3.dat} & re-queried \\
+8 & ADS has zero records for \texttt{full:"J1325.4-4706"}, \texttt{full:"4FGL J1325.4"}, \texttt{abs:"J1325.4-4706"}, \texttt{full:"1325.4-4706"} & ADS API, 4 queries & re-queried; coverage incomplete \\
+9 & Separation from the cluster centre: 25.80 arcmin (Harris centre), 25.54 arcmin (MvM05 centre); from DS-01: 4.15 arcmin; 4FGL~J1326.6$-$4729 from the MvM05 centre: 1.43 arcmin; tidal radius 48.0 arcmin & astropy separation, row 1 coordinates & computed \\
+10 & 4FGL-DR4 span 2008-08-04 to 2022-08-02, 7194 sources, TS $>25$, 50 MeV to 1 TeV; \texttt{gll\_psc\_v35.fit} 7819200 bytes & FSSC 14-year catalogue page; \citealt{Ballet2023} & fetched \\
+11 & IEM and isotropic file URLs, status and sizes as in Table~\ref{tab:iem} & HTTP HEAD & HTTP 200 for all four \\
+12 & HEASARC weekly photon directory lists w958 and w959 as the latest files & directory listing & listing parsed before the freeze; freeze record first written 2026-10-23, regenerated 2026-11-03 (stop w960, w961 dropped) \\
+13 & \citet{McLaughlinvdM2005} NGC 5139 single-mass King fit: Conc 1.31 ($+0.05$, $-0.03$), $r_0$ 141.200 arcsec, $W_0$ 6.20, distance 5.3 kpc (assumed there, from Harris 1996; their Sec.~4.2.1 and Table~9) & CDS J/ApJS/161/304 & re-queried \\
+14 & King template sha256 \texttt{cfc2efc6\ldots4925} at \texttt{ocs-ds01-fermi-1} commit 5c68248 & sha256sum & computed \\
+15 & \citet{ColomiBernadich2026v1}: 19 MSPs; new pulsar S; significant $\dot P$ for eight; no pulsations detected; no folded pulsar above about 10\% of the flux (v1 Sec.~5.1 folds A, G, H and K); 17 yr of P8R3\_SOURCE data; intermediate-mass black hole (IMBH) limit below $10^5\,\msun$ at 90\% (v2: $8\times10^{4}$) & arXiv HTML Secs.~5.1, 6, abstract & re-read \\
+16 & Same paper, v1: $L_\gamma = 3.6 \pm 0.3\times10^{34}$ erg s$^{-1}$ ``consistent with a population of 20 to 30 MSPs''; \citet{deMenezes2019} about 25 with mean $\dot E$ $1.8\times10^{34}$ and efficiency 0.08 (that paper prints no count; $24.8 = 3.57\times10^{34}/(1.8\times10^{34}\times0.08)$ is derived, and v1 Sec.~6.2 prints about 25 as de Menezes's prediction; \citet{deMenezes2019} is cited for $\dot E$ and $\eta$ only); $d=5494 \pm 61$ pc; $\sigma_v$ 0.81 mas yr$^{-1}$; $r_c$ 2.88 arcmin; $\log B \sim \mathcal N(8.47, 0.33)$; measured spin-down powers not summed & arXiv:2603.21845v1 Secs.~1, 6.1.1, 6.1.2, 6.2.3 & re-read \\
+17 & \citet{Haeberle2025}: kinematic distance $5494 \pm 61$ pc & ADS 2025ApJ...983...95H & re-read \\
+18 & \citet{deMenezes2019}: $N_{\rm MSP} = L_\gamma/(\dot E_{\rm mean}\eta)$; $\dot E_{\rm mean} = (1.8 \pm 0.7)\times10^{34}$; $\eta=0.08$ from \citet{Abdo2010}; regression with 0.40 dex scatter & arXiv:1811.06957v2 Sec.~3.6 & re-read \\
+19 & \citet{ReynosoCordova2021}: $n = 45^{+22}_{-16}$; \citet{Brown2019}: dark-matter annihilation reading & \citet{ReynosoCordova2021}: JCAP 2021 abstract, and arXiv v1 Table~I ($31.78^{+18.77}_{-7.97}$ at 95\%); \citet{Brown2019}: ADS abstract, for the dark-matter reading & re-read \\
+20 & Pulsar parameters, Shklovskii and Galactic terms (Table~\ref{tab:psr} and the eleven periods of Sec.~\ref{sec:data-psr}) & arXiv HTML Tables 1, D.1, D.2 & re-read \\
+21 & Recomputed $a_{\rm up}$ agrees with tabulated $a_{\rm LOS,c}$ to 0.1\% for A, B, D, E, G, K & arithmetic on row 20 & computed \\
+22 & C recomputed $+4.64\times10^{-10}$ vs tabulated $-2.75 \pm 13.6\times10^{-10}$; H recomputed $+5.44\times10^{-9}$ vs tabulated $4.58\times10^{-9}$ (ratio $1.19 \pm 0.11$, 2.0 tabulated $\sigma$) & same & computed; unresolved (see A1) \\
+23 & Table~4 prints the H spin-frequency derivative as $-6.2768(3)\times10^{15}$ Hz s$^{-1}$ (exponent sign missing); printed $\dot P$ matches $\nu$ 396.758 Hz with $\dot\nu=-6.2768\times10^{-15}$ & arXiv HTML Table 4 & noted as a typo \\
+24 & \citet{Smith2023}: $L_h=\sqrt{10^{33}\,\mathrm{erg\,s^{-1}}\,\dot E}$ (Eq.~25); two decades of dispersion; $I=10^{45}$ g cm$^2$ & arXiv:2307.11132 Sec.~6.7 & re-read \\
+25 & 3PC FITS (944640 bytes, sha256 \texttt{df6e6107\ldots5ab10}): 144 rows with $P<30$ ms, 125 with LUMG and EDOT; $\log_{10}(L/\sqrt{10^{33}\dot E})$ mean $-0.253$, median $-0.224$, s.d. 0.514; median efficiency 0.133; $B_S = 3.2\times10^{19}\sqrt{P\dot P}$ & astropy on the file & computed; $P<30$ ms cut is a work-unit definition \\
+26 & \citet{Prager2017} prints $7.96\times10^{-10}$ m s$^{-2}$ for $B=2\times10^8$ G, $P=2$ ms; with $B_S=3.2\times10^{19}\sqrt{P\dot P}$ the same inputs give $\dot P_{\rm int}$ $1.95\times10^{-20}$, a factor 3.7 above & arXiv:1612.04395 Sec.~5.1.1; A2 check of Eq.~14 & computed; unresolved \\
+27 & Counterpart leads: SUMSS 24.4 mJy at 3.9 arcmin from the LAT centroid; two eRASS1 sources at 3 to 4 arcmin & scour ledger, Gap~1 & UNVERIFIED on purpose; re-queried at T5 \\
+28 & The DS-01 preregistration prints ``TS 5.11'' for \jshort\ and ``TS 25.88'' for omega Cen; the HEASARC columns are detection\_significance in $\sigma$ & file read, rows 1 and 5 & noted for the DS-01 lane \\
+\bottomrule
+\end{longtable}
+}
+
+\bibliographystyle{apalike}
+\bibliography{../references,gamma-extra}
+
+\end{document}

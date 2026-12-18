@@ -1,0 +1,152 @@
+% DS-01 MNRAS paper, Sections 2 (Data) and 3 (Methods), Tables T1 and T2.
+% WU OCS-DS01-EXPAND-DATA-METHODS-1 (D201), lane W-D2, 2026-10-19.
+% Include with \input{} from the (not yet written) MNRAS main file. No Fermi-LAT results here (Sec. 5 pending).
+% Source tags: X = research/ds01-archival-1/context/EXTENDED-DS01.md, M = RNAAS-DRAFT-DS01.md, D23 = D23-SUMMARY.md
+% (all @9396c64); OUT = paper/ds01/DS01-PAPER-OUTLINE.md @ae0437e; G = paper/ds01/mnras/data/gaia_dsc_qsoc_output.csv.
+% \bnd{name}{value}: value a bounds-campaign work unit (D188-D194) will re-derive; D195/W-D1 results fill it. Listed in board/notes/DS01-EXPAND-S2S3.md.
+\providecommand{\bnd}[2]{\textbf{[PENDING: #1]} #2}
+
+\section{Data}
+\label{sec:data}
+% src: X:35 @9396c64
+Table~\ref{tab:data} lists the products used. All queries were anonymous and were made on 2026-10-09 and 2026-10-10, using Python 3.14.1, astropy 7.2.0 \citep{Astropy2013,Astropy2018,Astropy2022}, astroquery 0.4.11 \citep{Ginsburg2019}, pyvo 1.8.1, numpy 2.4.4 \citep{Harris2020} and scipy 1.18.0 \citep{Virtanen2020}; the light-curve figure uses Matplotlib \citep{Hunter2007}, and the low-state and zero-point scripts use pandas \citep{Pandas2020}. % src: X:35; software cites round 22 (batch 83 (1)). OUT D2: no machine record of the environment exists.
+Magnitudes are as catalogued and are not corrected for extinction unless stated.
+
+\begin{table*}
+\centering
+\caption{Data products used for OCS-DS-01 (hereafter DS-01). Coverage is at the position of the source.}
+\label{tab:data}
+\begin{tabular}{p{4.6cm}p{6.2cm}p{4.8cm}}
+\hline
+Product & Coverage & Use \\
+\hline
+% src: X:39-58 @9396c64 (Table 1 rows, rebuilt)
+Gaia DR3 \citep{Prusti2016,Vallenari2023} & astrometry, three-band photometry, 27 $G$ transits, MJD 56898--57829 & membership, light curve, classification \\
+NOIRLab Source Catalog DR2 (DECam) & 864 per-exposure rows on 44 nights, MJD 56289--58680 & independent light curve and proper motion \\
+SkyMapper DR4 \citep{Onken2024,SkyMapperDR4} & mean epoch MJD $58502\pm179$; single epochs 2018--2020 & post-fade optical state \\
+ATLAS forced photometry \citep{Tonry2018,Heinze2018,Smith2020} & $c$ and $o$ bands, MJD 57447 onward with gaps & fourth low state \\
+GALEX AIS & MJD 54183 and 55696 & ultraviolet excess \\
+Swift 2SXPS \citep{Evans2020} & 7 detection rows, 2009--2012 & X-ray counterpart \\
+eROSITA eRASS1 \citep{Merloni2024} and eRASS:3 \citep{RamosCeja2026} & early 2020; cumulative 2020--2021 & X-ray counterparts \\
+Einstein IPC catalogue 2E & 1979--1981 & weak X-ray counterpart \\
+Fermi-LAT 4FGL-DR4 \citep{Abdollahi2022,Ballet2023} and eRASS:4 counterpart list \citep{Mayer2024} & 14 yr of LAT data to 2022-08; eRASS:4 & catalogue geometry only (Section~\ref{sec:fermi}) \\
+Classification and membership tables \citep{Tranin2022, HuntReffert2024, Hughes2022, Mowlavi2021, Holl2023, Quintin2024} & rows at the star, or at the Swift and eRASS source & independent classifiers and diagnostics \\
+XMM slew XMMSL3, 2RXS, WISE AGN, Milliquas v8 & all-sky & null cross-matches \\
+DASCH DR7 & 2624 plates on the source, the last in 1989; 25 deep plates (limits 17.2--17.9) with PSF photometry & historical outburst search \\
+SuperCOSMOS Sky Survey & UKST epochs 1975.2, 1984.2, 1991.2 & historical optical state \\
+ROSAT PSPC-B, sequence RP300057N00 & 1992-01-24 to 1992-02-04, live time 11\,153~s & X-ray flux limit \\
+Swift UVOT exposure maps & 19 pointing segments within 0.3~deg, 2007--2015; none covers the source & footprint check only \\
+VHS, CatWISE2020, NEOWISE-R, TIC & single epochs & infrared and TESS-magnitude context \\
+RACS, SUMSS, TGSS, GLEAM-300 & 150~MHz to 1.66~GHz & radio limits \\
+oMEGACat & cluster systemic velocity, distance & follow-up expectations \\
+\hline
+\end{tabular}
+\end{table*}
+
+\subsection{Gaia}
+% src: X:60 @9396c64; D23:7-8 @9396c64
+The Gaia DR3 source table was queried for the star, and the epoch photometry ($G$, $BP$, $RP$ transits) was retrieved through the archive DataLink service. The cluster mean proper motion used for the sweep selection, $(-3.246,\,-6.741)$~mas\,yr$^{-1}$, is the median of 11\,940 stars inside a great-circle radius of 12~arcmin with $G<18$, RUWE\,$<1.4$ and a proper motion within 1~mas\,yr$^{-1}$ of a first-guess centre. The median parallax of those stars is 0.160~mas without zero-point correction. The relation to the other cluster parallaxes used here is stated in Section~\ref{sec:meth-member}. % src: X:60; count 11,940 per D762 and board/notes/K-11940-STATS_2026-11-12.md (Tim 2026-11-12 "Print 11,940"); re-queried at AIP TAP 2026-11-13: N = 11940, median PM (-3.2464, -6.7412), median parallax 0.1601 mas
+The local comparison mean, weighted over the 6996 catalogue members in the 25--31~arcmin ring, is $(-3.249,\,-6.740)$~mas\,yr$^{-1}$. It differs from the global mean by 0.008~mas\,yr$^{-1}$ ($\chi^2=0.28$ on 2 degrees of freedom, $p=0.87$), so the two choices move the offset statistic by 0.02 and the headline test uses the local mean. % src: OUT 6.1 (D189 REPORT)
+Table~\ref{tab:gaia} gives the Gaia DR3 properties of the source.
+
+\begin{table}
+\caption{Gaia DR3 properties of OCS-DS-01 (Gaia DR3 6083772968079356544). $G=18.98$ is the catalogue \texttt{phot\_g\_mean\_mag} (the mean of all 27 epoch transits is 19.00, and of the 24 flag-passing transits 18.99), 18.85 is the bright-state level used in Section~4, and 18.70 is the dereddened magnitude of Section~\ref{sec:meth-uv} at $E(B-V)=0.114$.}
+\label{tab:gaia}
+\small
+\begin{tabular}{p{3.6cm}p{4.2cm}}
+\hline
+Quantity & Value \\
+\hline
+% src: X:114-129 @9396c64 (Table 2 rows, rebuilt); DSC and QSOC rows re-read from the archive, G (sha256 74f6a751...)
+Position (ICRS, deg) & 201.418492, $-47.057149$ \\
+Distance from cluster centre & 27.8~arcmin (1668~arcsec; 44~pc projected; 10.8 core radii of 155~arcsec, \citealt{Henleywillis2018}; 155~arcsec is 3.9~pc at the 5.2~kpc distance that work assumed) \\
+$G$ (mean), $BP-RP$ & 18.98, 0.21 \\
+RUWE; $BP/RP$ excess factor & 0.89; 1.139 \\
+Proper motion (mas\,yr$^{-1}$) & $-3.46\pm0.34$, $-7.32\pm0.32$ \\
+Parallax (mas) & $-0.04\pm0.32$ \\
+$G$ CCD observations; $BP$, $RP$ observations & 198; 24, 24 \\
+Variability classifier (\texttt{vari\_best\_class}) & CV, score 0.129 \\
+Discrete Source Classifier (DSC) combined-model probabilities (quasar, galaxy, star, white dwarf) & 0.0276, $6.6\times10^{-7}$, $7.5\times10^{-5}$, 0.972 \\
+DSC labels (\texttt{classlabel\_dsc}; \texttt{classlabel\_dsc\_joint}) & whitedwarf; unclassified \\
+QSOC flags and redshift (\texttt{flags\_qsoc}; \texttt{redshift\_qsoc}) & 4; 1.23 \\
+QSOC \texttt{zscore\_qsoc}; \texttt{ccfratio\_qsoc} & 0.47; 1.0 \\
+Lomb--Scargle on 24 epochs & peak at 0.0771~d, false-alarm probability 0.037 \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph*{Classifier labels.}
+% src: G (fresh TAP read 2026-10-19T23:34Z, query paper/ds01/mnras/data/gaia_dsc_qsoc_query.adql, sha256 74f6a7517667d9be16911c45b812fd2fc0e255dddf3fdd451fe0819faa56cbf9)
+A fresh read of the Gaia archive for this paper shows that the two DSC fields differ. The text label \texttt{classlabel\_dsc} is \texttt{whitedwarf}, and the joint label \texttt{classlabel\_dsc\_joint} is \texttt{unclassified}. The combined-model quasar probability is 0.028. Both fields, with the \texttt{flags\_qsoc} value of 4 and the quasar-classifier redshift of 1.23, are taken from that read. A \texttt{flags\_qsoc} value of 4 is the \texttt{Z\_LOWZSCORE} warning (bit~3 of the flag), which is raised when the redshift score is below 0.9; a low score usually means that an emission line expected at the selected redshift is missing \citep{Delchambre2023}. Here \texttt{zscore\_qsoc} is 0.47, so the formal redshift is of low reliability. % src: Delchambre2023 (arXiv:2206.06710, table tbl:qsoc_zwarning: Z_LOWZSCORE, bit 3, value 4; Z_score text); D694 S08
+
+\subsection{DECam, SkyMapper and ATLAS}
+% src: X:62 @9396c64; S2B:29 (object id and epoch count confirmed, OUT D4)
+The NOIRLab Source Catalog DR2 object 170185\_43695 was matched to the star through its SkyMapper DR4 identifier (0.12~arcsec). Its 864 per-exposure measurements, on 44 nights, were retrieved from Astro Data Lab through the asynchronous TAP service. Magnitudes are the catalogue \texttt{mag\_auto} values in $u$, $g$, $r$, $i$, $z$, $Y$ and VR.
+
+% src: X:64 @9396c64
+Five requests were made to the ATLAS forced-photometry service: the star in difference images, three control stars ($G$ of 18.9--19.1, RUWE below 1.1, no neighbour within 15~arcsec) and the star in input images. The quality cuts follow the service documentation (\texttt{duJy}\,$<10000$, \texttt{err}\,$=0$, $100<x,y<10460$, $1.6<$\,\texttt{maj},\texttt{min}\,$<5$, $-1<$\,\texttt{apfit}\,$<-0.1$, \texttt{mag5sig}\,$>17$, \texttt{Sky}\,$>17$) plus $\chi/N<3$. After the cuts the star has 2451 measurements (1908 in $o$, 543 in $c$) on 580 nights. The data begin at MJD 57447 and none exist between MJD 57478 and 58118.
+
+\subsection{Ultraviolet, X-ray and gamma-ray catalogues}
+% src: X:66 @9396c64
+GALEX AIS rows were retrieved from MAST within 5~arcsec, and the 2SXPS detections and datasets tables from the UK Swift Science Data Centre. The eRASS1 \citep{Merloni2024} and eRASS:3 rows were taken from VizieR (J/A+A/682/A34 and J/A+A/712/A171), the eRASS DR2 counterpart table was read for the matched Gaia source, and the Einstein 2E row is from VizieR IX/13. The 4FGL-DR4 catalogue \citep{Abdollahi2022,Ballet2023} (VizieR IX/72) and the eRASS:4 counterpart list \citep{Mayer2024} (J/A+A/684/A208) supply the catalogue geometry used in Section~\ref{sec:fermi}.
+
+\subsection{Archives without usable data}
+% src: X:68 @9396c64; OUT D6, D7, D8
+No spectrum or H$\alpha$ measurement at the position exists in ESO (MUSE, FORS2, X-shooter, UVES, FLAMES/GIRAFFE), Gaia XP and RVS (the \texttt{has\_xp\_continuous}, \texttt{has\_xp\_sampled} and \texttt{has\_rvs} flags are false), LAMOST, RAVE, GALAH, SDSS, S-PLUS, VPHAS+, IPHAS, VST-ATLAS, VVV and VVVX. Chandra, XMM-Newton, Suzaku and NuSTAR have no pointed observation within 0.3~deg in the HEASARC master catalogues. A search for narrow-band DECam H$\alpha$ images in the NOIRLab archive failed with HTTP 502 and then timed out, so that route is untested and no null is claimed from it.
+
+\subsection{Historical archives}
+% src: X:70 @9396c64
+DASCH DR7 plate photometry came from the public Starglass service, the SuperCOSMOS epochs from the SuperCOSMOS Science Archive TAP service, and the ROSAT PSPC event, exposure-map and ancillary files for sequence RP300057N00 (about 6.4~MB) from HEASARC.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Membership}
+\label{sec:meth-member}
+% src: X:76,106,108 @9396c64; D23:11-12 @9396c64; OUT M1, M2, 6.1 (Tim ruling: 0.253 headline, 0.31/0.54/0.65 sensitivity)
+The star is taken as a proper-motion member if its offset from the cluster mean is consistent with the combined Gaia error and an intrinsic dispersion. The offset statistic uses the full error covariance (pmra--pmdec correlation $-0.19$). The headline test adopts the dispersion measured at the star's own radius, 0.253~mas\,yr$^{-1}$ (D189; D23 lineage 2.41, $p=0.30$), giving $\chi^2=2.46$ for 2 degrees of freedom ($p=0.29$). Three further dispersions are carried as a sensitivity ladder. The value 0.65~mas\,yr$^{-1}$ (about 17~km\,s$^{-1}$ at 5.49~kpc) is adopted rather than fitted. The values 0.31 and 0.54~mas\,yr$^{-1}$ are our conversions of the velocity dispersions that \citet{DaCosta2008} give for their 2dF sample at 20--30~arcmin, at 26.06~km\,s$^{-1}$ per mas\,yr$^{-1}$ (the factor of \citealt{Haeberle2025} for 5494~pc) with isotropy assumed: 8~km\,s$^{-1}$ is their intrinsic dispersion and 14~km\,s$^{-1}$ their observed value, an upper bound that includes velocity errors and some contamination.
+The parallax test compares the measurement with the cluster value of 0.182~mas ($1/5.49$~kpc) and carries little weight at the star's magnitude. An independent proper motion was derived from the DECam positions in NSC DR2 over a 6.5~yr baseline and compared with the cluster mean in both components.
+The cluster distance is 5.49~kpc (kinematic, $5494\pm61$~pc; \citealt{Haeberle2025}). Three cluster parallaxes appear in this paper, one per purpose. The median of 0.160~mas from the 11\,940 reference stars carries no zero-point correction \citep{Lindegren2021} and is used only for the sweep selection of Section~\ref{sec:res-sweep}. The value 0.182~mas, $1/5.49$~kpc, is used for the parallax test of Section~\ref{sec:meth-member}. The cluster mean of 0.193~mas from \citet{VasilievBaumgardt2021}, which corresponds to 5.18~kpc, is a low-side cross-check only. % src: X:25 @9396c64 (5494 +- 61 pc); D23:11 @9396c64 (0.193 mas, 5.18 kpc). The 5.6 kpc upper end of the brief is unsourced and dropped.
+
+\subsection{Field contamination}
+\label{sec:meth-field}
+% src: X:80 @9396c64; RN:154; OUT M3 (D151 M14: window conditioning must be stated)
+The field-interloper selection matches the candidate: $BP-RP<0.4$, $G$ between 18 and 20, and a proper-motion offset below a window radius from the cluster mean. Sources satisfying it were counted in the 25--30~arcmin annulus around the cluster centre (RA 201.69683, Dec $-47.47947$) and in six cluster-free control cones of 0.5~deg radius at the same Galactic latitude and Galactic longitude offsets of $-6$, $-4$, $-3$, $+3$, $+4$ and $+6$~deg. The control density gives the expected field count over the 864~arcmin$^2$ annulus, with a one-sided 95~per cent Poisson upper limit. The window was set around this candidate, so the count is conditional on that choice. Its dependence on the window was tested offline on the saved annulus and control tables over 96 variants: inner radius 15, 20, 22.5 or 25~arcmin, magnitude range 18--20 or 18.3--19.7, $BP-RP$ limit 0.3, 0.4 or 0.5, and proper-motion window 0.8, 1.2, 1.6 or 2.0~mas\,yr$^{-1}$. The saved tables stop at 30~arcmin, $G=20$ and the six control cones, so other radii and magnitude ranges were not tested.
+A window radius of 0.467~mas\,yr$^{-1}$ is carried forward: it is the radius that keeps the draft's 81.8 per cent member containment when the dispersion falls from 0.65 to the measured 0.253~mas\,yr$^{-1}$. The candidate's own offset, 0.612~mas\,yr$^{-1}$, lies outside it, so the star would not pass the selection it is being counted in, and Section~\ref{sec:res-field} reports the count with that stated.
+
+An order-of-magnitude estimate of field cataclysmic variables of any brightness and proper motion uses the local space density of $6.8\times10^{-6}$~pc$^{-3}$ and scale height of 375~pc of \citet{Canbay2023}, integrated over the annulus solid angle to 10~kpc with an exponential vertical profile $\exp(-|z|/375~{\rm pc})$, $z = d\sin b$ at $b = +14.97^{\circ}$. % src: X:80
+
+\subsection{X-ray chance coincidence}
+\label{sec:meth-xray}
+% src: X:84 @9396c64; OUT M4, M5
+The chance probability that an unrelated 2SXPS source lies within 1.7~arcsec of the star follows from the local 2SXPS surface density in cones of 0.1--0.5~deg radius. The candidate was selected after the X-ray match was noticed, so three trial populations are reported: the 22 Gaia variables beyond 20~arcmin, the 6 unmatched-member variables beyond 20~arcmin, and a shifted-catalogue test over the whole cone in which the 2SXPS catalogue is displaced and the matches within 3~arcsec are recounted. For eRASS1 the density from four control cones (0.5~deg radius, same latitude, longitude offsets $-6$, $-3$, $+3$ and $+6$~deg) gives the per-object probability at the observed separation. For Einstein 2E the same four cones give a patchy density that is used only to bound the match. The eROSITA association is further tested by rotating the catalogue about the cluster centre through 21 angles in 15~deg steps and counting rotated catalogues that hold a pair at least as significant as the observed one. % src for rotation: X:288 (OUT M5)
+
+\subsection{Ultraviolet excess}
+\label{sec:meth-uv}
+% src: X:88 @9396c64; OUT M6; bounds D192 (UV-SED) supersedes the quoted excess numbers, see \bnd below
+Blackbody curves were scaled to the dereddened optical level ($G=18.70$ after dereddening with $E(B-V)=0.114$, the VHS DR5 catalogue value \citep{McMahon2021VHSDR5} from the \citet{Schlegel1998} dust maps with the \citet{Bonifacio2000} correction, and an adopted reddening law) and compared with the GALEX far-ultraviolet (FUV) and near-ultraviolet (NUV) AB magnitudes at temperatures of 9\,500, 11\,000 and 15\,000~K. At 9500~K the ATLAS9 model predicts a smaller far-ultraviolet excess (2.25~mag) than a blackbody (3.23~mag; Section~\ref{sec:res-uv}), so the blackbody excess is not a lower bound. The models are reddened with the \citet{Fitzpatrick1999} law at $R_V=3.1$, with $E(B-V)$ uniform over 0.11--0.14, and compared with the same ATLAS9 grid.
+
+\subsection{Light-curve analysis}
+\label{sec:meth-lc}
+% src: X:92-96 @9396c64; OUT M7
+\paragraph*{Gaia.}
+Epochs carrying the $G$-band variability reject flag were excluded, which leaves 24 of 27 transits. Epoch-level scatter was gauged from pairs of transits taken less than 0.1~d apart, and a Lomb--Scargle search was run on the 24 epochs. The scan-angle artefacts described by \citet{Holl2023} were considered as an explanation for the fade and tested against the independent DECam light curve.
+\paragraph*{DECam.}
+Nightly weighted means were formed per band. For each low-state night, the median offset of 19 comparison stars (SExtractor \texttt{class\_star} above 0.7, $17<r<20$, within 45~arcsec) from their own bright-night values was computed in each band, to test for a zero-point failure. A night on which the comparison stars shift is given no weight in the band concerned.
+\paragraph*{ATLAS.}
+Fluxes are in $\mu$Jy. Difference-image fluxes are relative to the reference template, and the service documents template changes near MJD 58417 and 58882. Input-image fluxes are absolute but include any blended light. Inverse-variance means were formed per filter in nightly or 30-day bins, with errors scaled by the square root of the reduced $\chi^2$ when it exceeds 1. Magnitudes on the AB scale follow $23.9-2.5\log_{10}(f/\mu\mathrm{Jy})$. The two control stars with adequate data (A and B, at 109 and 278~arcsec) provide the comparison. A third control star returned too few points and is not used.
+
+\subsection{Novelty check}
+\label{sec:meth-novelty}
+% src: X:100 @9396c64; OUT M8
+Twelve full-text queries were made to the NASA ADS API for the Gaia identifier, the bare source number and each X-ray designation. SIMBAD, VizieR (all catalogues; a 5~arcsec cone in the first pass and a 20~arcsec cone in the second), VSX, Semantic Scholar and arXiv were also searched. The two radii serve different tests. The 5~arcsec cone tests whether the position coincides with a catalogued object. The X-ray rows must be matched to optical objects over their own error circles (3$\sigma$ of 10.6~arcsec for eRASS1, the least precise), and NWAY draws Gaia candidates from 60~arcsec. The 20~arcsec cone exceeds every X-ray $3\sigma$ circle. ADS full text does not index catalogue tables. A control query with a Gaia identifier returned a record, whereas \texttt{full:"2SXPS J"} returned none and \texttt{full:"1eRASS J"} returned two, so the X-ray-designation queries carry less weight than the Gaia-identifier queries.
+
+\subsection{Distance and structural parameters}
+\label{sec:meth-struct}
+% src: X:110 @9396c64; OUT M10, 6.4 (two tidal radii, never mixed in one sentence)
+The adopted distance is 5.49~kpc. Two tidal radii appear in the paper and are kept apart. The structural discussion in Section~4 uses 45~arcmin (\citealt{vandeVen2006}, from \citealt{Trager1995}), which puts the star at 0.62 tidal radii. The Fermi-LAT template of Section~\ref{sec:fermi} uses 48.0~arcmin (\citealt{McLaughlin2005}; 141.2~arcsec $\times 10^{1.31}$ = 48.05~arcmin, printed as 48.1 in the pre-registration), as fixed by the pre-registration, and is not offered as a measurement of the cluster. The Plummer fraction beyond 27.8~arcmin (about 3~per cent) is arithmetic from the observed effective (half-light) radius of 4.8~arcmin of \citet{vandeVen2006} and is labelled as such where used.
+
+\subsection{Fermi-LAT analysis}
+\label{sec:fermi}
+% cross-reference only (OUT M9); content in Sec. 5
+The pre-registered Fermi-LAT analysis is described in Section~5.

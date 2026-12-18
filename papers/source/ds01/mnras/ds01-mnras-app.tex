@@ -1,0 +1,110 @@
+% DS-01 MNRAS paper, appendices A1-A4. Lane W-D2, 2026-10-20.
+% Tables rebuilt from EXTENDED-DS01.md @9396c64: Table 3 (X:158-172), Table 4 (X:188-197), Table 10 (X:458-465), Table 9 (X:348-355).
+% Values are observational catalogue/photometry values, not bounds-campaign outputs; the radio headline limit follows D202 (0.489 mJy).
+\appendix
+
+\section{DECam nightly weighted means}
+\label{app:decam}
+% src: X:158-172 @9396c64
+% re-derived 2026-11-24 from NSC DR2 (Astro Data Lab TAP, datalab.noirlab.edu/tap/sync): SELECT mjd,filter,exposure,mag_auto,magerr_auto,ra,dec FROM nsc_dr2.meas WHERE ra BETWEEN 201.4180 AND 201.4190 AND dec BETWEEN -47.0575 AND -47.0568 AND mjd>56700 AND mjd<56850 (102 rows); rows 56713-56840 match at printed precision.
+Table~\ref{tab:decam} gives the NSC \texttt{mag\_auto} nightly weighted means with formal errors, not corrected for extinction. The bright reference is MJD 56713. The errors are the weighted-mean errors of the nightly exposures and exclude zero-point systematics of up to 0.07~mag. Ranges for combined nights give the range of the nightly values and of their errors. On MJD 56826 the $g$ mean excludes one catalogue exposure at 17.85~mag (with it the mean is $19.69\pm0.05$), while the $u$ mean of the same night includes its outlying exposure at 19.54~mag. ``(no weight)'' marks a band-night on which the comparison stars themselves shift (Section~\ref{sec:meth-lc}); its mean is printed but carries no weight in the low-state analysis.
+\begin{table*}
+\centering
+\caption{DECam nightly weighted-mean magnitudes of OCS-DS-01.}
+\setlength{\tabcolsep}{3pt}
+\label{tab:decam}
+\footnotesize
+\begin{tabular}{llp{2.4cm}p{2.8cm}p{2.8cm}p{4.2cm}}
+\hline
+MJD & State & $u$ & $g$ & $r$ & $i$ / $z$ \\
+\hline
+56713 & bright & $19.33\pm0.01$ & $18.90\pm0.01$ & $19.04\pm0.01$ & $19.15\pm0.01$ ($i$) \\
+56752 & low & $20.99\pm0.02$ & & & $20.62\pm0.03$ ($i$); $20.72\pm0.03$ ($z$) \\
+56753 & low & $20.72\pm0.02$ & $20.23\pm0.02$ & $20.14\pm0.02$ & \\
+56822 & low & $21.07\pm0.06$ & $21.07\pm0.09$ & $20.65\pm0.07$ & $20.52\pm0.07$ ($i$) \\
+56826 & low & $20.75\pm0.04$ (no weight) & $20.27\pm0.06$ (no weight) & $20.16\pm0.05$ & $20.05\pm0.06$ ($i$); $20.31\pm0.10$ ($z$) \\
+56840 & recovering & $19.62\pm0.02$ & $19.38\pm0.02$ & & \\
+57454 & bright & & $18.86\pm0.003$ & $19.04\pm0.004$ & \\
+57827 & fading & & $19.73\pm0.05$ & $19.62\pm0.03$ & $19.98\pm0.04$ ($i$); $19.83\pm0.06$ ($z$) \\
+57831 & fading & & $20.00\pm0.02$ & & $19.89\pm0.03$ ($i$) \\
+57855 & low & & $20.37\pm0.11$ & $20.56\pm0.07$ & $20.28\pm0.06$ ($i$); $20.35\pm0.07$ ($z$) \\
+57903 & recovering & & $19.31\pm0.01$ & & \\
+58240--58243 & bright & & 18.83--19.03 ($\pm0.02$--0.05) & 19.04--19.22 ($\pm0.03$--0.05) & 19.13--19.30 ($\pm0.03$--0.06) ($i$); 19.26--19.49 ($\pm0.04$--0.05) ($z$) \\
+58680 & bright & & $18.84\pm0.02$ & $19.15\pm0.02$ & $19.11\pm0.02$ ($i$); $19.31\pm0.03$ ($z$) \\
+\hline
+\end{tabular}
+\end{table*}
+
+\section{ATLAS window fluxes}
+\label{app:atlas}
+% src: X:188-197 @9396c64
+Table~\ref{tab:atlas} gives the ATLAS input-image fluxes as window or 30-day means, with AB\,$=23.9-2.5\log_{10}(f/\mu\mathrm{Jy})$.
+\begin{table*}
+\centering
+\caption{ATLAS input-image fluxes of OCS-DS-01.}
+\label{tab:atlas}
+\small
+\begin{tabular}{lllll}
+\hline
+State (MJD) & $c$ ($\mu$Jy) & $c$ (AB) & $o$ ($\mu$Jy) & $o$ (AB) \\
+\hline
+Bright 59400--59700 & $109.5\pm2.2$ & $18.80\pm0.02$ & $96.4\pm1.8$ & $18.94\pm0.02$ \\
+Bright 59700--60200 & $105.9\pm1.1$ & $18.84\pm0.01$ & $101.0\pm1.1$ & $18.89\pm0.01$ \\
+Low 59215--59226 & no data & & $-31.5\pm14.4$ & $>21.2$ ($3\sigma$) \\
+Low 59226--59240 & $2.8\pm5.4$ & $>20.7$ ($3\sigma$) & no data & \\
+Low 59250--59262 & $20.9\pm4.5$ & $20.60\pm0.23$ & no data & \\
+Low 59270--59285 & no data & & $43.4\pm14.9$ & $19.81\pm0.37$ \\
+Recovery 59290--59300 & $51.6\pm4.5$ & $19.62\pm0.09$ & no data & \\
+Post 59315--59345 & $76.6\pm7.2$ & $19.19\pm0.10$ & $97.9\pm6.2$ & $18.92\pm0.07$ \\
+\hline
+\end{tabular}
+\end{table*}
+
+\section{Radio survey limits}
+\label{app:radio}
+% src: X:458-465 @9396c64 (Table 10); headline RACS-mid1 limit per D202 (V-REVIEWS 886fe2e): 0.489 mJy = 3 x 0.1631 local rms
+Table~\ref{tab:radio} gives the $3\sigma$ limits at the position. The adopted limit is the RACS-mid1 catalogue value, 0.489~mJy, which is the more conservative of the two RACS-mid1 estimates because the image cutouts are resampled and their processing version was not independently confirmed.
+\begin{table*}
+\centering
+\caption{Radio limits at the position of OCS-DS-01 ($3\sigma$; $L_\nu$ at 5.49~kpc).}
+\label{tab:radio}
+\footnotesize
+\begin{tabular}{lp{1.9cm}p{3.6cm}p{3.2cm}p{4.6cm}}
+\hline
+Survey & Frequency & $3\sigma$ limit & $L_\nu$ (erg\,s$^{-1}$\,Hz$^{-1}$) & Basis \\
+\hline
+RACS-mid1 & 1367.5~MHz & 0.49~mJy (catalogue); 0.35~mJy (image) & $1.76\times10^{19}$ (catalogue) & catalogue noise 0.163~mJy\,beam$^{-1}$; image rms 0.116 \\
+RACS-low1 & 887.5~MHz & 0.58~mJy (image); 0.99~mJy (catalogue) & $2.1\times10^{19}$ (image) & tile edge \\
+RACS-low2 & 887.5~MHz & 0.59~mJy & $2.1\times10^{19}$ & catalogue noise median 0.196 \\
+RACS-low3 & 943.5~MHz & 0.50~mJy & $1.8\times10^{19}$ & noise of the one source within 3~arcmin \\
+RACS-high1 & 1655.5~MHz & 0.51~mJy & $1.8\times10^{19}$ & catalogue noise median 0.168 (13 sources) \\
+SUMSS & 843~MHz & 3.5~mJy & $1.3\times10^{20}$ & image rms 1.17; catalogue complete to 18~mJy at Dec\,$>-50^\circ$ \\
+TGSS ADR1 & 150~MHz & 10.5~mJy & $3.8\times10^{20}$ & median catalogue noise 3.5~mJy\,beam$^{-1}$ \\
+GLEAM-300 & 200--300~MHz & 37~mJy & $1.3\times10^{21}$ & nearest-source local rms 12.4~mJy \\
+\hline
+\end{tabular}
+\end{table*}
+% NOTE: the RACS-mid1 catalogue rms is 0.163 here (D202, V-REVIEWS) and 0.164 in EXTENDED; the D202 value is used. Other rows' L_nu are EXTENDED values, and each reproduces 4 pi D^2 S_nu from that row's own 3-sigma flux at 5.49 kpc to within rounding of the printed mantissa (D610).
+
+\section{Objects between 5 and 20 arcsec}
+\label{app:cone}
+% src: X:348-355 @9396c64
+A VizieR all-catalogue cone of 20~arcsec returned rows from 62 tables. Table~\ref{tab:cone} lists the catalogue objects between 5 and 20~arcsec. Two simulated catalogues (GaiaSimu and the eRASS1 simulation background events) are not observations and are ignored.
+\begin{table*}
+\centering
+\caption{Catalogue objects between 5 and 20~arcsec from OCS-DS-01. Separations from the eRASS1 and eRASS:3 positions ($1\sigma$ 3.5 and 3.4~arcsec) are given where the object could be an X-ray counterpart.}
+\label{tab:cone}
+\footnotesize
+\begin{tabular}{p{4.4cm}p{1.6cm}p{2cm}p{3.4cm}p{4.4cm}}
+\hline
+Object & From star (arcsec) & From eRASS1 / eRASS:3 (arcsec) & Properties & Verdict \\
+\hline
+CatWISE2020 J132539.74$-$470323.0 & 7.6 & 6.8 / 9.4 & W1 17.55, W2 17.26 & faint infrared source; could be an eRASS1 counterpart ($1.9\sigma$), not a Swift one \\
+AllWISE J132541.23$-$470330.8 (VHS J132541.24$-$470331.3) & 9.6--9.9 & 15.5 / 9.5 & W1 16.21 (AllWISE), 15.96 (CatWISE) & outside the eRASS1 ($4.4\sigma$) and Swift circles; $2.8\sigma$ from eRASS:3 \\
+CatWISE J132540.35$-$470313.8 (VHS J132540.41$-$470313.6) & 12.0 & 17.3 / 16.7 & W1 17.46 & more than $4.8\sigma$ from every X-ray row; ruled out \\
+Gaia 6083772968079352192 (also CatWISE, DENIS, VHS) & 13.7--14.1 & 6.0--6.2 / 12.0--12.3 & $G=18.73$, $BP-RP=1.02$, proper motion $-5.26$, $+3.01$~mas\,yr$^{-1}$ & alternative eRASS1 counterpart ($1.7\sigma$); not cluster-like; excluded for Swift and eRASS:3 ($3.5\sigma$) \\
+Gaia FPR 6083773096923804544 & 14.4 & 22.9 / 18.0 & $G=20.95$ & beyond every X-ray circle; ruled out \\
+Gaia 6083773075453598080, 6083773071158587392, 6083773071158587520, FPR 6083772993844590080 & 17.0--19.5 & 19.1--27.9 / 19.4--24.0 & $G=19.0$--20.9 & beyond every X-ray circle; ruled out \\
+\hline
+\end{tabular}
+\end{table*}

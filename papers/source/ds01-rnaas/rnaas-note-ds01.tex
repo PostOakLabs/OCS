@@ -1,0 +1,128 @@
+% ---------------------------------------------------------------------------
+% rnaas-note-ds01.tex -- DS-01 RNAAS note (1500-word version), AASTeX 7.0.1 (aastex701, MiKTeX; no RNAAS class option exists in 7.0.1)
+% Derived from research/ds01-archival-1/context/RNAAS-DRAFT-DS01.md at the
+% D170 tip (313b6b2), condensed to the AAS whole-document cap.
+% The master draft (RNAAS-DRAFT-DS01.md / rnaas-ds01.tex) is unchanged and
+% remains the source for the full journal paper.
+% No figure: no atlas asset or per-epoch photometry is committed (DS-H1).
+% No build performed (no TeX toolchain on this host).
+% ---------------------------------------------------------------------------
+% 2026-12-17 (style pass, batches 96/100): Style pass: wording only; no change to numbers, equations, citations or claims.
+% 2026-12-10 (round 20, batch 66): ROSAT L_X range carries its exponent (0.74 to 3.4 x 10^33); \date added; data-availability statement added before the acknowledgments. Mirrored in rnaas-note-ds01.md.
+% 2026-12-04 (round 17, batch 48 (1)): "to our knowledge" added before "the first detailed study", as in the K master.
+% 2026-12-03 (round 15, D1084): low states 0.9 to 2.2 mag; DECam fade ends MJD 57855; chance probabilities print as ranges; 12.4 stated as the SD over 21 rotations.
+\documentclass{aastex701}
+% \date = last-revised date (round 20, Tim batch 66).
+\date{2026 December 17}
+
+
+\begin{document}
+
+\title{A Gaia-classified, ultraviolet-bright, X-ray-coincident cataclysmic
+variable candidate 27.8\,arcmin from $\omega$ Centauri}
+
+\author[0009-0003-6176-5840]{Tim Swanson}
+\affiliation{Post Oak Labs / The Omega Centauri Society}
+\email{tim@postoaklabs.com}
+% Software version and DOI: Zenodo v1.0, doi:10.5281/zenodo.20689279 (Tim 2026-11-13); cited as OCSTools.
+% Model: "Claude (Anthropic)", no version (Tim 2026-11-13).
+% ORCID 0009-0003-6176-5840 via the \author optional argument; identical to the
+% Paper I author block; email and affiliation string set by Tim 2026-10-19 (popup).
+% DS-L7 closed. Acknowledgements: eROSITA-DE DR1 required text + 2SXPS sentence only; no SkyMapper data or text (Tim 2026-11-16 "Required only, drop SkyMapper").
+
+\facility{Gaia, DECam, ATLAS, GALEX, Swift, eROSITA, ROSAT,
+Fermi-LAT}
+
+\software{Astropy \citep{Astropy2022}, astroquery \citep{Ginsburg2019},
+fermipy \citep{Wood2017}, Omega Centauri Society tools \citep{OCSTools}}
+
+
+
+\begin{abstract}
+Gaia DR3 6083772968079356544 (OCS-DS-01, hereafter DS-01) lies 27.8\,arcmin from the centre of NGC~5139.
+Gaia's variability classifier returns cataclysmic variable (CV) as the best
+class, a weak lead once calibrated. The star has cluster-consistent astrometry,
+a far-UV excess with a 95\% lower bound of 1.6\,mag, low states of 0.9 to 2.2\,mag in Gaia, DECam and
+ATLAS (four episodes), and X-ray rows that are not independently significant.
+I read it as a candidate accreting compact binary, most simply a CV or a
+transitional millisecond pulsar, and give, to our knowledge, the first detailed study of the star,
+although it appears in a published catalogue \citep{MayerBecker2024}. Membership
+is unconfirmed.
+\end{abstract}
+
+\section{Evidence}
+
+Gaia DR3 astrometry \citep{Prusti2016,Vallenari2023} is clean (RUWE 0.89). The proper motion
+$(-3.46 \pm 0.34,\ -7.32 \pm 0.32)$\,mas\,yr$^{-1}$ differs from the cluster mean by 0.6\,mas\,yr$^{-1}$ ($\chi^2$ = 2.46, 2 dof, p = 0.29, a $1.1\sigma$ equivalent, at the measured 0.253\,mas\,yr$^{-1}$ intrinsic dispersion), and calibrated NSC DR2 DECam positions agree (p = 0.26 with systematics) but cannot test the offset (95\% radial sensitivity 4.0\,mas\,yr$^{-1}$); with the full covariance the Gaia motion is $27\sigma$ from zero, disfavouring a quasar. \citet{VasilievBaumgardt2021} list membership
+probability 0.9989 ($\mathrm{qflag} = 1$), and my own field-density
+estimate gives 0.989, so the star is consistent with membership within $2\sigma$,
+pending a spectrum. Control cones predict 0.047 blue field stars in the pre-specified proper-motion window, which excludes DS-01 (95\% Poisson interval 0.0013 to 0.284), and the probability that DS-01 is a field CV is $3.2\times10^{-4}$ ($1.3\times10^{-2}$ at the doubly conservative corner).
+
+The classifier's \texttt{best\_class\_score} of 0.129 is a normalised rank, not a probability, and lies below the score of 0.20 at which the DR3 CV class reaches its maximum F1 (Table~2 of \citealt{Rimoldini2023}).
+
+Gaia photometry is flat near $G = 18.85$ for about 830\,d, then falls to
+$G = 19.8$ over 101\,d. DECam shows the same fade ($g = 19.73$ to
+$20.37$ over MJD 57827 to 57855) and records two earlier low states; ATLAS
+forced photometry \citep{Tonry2018,Smith2020,Heinze2018} adds a fourth, MJD 59219 to about 59300, at least 1.8\,mag
+deep in $c$. With differential zero points applied \citep{Nidever2021}, 81 of
+864 DECam epochs are faint at the 0.5\,mag bar (9.4\%; night bootstrap 2.8 to 24.8\%).
+
+GALEX AIS detects a counterpart 0.5\,arcsec away at
+$\mathrm{FUV} = 19.83 \pm 0.15$, $\mathrm{NUV} = 19.55 \pm 0.10$. A 9500\,K ATLAS9 atmosphere (\citealt{Fitzpatrick1999} law, $R_V$ = 3.1) predicts FUV of about 22.1, an excess of 2.25\,mag; the excess is 1.21\,mag at 11,000\,K and $-0.03$\,mag at 15,000\,K. From the DECam colours the conservative end is 1.63 to 1.80\,mag at 95\% confidence, and a hot component is required (a single DA leaves a $2.7\sigma$ NUV residual). The optical state at the GALEX epochs is unknown; no Swift UVOT image covers it.
+
+Swift 2SXPS J132540.5$-$470326 \citep{Evans2020} is 1.7\,arcsec away (90\% error
+2.9\,arcsec). Chance probabilities are $5\times10^{-4}$ to $1.2\times10^{-3}$ over 22 outskirts variables, rising to 8 to 22\% over the whole cone. eRASS1 lists a source at 8.5\,arcsec \citep{Merloni2024} and eRASS:3 at
+5.0\,arcsec \citep{RamosCeja2026}, but the control does not isolate it: DS-01 ranks 9th of 264 member pairs, and 264 pairs are observed against $273.3 \pm 12.4$ (mean and standard deviation over 21 rotations) in the rotated catalogues. Table~\ref{tab:xray} gives the unabsorbed rows at 5.49\,kpc \citep{Haeberle2025}; the Swift value rests on two stacked detections at S/N 3.1 and 2.7.
+
+\begin{deluxetable}{lccc}
+\tablecaption{Archival X-ray rows; $L_X$ at 5.49\,kpc.\label{tab:xray}}
+\tablehead{
+\colhead{Band (keV)} & \colhead{Survey (epoch)} &
+\colhead{Flux or limit (erg cm$^{-2}$\,s$^{-1}$)} &
+\colhead{$L_X$ (erg\,s$^{-1}$)}
+}
+\startdata
+0.5 to 10 & eROSITA eRASS1 (converted) & $1.0 \times 10^{-13}$ &
+$3.6 \times 10^{32}$, a factor 4 below Swift \\
+0.5 to 10 & Swift 2SXPS (2009 to 2012) & $4.03 \times 10^{-13}$ &
+$1.5 \times 10^{33}$ (68\%: $5.8 \times 10^{32}$ to $2.1 \times 10^{33}$; 90\% upper $2.56 \times 10^{33}$) \\
+0.5 to 10 & ROSAT PSPC (1992) & $5.7 \times 10^{-13}$ (99\%) &
+$2.07 \times 10^{33}$ (99\% limit; 0.74 to 3.4 $\times 10^{33}$ across spectra) \\
+\enddata
+\end{deluxetable}
+
+In gamma rays, the star sits 249\,arcsec from the 4FGL-DR4 position
+of J1325.4$-$4706 \citep{Abdollahi2022,Ballet2023}, 0.57 of the semimajor axis of its 95\% ellipse ($1.48\sigma$, Mahalanobis).
+At matched Galactic latitude the chance of at least one 4FGL match among the 21 candidates is 0.12 (0.23 under the actual-catalogue null for a 0.25\,deg footprint); over the 0.5\,deg searched footprint, which contains J1325.4$-$4706, it is 0.66. The positional coincidence is not counted as evidence for the nature of DS-01. The source is new in 4FGL-DR4 and carries the confusion flag; the brighter
+neighbour is $\omega$ Cen. A pre-registered refit with $\omega$ Cen as an extended (King) source fits J1325.4$-$4706 at $\mathrm{TS} = 108.848$. Its localisation failed, so the in-ellipse test is not evaluable; the registered verdict is ``inconclusive'': the source is not localised to DS-01, with no claim that a point source exists at the catalogue position and none about association. The TS depends on the model: 163.00 with the \texttt{gll\_iem\_v06} diffuse model, and 127.73 with a 30\,deg model region, where the fit did not converge and no reading is made. Deviations from the pre-registration (an older fermipy, a freed spectral index, code fixes) and two open items of untested effect are recorded in Amendments 1 to 3; the decision rule is unchanged. 
+% Tim 2026-10-20, Amendment 1
+
+
+The X-ray luminosity separates neither reading: it overlaps the transitional millisecond pulsar disc state and the lower end of the intermediate polars, and it reaches the polars \citep{Suleimanov2022} only within its 68\% interval, when their 14 to 195\,keV luminosities are converted with a photon index of 2.0.
+
+\citet{Tranin2022} rate the Swift source AGN 0.73, CV 0.17, largely from the
+0.02 CV prior (0.76 with equal priors). Radio surveys show no source to 0.49\,mJy ($3\sigma$ at 1368\,MHz).
+
+\section{Proposed tests}
+
+No spectrum exists. A bright-state spectrum ($G$ of about 19, 4 to 10\,m telescope)
+should show Balmer emission, possibly He~II; redshifted lines indicate a
+quasar. Candidate disc-state pulsars show power-law X-ray spectra without a 6 to 7\,keV Fe line \citep[Sec.~3.1.5]{Kyer2025}; about 1000 EPIC counts would test for the line.
+
+\section*{Data availability}
+
+All data used here are public archival products: Gaia DR3, NSC DR2 DECam photometry, ATLAS forced photometry, GALEX AIS, Swift 2SXPS, eROSITA eRASS1 and eRASS:3, ROSAT PSPC, and the Fermi-LAT data and 4FGL-DR4 catalogue. The Omega Centauri Society tools are archived on Zenodo \citep{OCSTools}.
+
+\begin{acknowledgments}
+
+% eROSITA-DE DR1 required text, verbatim (https://erosita.mpe.mpg.de/dr1/AllSkySurveyData_dr1/acknowledgement.html, opened 2026-11-16); 2SXPS sentence verbatim (https://www.swift.ac.uk/2SXPS/).
+This work is based on data from eROSITA, the soft X-ray instrument aboard SRG, a joint Russian-German science mission supported by the Russian Space Agency (Roskosmos), in the interests of the Russian Academy of Sciences represented by its Space Research Institute (IKI), and the Deutsches Zentrum f\"ur Luft- und Raumfahrt (DLR). The SRG spacecraft was built by Lavochkin Association (NPOL) and its subcontractors, and is operated by NPOL with support from the Max Planck Institute for Extraterrestrial Physics (MPE). The development and construction of the eROSITA X-ray instrument was led by MPE, with contributions from the Dr. Karl Remeis Observatory Bamberg \& ECAP (FAU Erlangen-Nuernberg), the University of Hamburg Observatory, the Leibniz Institute for Astrophysics Potsdam (AIP), and the Institute for Astronomy and Astrophysics of the University of T\"ubingen, with the support of DLR and the Max Planck Society. The Argelander Institute for Astronomy of the University of Bonn and the Ludwig Maximilians Universit\"at Munich also participated in the science preparation for eROSITA.
+This work made use of data supplied by the UK Swift Science Data Centre at the University of Leicester.
+Catalogue queries, analysis code, citation checks and drafting were performed with substantial assistance from a large language model (Claude, Anthropic), under the author's direction.
+
+\end{acknowledgments}
+
+\bibliographystyle{aasjournalv7}
+\bibliography{rnaas-note-ds01}
+
+\end{document}
