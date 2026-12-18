@@ -53,6 +53,12 @@ PDF_MAP = {
     "omega-centauri-mass-tension.pdf": "mass-tension-paper.pdf",
     "omega-centauri-technosignature-campaign.pdf": "campaign-paper.pdf",
     "omega-centauri-xray-census.pdf": os.path.join("g", "census-paper.pdf"),
+    "omega-centauri-ds01-cv-candidate.pdf": os.path.join("ds01", "mnras", "ds01-mnras.pdf"),
+    "omega-centauri-gev-environment.pdf": os.path.join("gamma", "gev-environment-paper.pdf"),
+    "gaia-globular-cluster-ejecta-rnaas-note.pdf": os.path.join("j", "rnaas-j.pdf"),
+    # The K-RN and MSP notes live under research/, a sibling of paper/ upstream.
+    "omega-centauri-ds01-rnaas-note.pdf": os.path.join("..", "research", "ds01-archival-1", "context", "rnaas-note-ds01.pdf"),
+    "omega-centauri-msp-jwst-note.pdf": os.path.join("..", "research", "msp-jwst-note", "NOTE.pdf"),
 }
 
 # Mirrored .py scripts that live in paper/h/calc7/ upstream, not paper/figs/.

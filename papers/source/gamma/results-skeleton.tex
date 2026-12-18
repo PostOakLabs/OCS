@@ -1,0 +1,785 @@
+% =====================================================================
+% results-skeleton.tex -- Paper L, Results and Discussion scaffold
+% Work unit OCS-L-RESULTS-SKELETON-1 (D523), written 2026-10-31
+%
+% This file is \input by gev-environment-paper.tex (L-G table wiring, 2026-11-05), and the
+% paper then reads results-fill.tex if it exists, so every macro below is a
+% visible placeholder until a run has been filled in.
+% It exists so that Results and Discussion can be written in one pass when
+% the pre-registered fits finish, in the wording PREREG.md permits for each
+% verdict. Nothing here is a result. Every field is a placeholder naming the
+% file and the key that fills it.
+%
+% Sources, each read at the commit named:
+%   research/omega-cen-gamma-1/PREREG.md at 3fec7f60, sha256
+%     724a368d...336b, 549 lines, amendments A1 to A6 appended.
+%   The field map of D504, board/notes/OCS-L-RESULTS-MAP-1-REPORT.md at
+%     e0dd3943, with the nine corrections of D510,
+%     board/notes/OCS-XCHK-D504-1-REPORT.md at 55de22b5, Sec. 6.
+%   The writers in run_gamma.py and gamma_core.py at 3fec7f60.
+%
+% The run this fills from comes from the freeze lane,
+% farm/ocs-gamma-freeze-1 at 3fec7f60, and D542 merged that lane onto this
+% branch. PREREG.md beside this file is now the 564-line A1 to A7 text with
+% sha256 2bedf74c...270b, so gamma_core.PREREG_SHA256 is the hash of the file
+% it sits next to, guard_prereg() passes, and every gated stage starts from
+% this tree. All 23 amendment anchors below resolve here. Before D542 the
+% branch carried the 519-line A3 text (051d44a8) and none of them did. Fill
+% from a run made on this lane: a run against the earlier freeze takes the
+% legacy localisation branch, writes no T2 procedure block, and leaves two
+% fields missing.
+%
+% D565 licenses both hashes in tools/fill_results.py, so a record carrying
+% 051d44a8 is no longer refused and P1 can be filled from it. That licences
+% the record, which is the 2026-10-23 freeze, not a run made against the
+% pre-A6 code: the warning above still holds for the results files. The
+% filler prints which of the two hashes it read.
+%
+% How to use it
+%   1. Run research/omega-cen-gamma-1/tools/fill_results.py --out <run>/out --paper
+%      > paper/gamma/results-fill.tex. It prints one \renewcommand per field below,
+%      names the verdict variant each rule selects, prints the selector lines
+%      the paper reads (section 4b), and exits non-zero naming any missing key.
+%   2. The paper reads results-fill.tex after this file; nothing is pasted.
+%   3. The paper calls the selectors, so the sentence variant the tool names is
+%      the one printed. The other variants stay defined and unused: they cost
+%      nothing, and leaving them in place lets a reader check that the rule
+%      was applied and not chosen after the fact.
+%   4. Every cell has a field; none is open.
+%
+% 229 fields: 215 single keys and 14 DERIVED, each one step over written fields
+% (a difference, a list length, or a conjunction of three flags). The Q3 block
+% is larger than the 12 cells the draft table
+% draws, because tab:q3's caption asks for one block per scenario and the
+% "seven further variants" row has six columns for seven variants (D504 F7).
+% The block below is the 24 rows that caption describes.
+%
+% 2026-12-01 (display only, Tim ruling): \Lsci added to typeset the filler's
+% e-notation values (used for \LqthreeSHard here and the Q2 limit cells in the
+% paper), and the P1 freeze sentence reworded so the file counts read
+% correctly for any count. No field, value, threshold, label or selector changed.
+% =====================================================================
+
+% ---- placeholder printer --------------------------------------------
+% The paper defines no \TBD, so this fragment defines one. \providecommand
+% leaves a definition already in scope alone, so if the paper ever grows its
+% own, the paper's version is the one that renders.
+% The key prints only when \showtbdkeystrue is issued after this file is read.
+% It cannot be issued before: \newif creates the switch here, so in the preamble
+% the control sequence does not exist yet and the build stops with "Undefined
+% control sequence". A full key is one unbreakable word: printed in running
+% prose it produced 19 overfull boxes in this unit's throwaway wrapper, against
+% 0 in the short form (same wrapper, the 218 fields of D523, one per line, two
+% passes). The key is still in the source on every field and the filler repeats
+% it on every line it prints.
+% \detokenize is what makes a key such as tstart_met printable at all: an
+% underscore is a math-only character in text mode, and the raw key would
+% stop the build at the first field.
+\newif\ifshowtbdkeys
+\providecommand{\TBD}[1]{\textsf{[TBD\ifshowtbdkeys: \detokenize{#1}\fi]}}
+
+% ---- e-notation printer (2026-12-01, display only) --------------------
+% The filler prints fluxes and luminosities as Python e-notation (4.187e+35).
+% \Lsci{\macro} typesets such a value as 4.187 x 10^35 and prints anything with
+% no top-level "e" (a \TBD placeholder, n/a) unchanged. It changes no value.
+\makeatletter
+\providecommand{\Lsci}[1]{\expandafter\Lsci@a#1ee\relax}
+\def\Lsci@a#1e#2e#3\relax{\ifx\relax#2\relax #1\else\ensuremath{#1\times10^{\Lsci@b#2\relax}}\fi}
+\def\Lsci@b#1#2\relax{\ifx+#1#2\else#1#2\fi}
+\makeatother
+
+% The four paper macros this fragment quotes. Same rule as above.
+\providecommand{\jname}{4FGL~J1325.4$-$4706}
+\providecommand{\ocen}{$\omega$~Cen}
+\providecommand{\Lgam}{\ensuremath{L_\gamma}}
+\providecommand{\Shard}{\ensuremath{S_{\mathrm{hard}}}}
+
+% ---- field macros: one per mapped field -------------------------------
+% Generated by tools/fill_results.py --emit-definitions; do not hand-edit.
+
+% P1: the freeze record, from FREEZE.json (stage freeze)
+\newcommand{\LfreezeTstart}{\TBD{FREEZE.json:tstart_met}} % freeze, Sec. 2
+\newcommand{\LfreezeTstop}{\TBD{FREEZE.json:tstop_met}} % freeze, Sec. 2
+\newcommand{\LfreezeFirstWeek}{\TBD{FREEZE.json:first_week}} % freeze, Sec. 2
+\newcommand{\LfreezeLastWeek}{\TBD{FREEZE.json:last_week}} % freeze, A5(a)
+\newcommand{\LfreezeRoute}{\TBD{FREEZE.json:route}} % freeze, A3(c)
+\newcommand{\LfreezeQueryId}{\TBD{FREEZE.json:fssc_query.query_id}} % freeze, A3(c)
+\newcommand{\LfreezeMissingWeeks}{\TBD{FREEZE.json:missing_weeks}} % freeze, A3(a)
+\newcommand{\LfreezeDroppedWeek}{\TBD{FREEZE.json:dropped_incomplete_weeks[0].week}} % freeze, A5(a)
+\newcommand{\LfreezeDroppedSpan}{\TBD{FREEZE.json:dropped_incomplete_weeks[0].span_s}} % freeze, A5(a)
+\newcommand{\LfreezeFloor}{\TBD{FREEZE.json:completeness_floor_s}} % freeze, A5(a)
+
+% Q1, cells C1 to C7, from q1_results.json (stage q1)
+\newcommand{\LqoneTsBzeroStd}{\TBD{q1_results.json:T1.B0-STD}} % q1, Sec. 5 T1
+\newcommand{\LqoneTsBzeroVsix}{\TBD{q1_results.json:T1.B0-V06}} % q1, Sec. 5 T1
+\newcommand{\LqoneTsBzeroVseven}{\TBD{q1_results.json:T1.B0-V07}} % q1, Sec. 5 T1
+\newcommand{\LqoneTsBoneStd}{\TBD{q1_results.json:T1.B1-STD}} % q1, Sec. 5 T1 annotation
+\newcommand{\LqoneTsBoneVsix}{\TBD{q1_results.json:T1.B1-V06}} % q1, Sec. 5 T1 annotation
+\newcommand{\LqoneTsDrfour}{\TBD{q1_results.json:T1.B0-STD-DR4}} % q1, Sec. 5 T1 DR4 span
+\newcommand{\LqoneEllipseBzeroStd}{\TBD{q1_results.json:T2.B0-STD.ellipse}} % q1, Sec. 5 T2; A6(f)(iv)
+\newcommand{\LqoneEllipseBzeroVsix}{\TBD{q1_results.json:T2.B0-V06.ellipse}} % q1, Sec. 5 T2; A6(f)(iv)
+\newcommand{\LqoneSmajBzeroStd}{\TBD{q1_results.json:T2.B0-STD.ellipse[2]}} % q1, Sec. 5 T2
+\newcommand{\LqoneSminBzeroStd}{\TBD{q1_results.json:T2.B0-STD.ellipse[3]}} % q1, Sec. 5 T2
+\newcommand{\LqonePaBzeroStd}{\TBD{q1_results.json:T2.B0-STD.ellipse[4]}} % q1, Sec. 5 T2
+\newcommand{\LqoneSmajBzeroVsix}{\TBD{q1_results.json:T2.B0-V06.ellipse[2]}} % q1, Sec. 5 T2
+\newcommand{\LqoneSminBzeroVsix}{\TBD{q1_results.json:T2.B0-V06.ellipse[3]}} % q1, Sec. 5 T2
+\newcommand{\LqonePaBzeroVsix}{\TBD{q1_results.json:T2.B0-V06.ellipse[4]}} % q1, Sec. 5 T2
+\newcommand{\LqoneCurv}{\TBD{q1_results.json:T3.ts_curv}} % q1, Sec. 5 T3
+\newcommand{\LqoneCurvVsix}{\TBD{q1_results.json:T3.ts_curv_by_iem.V06}} % q1, A6(g)
+\newcommand{\LqoneCurvVseven}{\TBD{q1_results.json:T3.ts_curv_by_iem.V07}} % q1, A6(g)
+\newcommand{\LqoneVar}{\TBD{q1_results.json:T4.ts_var}} % q1, Sec. 5 T4
+\newcommand{\LqoneVarThreshold}{\TBD{q1_results.json:T4.threshold_99}} % q1, Sec. 5 T4
+\newcommand{\LqoneVarBins}{\TBD{q1_results.json:T4.n_bins}} % q1, Sec. 5 T4
+\newcommand{\LqoneVariable}{\TBD{q1_results.json:T4.variable}} % q1, Sec. 5 T4
+\newcommand{\LqoneRadioCount}{\TBD{q1_results.json:T5.n_radio_in_ellipse}} % q1, Sec. 5 T5
+\newcommand{\LqoneRadioMembers}{\TBD{q1_results.json:T5.n_member_ge_cut.10.0}} % q1, Sec. 5 label (2)(b)
+\newcommand{\LqoneCatRadioCount}{\TBD{q1_results.json:T5_catalogue_ellipse.n_radio_in_ellipse}} % q1, Sec. 5 T5 second clause
+\newcommand{\LqoneChance}{\TBD{q1_results.json:T5.p_c_by_cut.10.0}} % q1, Sec. 5 label (2)(d)
+\newcommand{\LqoneChanceFive}{\TBD{q1_results.json:T5.p_c_by_cut.5.0}} % q1, Sec. 5 sensitivity runs
+\newcommand{\LqoneChanceTwentyfive}{\TBD{q1_results.json:T5.p_c_by_cut.25.0}} % q1, Sec. 5 sensitivity runs
+\newcommand{\LqoneCatChance}{\TBD{q1_results.json:T5_catalogue_ellipse.p_c_by_cut.10.0}} % q1, Sec. 5 T5 second clause
+\newcommand{\LqoneLabel}{\TBD{q1_results.json:Q1.frozen_label}} % q1, Sec. 5 labels
+\newcommand{\LqoneLabelFive}{\TBD{q1_results.json:Q1.labels_by_cut.5.0.label}} % q1, Sec. 5 sensitivity runs
+\newcommand{\LqoneLabelTwentyfive}{\TBD{q1_results.json:Q1.labels_by_cut.25.0.label}} % q1, Sec. 5 sensitivity runs
+\newcommand{\LqoneLabelDiffers}{\TBD{q1_results.json:Q1.label_differs_across_cuts}} % q1, Sec. 5 sensitivity runs
+\newcommand{\LqoneHaloDegenerate}{\TBD{q1_results.json:annotation_cluster_halo_degenerate}} % q1, Sec. 5 annotation
+
+% Q2, cells C8 to C13, from q2_results.json (stage q2)
+\newcommand{\LqtwoPrimaryStd}{\TBD{q2_results.json:bands.STD/primary3GeV-1TeV.ts_ext_primary_form}} % q2, Sec. 6 label (1)
+\newcommand{\LqtwoPrimaryVsix}{\TBD{q2_results.json:bands.V06/primary3GeV-1TeV.ts_ext_primary_form}} % q2, Sec. 6 label (1)
+\newcommand{\LqtwoWidthStd}{\TBD{q2_results.json:bands.STD/primary3GeV-1TeV.best_width_sigma_deg}} % q2, Sec. 6
+\newcommand{\LqtwoWidthVsix}{\TBD{q2_results.json:bands.V06/primary3GeV-1TeV.best_width_sigma_deg}} % q2, Sec. 6
+\newcommand{\LqtwoBoneStd}{\TBD{q2_results.json:bands.STD/primary3GeV-1TeV.ts_ext_b1}} % q2, Sec. 6
+\newcommand{\LqtwoBoneVsix}{\TBD{q2_results.json:bands.V06/primary3GeV-1TeV.ts_ext_b1}} % q2, Sec. 6
+\newcommand{\LqtwoSecFullStd}{\TBD{q2_results.json:bands.STD/full.ts_ext_primary_form}} % q2, Sec. 6 secondary
+\newcommand{\LqtwoSecFullVsix}{\TBD{q2_results.json:bands.V06/full.ts_ext_primary_form}} % q2, Sec. 6 secondary
+\newcommand{\LqtwoSecMeVtoGeVStd}{\TBD{q2_results.json:bands.STD/b100-1000.ts_ext_primary_form}} % q2, Sec. 6 secondary
+\newcommand{\LqtwoSecMeVtoGeVVsix}{\TBD{q2_results.json:bands.V06/b100-1000.ts_ext_primary_form}} % q2, Sec. 6 secondary
+\newcommand{\LqtwoSecOnetothreeStd}{\TBD{q2_results.json:bands.STD/b1-3GeV.ts_ext_primary_form}} % q2, Sec. 6 secondary
+\newcommand{\LqtwoSecOnetothreeVsix}{\TBD{q2_results.json:bands.V06/b1-3GeV.ts_ext_primary_form}} % q2, Sec. 6 secondary
+\newcommand{\LqtwoSecThreetotenStd}{\TBD{q2_results.json:bands.STD/b3-10GeV.ts_ext_primary_form}} % q2, Sec. 6 secondary
+\newcommand{\LqtwoSecThreetotenVsix}{\TBD{q2_results.json:bands.V06/b3-10GeV.ts_ext_primary_form}} % q2, Sec. 6 secondary
+\newcommand{\LqtwoSecTengevStd}{\TBD{q2_results.json:bands.STD/b10GeV-1TeV.ts_ext_primary_form}} % q2, Sec. 6 secondary
+\newcommand{\LqtwoSecTengevVsix}{\TBD{q2_results.json:bands.V06/b10GeV-1TeV.ts_ext_primary_form}} % q2, Sec. 6 secondary
+\newcommand{\LqtwoUlAreResult}{\TBD{q2_results.json:Q2.upper_limits_are_result}} % q2, Sec. 6 label (2)
+\newcommand{\LqtwoUlKing}{\TBD{q2_results.json:quoted_upper_limits.King.ul_eflux_erg_cm2_s}} % q2, Sec. 6 UL procedure
+\newcommand{\LqtwoUlGaussTen}{\TBD{q2_results.json:quoted_upper_limits.Gaussian-0.1.ul_eflux_erg_cm2_s}} % q2, Sec. 6 UL procedure
+\newcommand{\LqtwoUlGaussQuarter}{\TBD{q2_results.json:quoted_upper_limits.Gaussian-0.25.ul_eflux_erg_cm2_s}} % q2, Sec. 6 UL procedure
+\newcommand{\LqtwoUlGaussHalf}{\TBD{q2_results.json:quoted_upper_limits.Gaussian-0.5.ul_eflux_erg_cm2_s}} % q2, Sec. 6 UL procedure
+\newcommand{\LqtwoUlGaussOne}{\TBD{q2_results.json:quoted_upper_limits.Gaussian-1.ul_eflux_erg_cm2_s}} % q2, Sec. 6 UL procedure
+\newcommand{\LqtwoUlKingFraction}{\TBD{q2_results.json:quoted_upper_limits.King.ul_fraction_of_ps}} % q2, Sec. 6 UL procedure
+\newcommand{\LqtwoUlKingLuminosity}{\TBD{q2_results.json:quoted_upper_limits.King.ul_luminosity_erg_s}} % q2, Sec. 6 UL procedure
+\newcommand{\LqtwoUlGaussTenFraction}{\TBD{q2_results.json:quoted_upper_limits.Gaussian-0.1.ul_fraction_of_ps}} % q2, Sec. 6 UL procedure
+\newcommand{\LqtwoUlGaussTenLuminosity}{\TBD{q2_results.json:quoted_upper_limits.Gaussian-0.1.ul_luminosity_erg_s}} % q2, Sec. 6 UL procedure
+\newcommand{\LqtwoUlGaussQuarterFraction}{\TBD{q2_results.json:quoted_upper_limits.Gaussian-0.25.ul_fraction_of_ps}} % q2, Sec. 6 UL procedure
+\newcommand{\LqtwoUlGaussQuarterLuminosity}{\TBD{q2_results.json:quoted_upper_limits.Gaussian-0.25.ul_luminosity_erg_s}} % q2, Sec. 6 UL procedure
+\newcommand{\LqtwoUlGaussHalfFraction}{\TBD{q2_results.json:quoted_upper_limits.Gaussian-0.5.ul_fraction_of_ps}} % q2, Sec. 6 UL procedure
+\newcommand{\LqtwoUlGaussHalfLuminosity}{\TBD{q2_results.json:quoted_upper_limits.Gaussian-0.5.ul_luminosity_erg_s}} % q2, Sec. 6 UL procedure
+\newcommand{\LqtwoUlGaussOneFraction}{\TBD{q2_results.json:quoted_upper_limits.Gaussian-1.ul_fraction_of_ps}} % q2, Sec. 6 UL procedure
+\newcommand{\LqtwoUlGaussOneLuminosity}{\TBD{q2_results.json:quoted_upper_limits.Gaussian-1.ul_luminosity_erg_s}} % q2, Sec. 6 UL procedure
+\newcommand{\LqtwoLabel}{\TBD{q2_results.json:Q2.label}} % q2, Sec. 6 labels
+\newcommand{\LqtwoMorphAllowed}{\TBD{q2_results.json:Q2.morphology_claim_allowed}} % q2, Sec. 6 kill criterion
+
+% P4 hard bound, from q3_hard.json (stage q3-hard, no LAT data)
+\newcommand{\LqthreeSHard}{\TBD{q3_hard.json:sigma_v_0.81.s_hard}} % q3-hard, Sec. 7.2
+\newcommand{\LqthreeZeroBounds}{\TBD{q3_hard.json:sigma_v_0.81.n_edot_max_zero}} % q3-hard, K3b
+\newcommand{\LqthreeZeroBoundsVariant}{\TBD{q3_hard.json:sigma_v_0.70.n_edot_max_zero}} % q3-hard, Sec. 7.2 variant
+
+% Q3, cells C14 to C25 and the P4 verdict, from q3_results.json (stage q3)
+\newcommand{\LqthreeLabel}{\TBD{q3_verdict.json:label}} % q3, Sec. 7.6
+\newcommand{\LqthreePrimaryCategory}{\TBD{q3_verdict.json:primary_category}} % q3, Sec. 7.6
+\newcommand{\LqthreePrimaryNreq}{\TBD{q3_verdict.json:primary_n_req}} % q3, Sec. 7.6
+\newcommand{\LqthreeModelDependent}{\TBD{q3_verdict.json:k3a}} % q3, K3a
+\newcommand{\LqthreeHardPublishable}{\TBD{q3_verdict.json:hard_budget_publishable}} % q3, K3b
+\newcommand{\LqthreeBudgetInAbstract}{\TBD{q3_verdict.json:budget_claim_in_abstract}} % q3, K3a
+\newcommand{\LqthreeKthreeC}{\TBD{q3_verdict.json:k3c}} % q3, K3c
+\newcommand{\LqthreeVoneSzeroRfive}{\TBD{q3_results.json:variants[0].scenarios.N0.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVoneSzeroRsixteen}{\TBD{q3_results.json:variants[0].scenarios.N0.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVoneSzeroRfifty}{\TBD{q3_results.json:variants[0].scenarios.N0.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVoneSzeroReightyfour}{\TBD{q3_results.json:variants[0].scenarios.N0.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVoneSzeroRnintyfive}{\TBD{q3_results.json:variants[0].scenarios.N0.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVoneSoneRfive}{\TBD{q3_results.json:variants[0].scenarios.N1.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVoneSoneRsixteen}{\TBD{q3_results.json:variants[0].scenarios.N1.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVoneSoneRfifty}{\TBD{q3_results.json:variants[0].scenarios.N1.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVoneSoneReightyfour}{\TBD{q3_results.json:variants[0].scenarios.N1.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVoneSoneRnintyfive}{\TBD{q3_results.json:variants[0].scenarios.N1.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVoneStwoRfive}{\TBD{q3_results.json:variants[0].scenarios.N2.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVoneStwoRsixteen}{\TBD{q3_results.json:variants[0].scenarios.N2.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVoneStwoRfifty}{\TBD{q3_results.json:variants[0].scenarios.N2.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVoneStwoReightyfour}{\TBD{q3_results.json:variants[0].scenarios.N2.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVoneStwoRnintyfive}{\TBD{q3_results.json:variants[0].scenarios.N2.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVoneNreq}{\TBD{q3_results.json:variants[0].n_req}} % q3, Sec. 7.6
+\newcommand{\LqthreeVtwoSzeroRfive}{\TBD{q3_results.json:variants[1].scenarios.N0.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVtwoSzeroRsixteen}{\TBD{q3_results.json:variants[1].scenarios.N0.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVtwoSzeroRfifty}{\TBD{q3_results.json:variants[1].scenarios.N0.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVtwoSzeroReightyfour}{\TBD{q3_results.json:variants[1].scenarios.N0.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVtwoSzeroRnintyfive}{\TBD{q3_results.json:variants[1].scenarios.N0.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVtwoSoneRfive}{\TBD{q3_results.json:variants[1].scenarios.N1.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVtwoSoneRsixteen}{\TBD{q3_results.json:variants[1].scenarios.N1.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVtwoSoneRfifty}{\TBD{q3_results.json:variants[1].scenarios.N1.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVtwoSoneReightyfour}{\TBD{q3_results.json:variants[1].scenarios.N1.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVtwoSoneRnintyfive}{\TBD{q3_results.json:variants[1].scenarios.N1.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVtwoStwoRfive}{\TBD{q3_results.json:variants[1].scenarios.N2.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVtwoStwoRsixteen}{\TBD{q3_results.json:variants[1].scenarios.N2.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVtwoStwoRfifty}{\TBD{q3_results.json:variants[1].scenarios.N2.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVtwoStwoReightyfour}{\TBD{q3_results.json:variants[1].scenarios.N2.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVtwoStwoRnintyfive}{\TBD{q3_results.json:variants[1].scenarios.N2.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVtwoNreq}{\TBD{q3_results.json:variants[1].n_req}} % q3, Sec. 7.6
+\newcommand{\LqthreeVthreeSzeroRfive}{\TBD{q3_results.json:variants[2].scenarios.N0.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVthreeSzeroRsixteen}{\TBD{q3_results.json:variants[2].scenarios.N0.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVthreeSzeroRfifty}{\TBD{q3_results.json:variants[2].scenarios.N0.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVthreeSzeroReightyfour}{\TBD{q3_results.json:variants[2].scenarios.N0.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVthreeSzeroRnintyfive}{\TBD{q3_results.json:variants[2].scenarios.N0.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVthreeSoneRfive}{\TBD{q3_results.json:variants[2].scenarios.N1.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVthreeSoneRsixteen}{\TBD{q3_results.json:variants[2].scenarios.N1.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVthreeSoneRfifty}{\TBD{q3_results.json:variants[2].scenarios.N1.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVthreeSoneReightyfour}{\TBD{q3_results.json:variants[2].scenarios.N1.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVthreeSoneRnintyfive}{\TBD{q3_results.json:variants[2].scenarios.N1.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVthreeStwoRfive}{\TBD{q3_results.json:variants[2].scenarios.N2.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVthreeStwoRsixteen}{\TBD{q3_results.json:variants[2].scenarios.N2.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVthreeStwoRfifty}{\TBD{q3_results.json:variants[2].scenarios.N2.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVthreeStwoReightyfour}{\TBD{q3_results.json:variants[2].scenarios.N2.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVthreeStwoRnintyfive}{\TBD{q3_results.json:variants[2].scenarios.N2.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVthreeNreq}{\TBD{q3_results.json:variants[2].n_req}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfourSzeroRfive}{\TBD{q3_results.json:variants[3].scenarios.N0.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfourSzeroRsixteen}{\TBD{q3_results.json:variants[3].scenarios.N0.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfourSzeroRfifty}{\TBD{q3_results.json:variants[3].scenarios.N0.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfourSzeroReightyfour}{\TBD{q3_results.json:variants[3].scenarios.N0.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfourSzeroRnintyfive}{\TBD{q3_results.json:variants[3].scenarios.N0.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfourSoneRfive}{\TBD{q3_results.json:variants[3].scenarios.N1.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfourSoneRsixteen}{\TBD{q3_results.json:variants[3].scenarios.N1.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfourSoneRfifty}{\TBD{q3_results.json:variants[3].scenarios.N1.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfourSoneReightyfour}{\TBD{q3_results.json:variants[3].scenarios.N1.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfourSoneRnintyfive}{\TBD{q3_results.json:variants[3].scenarios.N1.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfourStwoRfive}{\TBD{q3_results.json:variants[3].scenarios.N2.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfourStwoRsixteen}{\TBD{q3_results.json:variants[3].scenarios.N2.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfourStwoRfifty}{\TBD{q3_results.json:variants[3].scenarios.N2.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfourStwoReightyfour}{\TBD{q3_results.json:variants[3].scenarios.N2.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfourStwoRnintyfive}{\TBD{q3_results.json:variants[3].scenarios.N2.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfourNreq}{\TBD{q3_results.json:variants[3].n_req}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfiveSzeroRfive}{\TBD{q3_results.json:variants[4].scenarios.N0.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfiveSzeroRsixteen}{\TBD{q3_results.json:variants[4].scenarios.N0.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfiveSzeroRfifty}{\TBD{q3_results.json:variants[4].scenarios.N0.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfiveSzeroReightyfour}{\TBD{q3_results.json:variants[4].scenarios.N0.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfiveSzeroRnintyfive}{\TBD{q3_results.json:variants[4].scenarios.N0.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfiveSoneRfive}{\TBD{q3_results.json:variants[4].scenarios.N1.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfiveSoneRsixteen}{\TBD{q3_results.json:variants[4].scenarios.N1.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfiveSoneRfifty}{\TBD{q3_results.json:variants[4].scenarios.N1.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfiveSoneReightyfour}{\TBD{q3_results.json:variants[4].scenarios.N1.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfiveSoneRnintyfive}{\TBD{q3_results.json:variants[4].scenarios.N1.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfiveStwoRfive}{\TBD{q3_results.json:variants[4].scenarios.N2.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfiveStwoRsixteen}{\TBD{q3_results.json:variants[4].scenarios.N2.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfiveStwoRfifty}{\TBD{q3_results.json:variants[4].scenarios.N2.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfiveStwoReightyfour}{\TBD{q3_results.json:variants[4].scenarios.N2.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfiveStwoRnintyfive}{\TBD{q3_results.json:variants[4].scenarios.N2.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVfiveNreq}{\TBD{q3_results.json:variants[4].n_req}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsixSzeroRfive}{\TBD{q3_results.json:variants[5].scenarios.N0.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsixSzeroRsixteen}{\TBD{q3_results.json:variants[5].scenarios.N0.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsixSzeroRfifty}{\TBD{q3_results.json:variants[5].scenarios.N0.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsixSzeroReightyfour}{\TBD{q3_results.json:variants[5].scenarios.N0.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsixSzeroRnintyfive}{\TBD{q3_results.json:variants[5].scenarios.N0.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsixSoneRfive}{\TBD{q3_results.json:variants[5].scenarios.N1.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsixSoneRsixteen}{\TBD{q3_results.json:variants[5].scenarios.N1.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsixSoneRfifty}{\TBD{q3_results.json:variants[5].scenarios.N1.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsixSoneReightyfour}{\TBD{q3_results.json:variants[5].scenarios.N1.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsixSoneRnintyfive}{\TBD{q3_results.json:variants[5].scenarios.N1.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsixStwoRfive}{\TBD{q3_results.json:variants[5].scenarios.N2.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsixStwoRsixteen}{\TBD{q3_results.json:variants[5].scenarios.N2.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsixStwoRfifty}{\TBD{q3_results.json:variants[5].scenarios.N2.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsixStwoReightyfour}{\TBD{q3_results.json:variants[5].scenarios.N2.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsixStwoRnintyfive}{\TBD{q3_results.json:variants[5].scenarios.N2.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsixNreq}{\TBD{q3_results.json:variants[5].n_req}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsevenSzeroRfive}{\TBD{q3_results.json:variants[6].scenarios.N0.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsevenSzeroRsixteen}{\TBD{q3_results.json:variants[6].scenarios.N0.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsevenSzeroRfifty}{\TBD{q3_results.json:variants[6].scenarios.N0.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsevenSzeroReightyfour}{\TBD{q3_results.json:variants[6].scenarios.N0.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsevenSzeroRnintyfive}{\TBD{q3_results.json:variants[6].scenarios.N0.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsevenSoneRfive}{\TBD{q3_results.json:variants[6].scenarios.N1.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsevenSoneRsixteen}{\TBD{q3_results.json:variants[6].scenarios.N1.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsevenSoneRfifty}{\TBD{q3_results.json:variants[6].scenarios.N1.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsevenSoneReightyfour}{\TBD{q3_results.json:variants[6].scenarios.N1.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsevenSoneRnintyfive}{\TBD{q3_results.json:variants[6].scenarios.N1.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsevenStwoRfive}{\TBD{q3_results.json:variants[6].scenarios.N2.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsevenStwoRsixteen}{\TBD{q3_results.json:variants[6].scenarios.N2.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsevenStwoRfifty}{\TBD{q3_results.json:variants[6].scenarios.N2.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsevenStwoReightyfour}{\TBD{q3_results.json:variants[6].scenarios.N2.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsevenStwoRnintyfive}{\TBD{q3_results.json:variants[6].scenarios.N2.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVsevenNreq}{\TBD{q3_results.json:variants[6].n_req}} % q3, Sec. 7.6
+\newcommand{\LqthreeVeightSzeroRfive}{\TBD{q3_results.json:variants[7].scenarios.N0.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVeightSzeroRsixteen}{\TBD{q3_results.json:variants[7].scenarios.N0.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVeightSzeroRfifty}{\TBD{q3_results.json:variants[7].scenarios.N0.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVeightSzeroReightyfour}{\TBD{q3_results.json:variants[7].scenarios.N0.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVeightSzeroRnintyfive}{\TBD{q3_results.json:variants[7].scenarios.N0.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVeightSoneRfive}{\TBD{q3_results.json:variants[7].scenarios.N1.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVeightSoneRsixteen}{\TBD{q3_results.json:variants[7].scenarios.N1.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVeightSoneRfifty}{\TBD{q3_results.json:variants[7].scenarios.N1.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVeightSoneReightyfour}{\TBD{q3_results.json:variants[7].scenarios.N1.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVeightSoneRnintyfive}{\TBD{q3_results.json:variants[7].scenarios.N1.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVeightStwoRfive}{\TBD{q3_results.json:variants[7].scenarios.N2.R05}} % q3, Sec. 7.6
+\newcommand{\LqthreeVeightStwoRsixteen}{\TBD{q3_results.json:variants[7].scenarios.N2.R16}} % q3, Sec. 7.6
+\newcommand{\LqthreeVeightStwoRfifty}{\TBD{q3_results.json:variants[7].scenarios.N2.R50}} % q3, Sec. 7.6
+\newcommand{\LqthreeVeightStwoReightyfour}{\TBD{q3_results.json:variants[7].scenarios.N2.R84}} % q3, Sec. 7.6
+\newcommand{\LqthreeVeightStwoRnintyfive}{\TBD{q3_results.json:variants[7].scenarios.N2.R95}} % q3, Sec. 7.6
+\newcommand{\LqthreeVeightNreq}{\TBD{q3_results.json:variants[7].n_req}} % q3, Sec. 7.6
+
+% DERIVED fields: one arithmetic step over written fields.
+\newcommand{\LfreezeSpanSeconds}{\TBD{FREEZE.json: tstop_met - tstart_met}} % freeze
+\newcommand{\LfreezeSpanYears}{\TBD{FREEZE.json: (tstop_met - tstart_met) / 365.25 d}} % freeze
+\newcommand{\LfreezeNWeeks}{\TBD{FREEZE.json: len(weeks)}} % freeze
+\newcommand{\LfreezeNPhotonFiles}{\TBD{FREEZE.json: len(photon_files)}} % freeze
+\newcommand{\LfreezeNSpacecraftFiles}{\TBD{FREEZE.json: len(spacecraft_files)}} % freeze
+\newcommand{\LqoneOffsetBzeroStd}{\TBD{q1_results.json: T2.B0-STD.procedure.catalogue_position and T2.B0-STD.ellipse}} % q1
+\newcommand{\LqoneOffsetBzeroVsix}{\TBD{q1_results.json: T2.B0-V06.procedure.catalogue_position and T2.B0-V06.ellipse}} % q1
+\newcommand{\LqoneAcceptBzeroStd}{\TBD{q1_results.json: T2.B0-STD.raw fit_success, fit_inbounds, t2_final_position_ok}} % q1
+\newcommand{\LqoneAcceptBzeroVsix}{\TBD{q1_results.json: T2.B0-V06.raw fit_success, fit_inbounds, t2_final_position_ok}} % q1
+\newcommand{\LqthreeResidualX}{\TBD{q3_results.json: 100 * variants[0].scenarios.N0.R05, floored at zero}} % q3
+\newcommand{\LqthreeResidualY}{\TBD{q3_results.json: 100 * variants[0].scenarios.N2.R05, floored at zero}} % q3
+\newcommand{\LqthreeResidualXInv}{\TBD{q3_results.json: 100 - 100 * variants[0].scenarios.N0.R05, floored at zero}} % q3
+\newcommand{\LqthreeResidualYInv}{\TBD{q3_results.json: 100 - 100 * variants[0].scenarios.N2.R05, floored at zero}} % q3
+% =====================================================================
+% 2. Verdict sentence variants
+%
+% One \newcommand per pre-registered outcome. The comment above each gives
+% the condition that selects it and the PREREG text that fixes it, quoted
+% verbatim from PREREG.md at 3fec7f60 with the section or amendment it sits
+% in. Where PREREG fixes a label and no sentence, the comment says so, and
+% the body is this fragment's prose. Bodies are single paragraphs: a blank
+% line inside a \newcommand argument is a TeX error.
+%
+% Counts print inside $...$ so that a count of one does not break the
+% grammar of the sentence around it.
+% =====================================================================
+
+% ---- Q1: the nature of 4FGL J1325.4-4706 ----------------------------
+%
+% Outcome 1, IEM residual.
+% Selects when Q1.frozen_label is "IEM residual", that is when T1.B0-STD < 25
+% or T1.B0-V06 < 25.
+% PREREG Sec. 5, label 1: "IEM residual if TS < 25 in B0-STD (full mission)
+% or TS < 25 in B0-V06."
+% PREREG Sec. 5, K1a: "A label of IEM residual removes the claim that the
+% catalogue entry is a new astrophysical source; it is reported as "not
+% robust to the interstellar emission model"."
+\newcommand{\LqoneSentenceIem}{%
+\jname\ is an IEM residual under the frozen rule, with TS \LqoneTsBzeroStd\
+in B0-STD and \LqoneTsBzeroVsix\ in B0-V06 against a threshold of 25. Under
+K1a the label removes the claim that the catalogue entry is a new
+astrophysical source, and the source is reported as ``not robust to the
+interstellar emission model''.}
+
+% Outcome 2, AGN candidate.
+% Selects when Q1.frozen_label is "AGN candidate", that is when label 1 does
+% not apply and all of (a) to (d) hold.
+% PREREG Sec. 5, label 2: "AGN candidate if not (1) and all of:" followed by
+% (a) a radio source with S_843 >= 10 mJy inside the relocalised 95 per cent
+% ellipse; (b) that source a member of WIBRaLS2 or KDEBLLACS; (c) TS_curv <
+% 25; (d) the chance rate p_c <= 0.10.
+\newcommand{\LqoneSentenceAgn}{%
+\jname\ is an AGN candidate under the frozen rule, and all four conditions
+hold. The census inside the relocalised 95 per cent ellipse of B0-STD
+returns $N_{\rm radio} = \LqoneRadioCount$, with $N_{\rm member} =
+\LqoneRadioMembers$ above the frozen 10 mJy cut and matched in WIBRaLS2 or
+KDEBLLACS. TS\textsubscript{curv} is \LqoneCurv\ against a limit of 25, and
+the chance rate is $p_c = \LqoneChance$ against 0.10.}
+
+% Outcome 3a, unexplained, arriving by the K1b relabel.
+% Selects when Q1.frozen_label is "unexplained" and
+% Q1.labels_by_cut."10.0".k1b is true.
+% PREREG Sec. 5, K1b: "An AGN candidate whose p_c > 0.10 is relabelled
+% "unexplained"."
+\newcommand{\LqoneSentenceUnexplainedKoneb}{%
+\jname\ is unexplained under the frozen rule, and the label arrives by the
+K1b relabel: conditions (a), (b) and (c) hold, the chance rate
+$p_c = \LqoneChance$ exceeds 0.10, and an AGN candidate at that chance rate
+is relabelled ``unexplained''.}
+
+% Outcome 3b, unexplained with no relabel.
+% Selects when Q1.frozen_label is "unexplained", the T5 census exists (an
+% accepted B0-STD ellipse) and Q1.labels_by_cut."10.0".k1b is false.
+% It needs the census, so it does not cover the case where the localisation
+% failed: that is outcome 3c below.
+% PREREG Sec. 5, label 3: "Unexplained otherwise."
+\newcommand{\LqoneSentenceUnexplained}{%
+\jname\ is unexplained under the frozen rule. At least one of conditions (a)
+to (d) fails: the census gives $N_{\rm radio} = \LqoneRadioCount$ and
+$N_{\rm member} = \LqoneRadioMembers$ at the frozen cut,
+TS\textsubscript{curv} is \LqoneCurv, and the chance rate is
+$p_c = \LqoneChance$.}
+
+% Outcome 3c, unexplained by condition (2)(c) while the ellipse is missing.
+% Selects when Q1.frozen_label is "unexplained" and T5.evaluable is false, that
+% is when A6(f)(iv) rejected the localisation and T3.ts_curv >= 25. This is the
+% one outcome A6(f) spells out that is neither the fourth label nor reachable
+% through the census, and it is the reason outcome 3b cannot be used here: its
+% sentence prints a census that does not exist on this branch.
+% PREREG A6(f): "Q1 then takes a fourth outcome, "not evaluable: localization
+% failed", added to the outcomes of Sec. 5, which otherwise apply exactly as
+% written: label (1) still applies when its own condition holds, and when
+% (2)(c) fails (TS_curv >= 25) the outcome is "Unexplained" as Sec. 5 already
+% provides, because that does not depend on the ellipse."
+\newcommand{\LqoneSentenceUnexplainedCurv}{%
+\jname\ is unexplained under the frozen rule, by the branch A6(f) leaves open
+when the ellipse is missing. The T2 localisation does not meet the A6(f)(iv)
+acceptance test, so conditions (2)(a), (2)(b) and (2)(d) cannot be evaluated,
+and TS\textsubscript{curv} is \LqoneCurv, at or above the 25 of condition
+(2)(c), which fails on its own and does not depend on the ellipse.}
+
+% Outcome 4, not evaluable: localization failed.
+% Selects when Q1.frozen_label is "not evaluable: localization failed".
+% PREREG A6(f)(iv): "accept the ellipse only if fermipy reports both
+% fit_success and fit_inbounds true and the fitted position lies within 0.5
+% deg of the 4FGL-DR4 position" and "Otherwise the labels that need the T2
+% ellipse (T5 and labels (2)(a), (2)(b) and (2)(d)) cannot be evaluated. Q1
+% then takes a fourth outcome, "not evaluable: localization failed", added to
+% the outcomes of Sec. 5, which otherwise apply exactly as written".
+\newcommand{\LqoneSentenceNotEvaluable}{%
+The T2 localisation of \jname\ does not meet the A6(f)(iv) acceptance test,
+so the labels that need the ellipse, (2)(a), (2)(b) and (2)(d), cannot be
+evaluated, and Q1 takes the fourth outcome: not evaluable, localization
+failed. TS is \LqoneTsBzeroStd\ in B0-STD and \LqoneTsBzeroVsix\ in B0-V06,
+so label (1) does not apply.}
+
+% Rider K1c, required whenever T1.B0-STD < 25. It is a prohibition, not a
+% verdict, so it attaches to whichever outcome above applies.
+% PREREG Sec. 5, K1c: "If TS in B0-STD (full mission) is below 25, T2 to T5
+% are still run and reported, and no sentence calls the source detected."
+\newcommand{\LqoneSentenceNoDetection}{%
+TS in B0-STD is \LqoneTsBzeroStd, below the detection threshold of 25, so T2
+to T5 are reported but no sentence calls the source detected (K1c).}
+
+% Rider, the cut sensitivity statement. Required in the abstract when the
+% label is not the same at all three radio cuts.
+% PREREG Sec. 5: "The label is reported for all three cuts; the frozen label
+% is the one at 10 mJy. If the label differs across cuts the paper says so in
+% the abstract."
+\newcommand{\LqoneSentenceCutsDiffer}{%
+The Q1 label is not the same at all three radio cuts: \LqoneLabelFive\ at
+5 mJy, \LqoneLabel\ at the frozen 10 mJy, and \LqoneLabelTwentyfive\ at
+25 mJy.}
+
+% Annotation, not a label. Applies when
+% annotation_cluster_halo_degenerate is true.
+% PREREG Sec. 5: "Annotation, not a label: "cluster-halo degenerate" if TS >=
+% 25 in B0-STD but TS < 25 in B1-STD. This links Q1 to Q2 and does not alter
+% the label."
+\newcommand{\LqoneSentenceHalo}{%
+The source is cluster-halo degenerate in the sense of the Sec.~5 annotation:
+TS is \LqoneTsBzeroStd\ with \ocen\ as a point source and \LqoneTsBoneStd\
+with the King template. The annotation links Q1 to Q2 and does not alter the
+label.}
+
+% ---- T2: the localisation outcome -----------------------------------
+%
+% Accepted. Selects when T2.B0-STD.raw carries fit_success, fit_inbounds and
+% t2_final_position_ok all true (A6(f)(iv)). The three flags sit under "raw",
+% not under "procedure": run_q1 pops "loc" out of the procedure dict before
+% writing (D510 correction 3).
+% PREREG A6(f)(ii)-(iv): the seed is the highest local TS maximum with TS >=
+% 4 within 0.5 deg of the 4FGL-DR4 position; dtheta_max 0.5 deg, nstep 9,
+% free_radius 1.5 deg, update off.
+\newcommand{\LqoneSentenceTtwoAccepted}{%
+Relocalisation accepts the ellipse in both diffuse models. In B0-STD the
+95 per cent ellipse has semi-axes \LqoneSmajBzeroStd\ and \LqoneSminBzeroStd\
+deg at position angle \LqonePaBzeroStd\ deg, with the fitted position
+\LqoneOffsetBzeroStd\ deg from the 4FGL-DR4 position. In B0-V06 the
+semi-axes are \LqoneSmajBzeroVsix\ and \LqoneSminBzeroVsix\ deg at
+\LqonePaBzeroVsix\ deg, and the offset is \LqoneOffsetBzeroVsix\ deg.}
+
+% Rejected. Selects when the acceptance test fails in either model, which is
+% what sets Q1 to the fourth outcome.
+% PREREG A6(f)(iv), quoted above.
+\newcommand{\LqoneSentenceTtwoRejected}{%
+Relocalisation does not return an accepted ellipse in at least one diffuse
+model, so the T5 census and the label conditions (2)(a), (2)(b) and (2)(d)
+cannot be evaluated (A6(f)(iv)).}
+
+% ---- T3: spectral curvature -----------------------------------------
+%
+% Both variants carry the A6(g) disclosure, which PREREG requires of the
+% paper whichever way the number falls.
+% PREREG Sec. 5, condition (2)(c): "TS_curv < 25 (the SED is not strongly
+% curved as a pulsar spectrum would be)".
+% PREREG A6(g): "TS_curv on B0-STD may therefore reflect curvature in the
+% background as well as in the source. TS_curv is not chi2-distributed,
+% because the PowerLaw sits at beta = 0 on the edge of the LogParabola
+% parameter space."
+% A6(g) also says a failed refit in either reported row "is reported as failed
+% and stops nothing", so the filler prints \emph{failed} for that row and the
+% sentence needs one word of hand-editing.
+\newcommand{\LqoneSentenceTthreeBelow}{%
+TS\textsubscript{curv} is \LqoneCurv\ in B0-STD, below the 25 of condition
+(2)(c). Two disclosures bear on that number. The curvature in B0-STD may
+reflect the background as well as the source, and TS\textsubscript{curv} is
+not $\chi^2$-distributed, because the PowerLaw sits at $\beta = 0$ on the
+edge of the LogParabola parameter space. The same statistic is
+\LqoneCurvVsix\ under IEM-V06 and \LqoneCurvVseven\ under IEM-V07.}
+
+% Selects when T3.ts_curv >= 25. Condition (2)(c) then fails, which on its
+% own forces "unexplained" (A6(f)(iv), third sentence).
+\newcommand{\LqoneSentenceTthreeAbove}{%
+TS\textsubscript{curv} is \LqoneCurv\ in B0-STD, at or above the 25 of
+condition (2)(c), so condition (2)(c) fails. Two disclosures bear on that
+number. The curvature in B0-STD may reflect the background as well as the
+source, and TS\textsubscript{curv} is not $\chi^2$-distributed, because the
+PowerLaw sits at $\beta = 0$ on the edge of the LogParabola parameter space.
+The same statistic is \LqoneCurvVsix\ under IEM-V06 and \LqoneCurvVseven\
+under IEM-V07.}
+
+% ---- Q2: extension of the Omega Centauri emission --------------------
+%
+% Extended. Selects when Q2.label is "extended".
+% PREREG Sec. 6, label 1: "Extended if the primary TS_ext >= 16 and the same
+% test under IEM-V06 gives TS_ext >= 9."
+\newcommand{\LqtwoSentenceExtended}{%
+The emission is extended. The primary test gives TS\textsubscript{ext} =
+\LqtwoPrimaryStd\ under IEM-STD and \LqtwoPrimaryVsix\ under IEM-V06, against
+thresholds of 16 and 9, and the best Gaussian width on the grid is
+\LqtwoWidthStd\ deg.}
+
+% Not extended. Selects when Q2.label is "not extended".
+% PREREG Sec. 6, label 2: "Not extended otherwise. The result is then a set
+% of upper limits."
+\newcommand{\LqtwoSentenceNotExtended}{%
+The emission is not extended. The primary test gives TS\textsubscript{ext} =
+\LqtwoPrimaryStd\ under IEM-STD and \LqtwoPrimaryVsix\ under IEM-V06, against
+thresholds of 16 and 9, so the result of Q2 is a set of upper limits.}
+
+% Required disclosure, in both branches, wherever the primary test is
+% reported.
+% PREREG Sec. 6, primary test: "One primary test; the width scan penalty is
+% not subtracted, and that is stated in the paper."
+\newcommand{\LqtwoSentenceWidthPenalty}{%
+The primary test takes the larger of the King and best-width Gaussian
+statistics, and the width-scan penalty is not subtracted from it.}
+
+% Kill criterion. Selects when the primary TS_ext under IEM-STD is below 16.
+% PREREG Sec. 6, kill criterion: "If TS_ext < 16 in the primary test, no
+% morphological claim appears in the title or abstract and the upper limits
+% are the result of Q2."
+\newcommand{\LqtwoSentenceNoMorphology}{%
+TS\textsubscript{ext} in the primary test is \LqtwoPrimaryStd, below 16, so
+no morphological claim appears in the title or abstract and the upper limits
+are the result of Q2.}
+
+% ---- Q3: the pulsar energy budget -----------------------------------
+%
+% The three categories. Exactly one applies to the primary variant, and the
+% verdict sentence is the one the variant selects.
+% PREREG Sec. 7.6: "Known pulsars suffice if N_req = 0." "Within published
+% populations if 0 < N_req <= 26 (the excess of N2 over 19)." "Exceeds
+% published populations if N_req > 26."
+\newcommand{\LqthreeSentenceSuffice}{%
+The known pulsars suffice: $N_{\rm req} = \LqthreePrimaryNreq$ under the
+primary variant, so no additional pulsar is needed for the median $R$ to
+reach 1.}
+
+\newcommand{\LqthreeSentenceWithin}{%
+The budget lies within published populations: $N_{\rm req} =
+\LqthreePrimaryNreq$ under the primary variant, between 1 and 26, the excess of
+N2 over 19 that the rule uses as its upper bound.}
+
+\newcommand{\LqthreeSentenceExceeds}{%
+The budget exceeds published populations: $N_{\rm req} =
+\LqthreePrimaryNreq$ under the primary variant, above the 26 that the excess
+of N2 over 19 defines.}
+
+% Model dependence. Selects when Q3.label is "model-dependent", that is when
+% the category is not the same in all eight variants. It replaces the
+% category sentence above, it does not sit beside it.
+% PREREG Sec. 7.6: "If the category differs in any of the eight variants the
+% verdict is model-dependent, no budget claim enters the abstract, and the
+% table is published as a sensitivity result."
+% PREREG Sec. 7.6, K3a: "A model-dependent category removes the budget claim
+% from the abstract."
+\newcommand{\LqthreeSentenceModelDependent}{%
+The category is model-dependent: the eight variants do not agree, so no
+budget claim enters the abstract and the table is published as a sensitivity
+result.}
+
+% The fixed residual statement. Always used, whatever the category, because
+% Sec. 8 requires every outcome to be written up.
+% PREREG Sec. 7.6, verbatim: "The 19 timed pulsars supply at least X per
+% cent of L_gamma at 95 per cent confidence (R_05 under N0), and a population
+% of N_tot = 45 supplies at least Y per cent (R_05 under N2). The luminosity
+% left for a non-pulsar component, including the dark-matter readings of
+% Brown et al. 2019 and Reynoso-Cordova et al. 2021, is therefore at most
+% 1 - X and 1 - Y of L_gamma respectively." X and Y are floored at zero.
+% The two complements print through \LqthreeResidualXInv and
+% \LqthreeResidualYInv, so the sentence carries no symbol the paper leaves
+% undefined. The closing dark-matter clause is PREREG's own and is carried
+% here because the fragment has no licence to shorten the fixed wording.
+% Use this text, not VERDICT.residual_statement: gamma_core.RESIDUAL_TEMPLATE
+% appends "(at most XC and YC per cent)" to it, and the paper must not print
+% wording the preregistration does not carry (D504 F9).
+\newcommand{\LqthreeSentenceResidual}{%
+The 19 timed pulsars supply at least \LqthreeResidualX\ per cent of \Lgam\ at
+95 per cent confidence ($R_{05}$ under N0), and a population of
+$N_{\rm tot} = 45$ supplies at least \LqthreeResidualY\ per cent ($R_{05}$
+under N2). The luminosity left for a non-pulsar component, including the
+dark-matter readings of Brown et al. 2019 and Reynoso-Cordova et al. 2021, is
+therefore at most \LqthreeResidualXInv\ per cent and \LqthreeResidualYInv\
+per cent of \Lgam\ respectively. No annihilation cross-section, J-factor or
+particle mass is derived, and the dark-matter readings are neither confirmed
+nor excluded by this statement.}
+
+% Hard budget, published. Selects when Q3.hard_budget_publishable is true,
+% that is when fewer than three of the eight pulsars reach a zero bound at
+% sigma_v = 0.81.
+% K3b licenses publication at zero, one or two zero bounds, so the sentence
+% prints the count instead of asserting that it is zero: "none of the eight"
+% is true in one of the three licensed states and false in the other two.
+% PREREG Sec. 7.6, K3b, second half: three or more zero bounds means "the
+% hard budget is not published as a bound and the paper reports a tension
+% with the King potential". The positive branch is PREREG Sec. 7.2's
+% definition, S_hard = sum of Edot_max over the eight.
+\newcommand{\LqthreeSentenceHardPublished}{%
+The hard bound on the spin-down of the eight timed pulsars is $\Shard =
+\Lsci{\LqthreeSHard}$ erg s$^{-1}$ at $\sigma_v = 0.81$ mas yr$^{-1}$, with
+\LqthreeZeroBounds\ of the eight reaching a zero bound.}
+
+% Hard budget, withheld. Selects when Q3.hard_budget_publishable is false.
+% PREREG Sec. 7.6, K3b, quoted above.
+\newcommand{\LqthreeSentenceHardWithheld}{%
+\LqthreeZeroBounds\ of the eight pulsars reach a zero bound at
+$\sigma_v = 0.81$ mas yr$^{-1}$, so the hard budget is not published as a
+bound and the paper reports a tension with the King potential (K3b).}
+
+% Two primaries. Selects when Q3.k3c is true, that is when more than two of
+% the eight are flagged outside the truncated prior.
+% PREREG Sec. 7.6, K3c: "If more than two of the eight are flagged as outside
+% the truncated prior, the V-ATNF and V-Prager results are shown side by side
+% and neither is called primary in the text."
+\newcommand{\LqthreeSentenceTwoPrimaries}{%
+More than two of the eight pulsars fall outside the truncated prior, so the
+V-ATNF and V-Prager results are shown side by side and neither is called
+primary in the text (K3c).}
+
+% =====================================================================
+% 3. The prose placeholders P1 to P8
+%
+% P1, P2, P3, P4 and P5 are TODO boxes in the draft and consume fields, so
+% they get a template. P6, P7 and P8 are prose whose text no field fixes.
+% =====================================================================
+
+% P1, Results, "Freeze and data". Every clause is a FREEZE.json field.
+% The paragraph is written for one missing week and one dropped week. With
+% two of either, \LfreezeMissingWeeks and the singular nouns need rewording;
+% no field can decide that.
+% The last two sentences are not fields. They say when the record was written
+% and which text it was written against, which is what licenses its hash: the
+% record carries 2bedf74c, the A1 to A7 text, regenerated 2026-11-03. "No change
+% to the thresholds or label definitions" is PREREG's own closing line for A4,
+% A5 and A6; A4 does fix the T5 radius and A6 does fix the T2 procedure, so the
+% sentence claims only the part that is common to the three. A record carrying
+% another licensed hash would need this sentence revised; the filler's licence
+% line names which text it read.
+\newcommand{\LponeSentenceFreeze}{%
+The freeze record \texttt{FREEZE.json} fixes the span at MET
+\LfreezeTstart\ to MET \LfreezeTstop, \LfreezeSpanSeconds~s or
+\LfreezeSpanYears~yr. The week list holds \LfreezeNWeeks\ weeks, from
+w\LfreezeFirstWeek\ to w\LfreezeLastWeek. Week \LfreezeMissingWeeks\ is
+absent and recorded as an accepted gap; w\LfreezeDroppedWeek\ was dropped as
+incomplete at \LfreezeDroppedSpan~s against the \LfreezeFloor~s floor. The
+fetch used route \LfreezeRoute\ with query \LfreezeQueryId; the number of
+photon files it returned is \LfreezeNPhotonFiles\ and the number of spacecraft
+files is \LfreezeNSpacecraftFiles. The record was written on 2026-11-03, after amendments A1 to A7, under
+preregistration SHA-256 2bedf74c. Each of A4, A5 and A6 carries ``before any
+fit'' in its heading and closes with no change to the thresholds or label definitions in preregistration Secs.~4 to 7.}
+
+% P2, Results, Q1 prose. No template: the paragraph has no rule behind it,
+% and PREREG fixes none of its wording (D504 Sec. 4.1). It consumes the Q1
+% sentences above plus \LqoneLabel, and it must respect K1c.
+
+% P3, Results, Q2 prose. Same position: the Q2 sentences above plus
+% \LqtwoLabel. Every secondary row and the sentence that says which model won
+% are the writer's.
+
+% P4, Results, Q3. The hard bound may be printed only once the frozen file is
+% cited (D510 correction 8). KL-EDIT-3 (D793) made that citation in the
+% paper's Q3 TODO box: out/q3_hard.json at commit 62ad27a1, sha256
+% 1ea5c98f...e91f. Otherwise P4 is the Q3 sentences above.
+
+% P5, Discussion. No template. The six caveats the box names are PREREG text
+% plus two derived numbers (D504 Sec. 3.5): rows 22 and 23 and A1; the
+% Shklovskii terms of A, C, D and H; the 3.7 factor of row 26; the
+% circularity of N1; the DR4 against full-mission TS; the width-scan penalty.
+% The DR4 comparison is \LqoneTsBzeroStd\ minus \LqoneTsDrfour, which no field
+% computes: do that subtraction in the text and show both numbers.
+
+% P6, the abstract's final sentence. Two variants, selected by
+% Q3.budget_claim_in_abstract, which is false exactly when the verdict is
+% model-dependent (K3a). The K1c prohibition and the cut-sensitivity
+% statement also bind the abstract; see the two Q1 riders above.
+\newcommand{\LpsixSentenceWithBudget}{%
+The frozen verdicts are \LqoneLabel\ for Q1, \LqtwoLabel\ for Q2 and
+\LqthreeLabel\ for Q3, and the luminosity left for a non-pulsar component is
+reported in Sec.~\ref{sec:q3}.}
+
+\newcommand{\LpsixSentenceNoBudget}{%
+The frozen verdicts are \LqoneLabel\ for Q1, \LqtwoLabel\ for Q2 and
+\LqthreeLabel\ for Q3. The Q3 category is model-dependent, so no budget
+claim is made here.}
+
+% P7, the identifier in the \date block and in Sec. 3.1. No macro: the draft
+% at this branch already carries the A7 hash 2bedf74c...270b at all three
+% sites D510 Sec. 5.1 lists, including the \date block, and the A1 to A6
+% before the first fit and A7 after it. Nothing here should restate it.
+
+% P8, the Introduction's "Outline." sentence. Two variants: the draft's
+% current one, and the one that becomes true once Results and Discussion have
+% text.
+\newcommand{\LpeightSentencePlaceholder}{%
+Sections~\ref{sec:results} and~\ref{sec:discussion} are placeholders.}
+
+\newcommand{\LpeightSentenceFilled}{%
+Sections~\ref{sec:results} and~\ref{sec:discussion} report the frozen
+verdicts and the caveats that bear on them.}
+
+% =====================================================================
+% 4. The offset-halo cell (C11, A7(e))
+%
+% PREREG Sec. 6 asks for a free-centre Gaussian as a descriptive test and gives
+% no settings; A7(e) fixes them and run_q2's stage writes offset_halo into
+% q2_results.json. The filler prints "TS_offset <ts>; centre <d> deg at PA
+% <pa> deg; sigma <w> deg" when the centre was localised, "not localised
+% (<reason>)" when it was not, and "failed" when the fit raised.
+% =====================================================================
+
+\newcommand{\LqtwoOffsetHalo}{\TBD{q2_results.json: offset_halo}}
+
+% =====================================================================
+% 4b. Selectors (L-G table wiring, 2026-11-05)
+%
+% gev-environment-paper.tex calls these, never the sentence variants above.
+% Each defaults to the placeholder, so a paper built before the run exists
+% still compiles. tools/fill_results.py --paper prints one \renewcommand per
+% selector, naming the variant the frozen rule picks (the same decision as
+% the "-> use" comments of the verdict block), or an empty argument when a
+% rider does not apply, or n/a when PREREG fixes no sentence for the state.
+% =====================================================================
+
+\newcommand{\LqoneVerdictSentence}{\TBD{select: Q1 verdict sentence}}
+\newcommand{\LqoneRiderNoDetection}{\TBD{select: Q1 K1c rider}}
+\newcommand{\LqoneRiderCutsDiffer}{\TBD{select: Q1 cut-sensitivity rider}}
+\newcommand{\LqoneRiderHalo}{\TBD{select: Q1 cluster-halo annotation}}
+\newcommand{\LqoneTtwoSentence}{\TBD{select: T2 sentence}}
+\newcommand{\LqoneTthreeSentence}{\TBD{select: T3 sentence}}
+\newcommand{\LqtwoVerdictSentence}{\TBD{select: Q2 verdict sentence}}
+\newcommand{\LqtwoRiderNoMorphology}{\TBD{select: Q2 kill-criterion rider}}
+\newcommand{\LqthreeVerdictSentence}{\TBD{select: Q3 verdict sentence}}
+\newcommand{\LqthreeHardSentence}{\TBD{select: Q3 hard-bound sentence}}
+\newcommand{\LqthreeRiderTwoPrimaries}{\TBD{select: Q3 K3c rider}}
+\newcommand{\LpsixSelected}{\TBD{select: abstract final sentence}}
+
+% =====================================================================
+% 5. What a filled section looks like
+%
+% The lines below are the shape of a filled Results subsection. They are
+% commented out so that this fragment stays a scaffold. \LqoneLabel\ is the
+% frozen label, and the sentence is the one the filler's verdict block names.
+%
+% \subsection{Q1 test table and label}
+% \LqoneSentenceAgn
+% \LqoneSentenceHalo
+% \LqoneSentenceCutsDiffer
+% =====================================================================

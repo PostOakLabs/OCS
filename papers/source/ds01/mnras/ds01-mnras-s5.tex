@@ -1,0 +1,67 @@
+% DS-01 MNRAS paper, Section 5 (Fermi-LAT analysis). Lane W-D2, 2026-10-20. Released by O ruling after the official verdict.
+% Source tags: PREREG = research/ds01-fermi-1/PREREG.md on farm/ocs-ds01-fermifix-5 (sha256 ef42601e72ce..., recomputed);
+% VERDICT = VERDICT.json as relayed by O 2026-10-20 (not read from file by this lane); OUT = paper/ds01/DS01-PAPER-OUTLINE.md;
+% AM = applied master RNAAS-DRAFT-DS01.md on origin/ocs-w-d1-bounds-apply.
+% No causal language about the gamma-ray source. The verdict string is the PREREG Sec. 5 string, verbatim.
+\providecommand{\bnd}[2]{\textbf{[PENDING: #1]} #2}
+
+\section{Fermi-LAT analysis}
+\label{sec:fermi-analysis}
+
+\subsection{Catalogue geometry}
+\label{sec:fermi-geometry}
+% src: AM:Evidence para 6 (D190 gamma-cov, V-reviewed); OUT F1-F4
+DS-01 lies 249~arcsec from the 4FGL-DR4 catalogue position \citep{Ballet2023} of the unassociated source 4FGL~J1325.4$-$4706, which is 0.57 of the semimajor axis of its 95~per cent ellipse (semi-axes 436 and 410~arcsec). The separation is 1.48$\sigma$ (Mahalanobis). The entry is new in 4FGL-DR4 (5.1$\sigma$, log-parabola peaking at 0.67~GeV), carries the confusion flag, and its brighter neighbour is $\omega$~Cen \citep{Ballet2023}. Its DR4 variability index of 16.35 is below the 14-bin 99~per cent threshold of 27.69 \citep[Sec.~3.5]{Ballet2023}.
+% src: Tim 2026-11-15 "0.12, plus 0.23 local"; board/notes/null023-rerun-2026-11-15/
+The 7105 DR4 ellipses cover 230~deg$^2$, 0.56~per cent of the sky, and 0.58~per cent at Galactic latitude 10--20$^\circ$, where DS-01 lies. At matched Galactic latitude the chance of at least one 4FGL match among the 21 candidates of the sweep is 0.12, and an independent-longitude null gives about 0.11; under the actual-catalogue null for a 0.25~deg footprint it is 0.23. Over the 0.5~deg searched footprint, which contains 4FGL~J1325.4$-$4706, it is 0.66, and it is about 1 for the full tested sample. The count of 21 is the post-hoc size of the sweep and not a pre-registered trials factor. The positional coincidence is not counted as evidence about the nature of DS-01.
+
+\subsection{Pre-registered method}
+\label{sec:fermi-method}
+% src: PREREG Sec. 2-4 (F5, F6); OUT F5-F9
+The analysis was pre-registered before the fit was run. It uses Pass~8 Release~3 SOURCE-class events (front and back) from 100~MeV to 1~TeV over the 4FGL-DR4 time span (2008-08-04 to 2022-08-02), a 10$^\circ$ region of interest centred on DS-01 with a 15$^\circ$ model region, the P8R3\_SOURCE\_V3 response, the \texttt{gll\_iem\_uw1216\_v13} diffuse model with the isotropic template, 8 bins per decade and 0.05$^\circ$ pixels in a binned likelihood.
+Model M0 is the 4FGL-DR4 model as published. Model M1 replaces 4FGL~J1326.6$-$4729 with an extended King template for $\omega$~Cen (scale radius 141.2~arcsec, concentration 1.31, tidal radius 48.0~arcmin, from the single-mass fit of \citealt{McLaughlin2005}; centre RA 201.69125$^\circ$, Dec $-47.4769^\circ$), with a free normalisation, and adds a point source at the published position of 4FGL~J1325.4$-$4706 with a power-law seed. Model M2 adds a TS map and a relocalisation of that source. The M1 fit therefore measures a two-source separation: the projected half-light radius of the \citet{King1962} template, 5.66~arcmin, is a property of the template and not a measured cluster radius, and it is smaller than the 7.3~arcmin localisation of the source, so M1 does not measure the extent of the cluster. The diffuse normalisation and the King template are free, and the TS carries that fit freedom with no separate systematic budget.
+The decision rule was frozen as follows. With TS the fermipy test statistic of the 4FGL~J1325.4$-$4706 point source in M1, the verdict is ``gamma-ray association with DS-01 not supported'' if TS\,$<4$; ``supported'' if TS\,$\ge25$ and DS-01 lies inside the M2 relocalised 95~per cent ellipse; and ``inconclusive'' otherwise. Two secondary outputs have no rule attached: a curvature test statistic comparing a log-parabola with a power law, and a light curve in 1-year bins over the DR4 span, reported as constrained only if the M1 TS is at least 10.
+
+\subsection{Result}
+\label{sec:fermi-result}
+% src: A3 = research/ds01-fermi-1/AMENDMENT-3_2026-10-25.md (sha256 97e28051...) on farm/ocs-ds01-fermifix-10 @ 6a443cb6, Sec. 2.2, 2.3, 3, 4; corrected-run fit block from its VERDICT.json (sha256 1983e8b4..., recorded in board/notes/GRADER-LOG.md); S1/S2 rows research/ds01-fermi-1/out/sens/S{1,2}/row_S{1,2}.json on farm/ocs-ds01-fermifix-11 @ b02dbbc8. Reporting of S1/S2 per Tim's ruling 2026-11-03 (popup): "Option 2 now, S1 rerun later (Recommended)".
+The registered verdict is ``inconclusive''. It has two reasons. First, in the corrected run of Amendment~2 the point source at the position of 4FGL~J1325.4$-$4706 has TS\,$=108.848$ in M1 (fit quality 3, status 0, estimated distance to minimum $1.5\times10^{-4}$), which exceeds both thresholds of the rule. Second, no relocalised M2 region exists. Fermipy's localisation of the source failed, the centroid and radius it returned are its rejected scan values, and so the in-ellipse test is not evaluable (Amendment~3). The second condition for ``supported'' therefore fails, and the residual branch of the rule returns ``inconclusive''.
+The source is not localised to DS-01. This paper makes no claim that a point source exists at the catalogue position, and no claim either way about an association between the gamma-ray source and DS-01.
+
+\paragraph*{Declared sensitivity rows.}
+Amendment~3 declares two rows that lie outside the label and leave the primary unchanged. Row S1 widens the model region from 15 to 30$^\circ$; row S2 replaces the \texttt{gll\_iem\_uw1216\_v13} diffuse model with \texttt{gll\_iem\_v06}. Both were declared after a diagnosis of the failed localisation had been seen. Table~\ref{tab:fermi-rows} gives the delete-refit TS, which the rule uses, beside the fermipy per-source TS, which fermipy computes with every other parameter held at its fitted value. The TS depends on the model. In S2 the fit converged and the delete-refit TS is 163.00, which the reading rule of Amendment~3 reports as ``TS\,$\ge25$ under this model''. In S1 the M1 fit did not converge (fit status 102, quality 2, estimated distance to minimum 0.63; log-parabola refit: fit status 102, quality 2, estimated distance to minimum 0.25). Its recorded quantities are a delete-refit TS of 127.73 and a fermipy per-source TS of $-0.020$, and no reading is made from them. S1 was re-run once with identical settings and again did not converge. The localisation failed in both rows as it did in the primary, so no row returns a position; the S1 localisation values come from its 2026-10-27 run, before the re-run.
+
+\begin{table*}
+\centering
+\caption{The primary and the two declared sensitivity rows of Amendment~3. The rule uses the delete-refit TS; the fermipy per-source TS holds every other parameter at its fitted value. No row changes the label.}
+\label{tab:fermi-rows}
+\footnotesize
+\begin{tabular}{p{2.2cm}p{3.2cm}p{2.0cm}p{2.0cm}p{1.7cm}p{1.7cm}}
+\hline
+Run & Change against the primary & TS (M1), delete-refit & fermipy per-source TS & \texttt{fit\_success} & DS-01 in r95 \\
+\hline
+corrected (primary) & none & 108.848 & 214.93$^{a}$ & false & not evaluable \\
+S1 & model region 30$^\circ$ & 127.73$^{b}$ & $-0.020^{b}$ & false (2026-10-27 run) & not evaluable (2026-10-27 run) \\
+S2 & \texttt{gll\_iem\_v06} diffuse model & 163.00 & 335.51 & false & not evaluable \\
+\hline
+\end{tabular}
+
+\smallskip
+\raggedright
+M1 fit quality and status: primary 3 and 0; S1 2 and 102 (power law) and 2 and 102 (log-parabola refit); S2 3 and 0.\\
+$^{a}$Read on 2026-11-02 from the corrected run's checkpointed \texttt{fit\_m1} state, after the rows ran.\\
+$^{b}$The S1 M1 fit did not converge; no reading is made.
+\end{table*}
+
+\paragraph*{Secondary outputs.}
+The curvature test statistic, $2(\ln\mathcal{L}_\mathrm{LP}-\ln\mathcal{L}_\mathrm{PL})$, is 1751.6 in the corrected run and 1707 to 1942 across the three runs of Amendment~3. The log-parabola refit has quality 2 and status 102. The fitted $\beta$ lies inside its bounds; the statistic is not distributed as $\chi^2$ because the power law sits at $\beta=0$, on the edge of the log-parabola parameter space, and it carries no $\chi^2$ significance. It is reported as a secondary output only. The light curve was computed in 14 one-year bins, as pre-registered, and is constrained (the M1 TS is at least 10). All 14 per-bin fits converged. In the last two bins (2020-08-04 to 2022-08-02) the best-fit normalisation of 4FGL~J1325.4$-$4706 sits at its lower bound, with a test statistic of about zero and a predicted count of about 0.004. The cause is not established. No other per-bin flux, test statistic or variability statistic is quoted. The per-bin output is in \texttt{papers/ds01/data/lc\_j1325.json} of the public repository (see Data Availability).
+
+\subsection{Deviations from the pre-registration}
+\label{sec:fermi-deviations}
+% Tim 2026-10-20, Amendment 1 (research/ds01-fermi-1/AMENDMENT-1_2026-10-20.md, approved by popup; Sec. 6 ruling)
+The deviations are recorded in Amendment~1 to the pre-registration, dated 2026-10-20 and approved by the author, which is filed outside the hash-guarded pre-registration file. It changes no number and no branch of the rule. The run used Fermitools 2.4 and fermipy 1.3.1 \citep{Wood2017fermipy}, where the pre-registration pins Fermitools 2.5.3 and fermipy 1.4.2. No run under the pin exists, so the effect of the version difference on the two rule inputs is unknown. The M0 fit, which reproduces the published model, did not converge in the registered run (quality 2, estimated distance to minimum $2.2\times10^{7}$); in the corrected run quoted above it converged (quality 3, status 0). It is informational and does not enter the rule. By the author's ruling of 2026-10-19 the spectral index of the 4FGL~J1325.4$-$4706 source was left free in M1, which makes the quoted TS a free-index TS; the fixed-index TS was not recovered from any run, so the size of the change is not known. Code fixes (FERMIFIX-5 to 7) repaired the verdict path and the secondary stages, and the decision rule itself is unchanged. The relocalisation did not succeed: the circle it returned is the fallback of a rejected scan, and the separation test the pre-registration specifies did not apply. Amendment~2 (2026-10-22) defines the corrected run quoted above, and Amendment~3 (2026-10-25) corrects the recorded localisation error and declares the two sensitivity rows; neither changes the rule or a threshold. Two further items are recorded as open: the region-of-interest cube is built at twice the ROI radius, and the $\omega$~Cen template seed does not copy the prefactor. Their effect on the M1 TS is untested. Earlier fixed-index runs ended before producing a TS. A further open item, the fermipy TS cross-check, is an audit gap and moves no number. The pre-registered light curve is not reported bin by bin, for the reason given in Section~\ref{sec:fermi-result}. No further runs are planned beyond the single S1 re-run, which was made with identical settings over three nights, with fits 2 to 4 resumed from saved region-of-interest states.
+
+\subsection{Limits of this analysis}
+\label{sec:fermi-limits}
+% src: OUT F7, F10-F12, G13-G17; AMENDMENT-1 Sec. 2E
+No 95~per cent upper limit on the flux is computed, because the pipeline has no stage that computes one. The 4FGL entry carries a confusion flag from $\omega$~Cen, and the M1 fit separates two sources 25.5~arcmin apart, measured from the template centre of \citet{McLaughlin2005}, rather than testing the cluster extent. The software versions deviate from the pin, as stated above.
