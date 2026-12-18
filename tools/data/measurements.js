@@ -167,15 +167,15 @@ window.OCS_MEASUREMENTS = {
       id: "trapum2026",
       year: 2026,
       authors: "TRAPUM (Colom i Bernadich et al.)",
-      value: 8e4,  // arXiv:2603.21845 v2 (A&A 715, A312); v1 gave 1e5
+      value: 8e4,  // A&A 715, A312 (arXiv:2603.21845 v2); v1 gave 1e5
       limitType: "upper",
       sigma: 1.28,  // one-sided 90% CL (the paper's stated convention); 1.65 would be two-sided 90% / one-sided 95%
       confidenceLevel: 0.90,
       method: "timing",
       methodLabel: "Pulsar timing (MeerKAT + Parkes, 2021–2025)",
-      journal: "arXiv:2603.21845 v2",
-      doi: "10.48550/arXiv.2603.21845",
-      url: "https://arxiv.org/abs/2603.21845",
+      journal: "A&A 715, A312",
+      doi: "10.1051/0004-6361/202659916",
+      url: "https://doi.org/10.1051/0004-6361/202659916",
       notes: "Independent constraint from Fourier-domain acceleration searches and timing of OC millisecond pulsars. Limit is the v2 value, below 8×10⁴ M☉ at 90 per cent (v1 gave 10⁵ M☉). Discovered a new isolated MSP (PSR J1326-4728S) along the way."
     }
   ],

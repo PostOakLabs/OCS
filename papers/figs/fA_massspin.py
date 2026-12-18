@@ -8,7 +8,7 @@ Black-hole mass (log axis, 10-10^7 Msun) against dimensionless spin, showing:
       Cyg X-1      M = 21.2 +- 2.2 Msun,  a* = 0.95 +- 0.06
       GRS 1915+05  M = 12.4 +- 1.9 Msun,  a* = 0.98 +- 0.01
       LMC X-3      M = 7.0  +- 0.6 Msun,  a* = 0.84 +- 0.12
-  * the omega Cen contested band, 8e3-5e4 Msun (Table 3 / Section 9 text),
+  * the omega Cen contested band, 8e3-5e4 Msun (mth-paper.tex:155 caption / :542 table),
     spin unknown (red hatch, the series' extended/contested colour);
   * IMBH candidates with mass upper limits only, spin unconstrained:
     47 Tuc <~2.3e3 Msun (Kiziltan+ 2017; not required by Mann+ 2019) and

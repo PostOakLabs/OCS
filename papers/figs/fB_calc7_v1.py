@@ -69,7 +69,7 @@ def apply_coding(grid, coding):
         # C5 as none (the v1 K4 -- Migration C5 H->N -- became a no-op once the
         # table itself was fixed under R8; a withdrawal coding needs a live target).
         # The remaining contingent half-grade in tab:scorecard is MTH's C5, credited
-        # only via the limit-tightening restatement of Paper A's T1 (:306). This
+        # only via the limit-tightening restatement of Paper A's T1 (A:601). This
         # coding withdraws that contingent credit to test the ranking as-registered.
         g["MTH"][CRITERIA.index("C5")] = "N"
     return g

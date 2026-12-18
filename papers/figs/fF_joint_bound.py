@@ -60,6 +60,8 @@ def sample_nuisances(n, wide_gas=False):
     width = 1.5 if wide_gas else 0.5        # dex; 'wide' = x10 range check
     n_e = 0.23 * 10 ** rng.normal(0.0, width, n)          # cm^-3
     c_s = rng.uniform(10e5, 15e5, n)                      # cm/s, 1e4 K gas
+    # 5.43 kpc: pre-FIX-F Paper F centre, retained for the appendix cross-check;
+    # the paper prior is 5.49 kpc (accretion-limit-paper.tex:174, :186)
     d = rng.normal(5.43, 0.05, n) * kpc                   # cm
     # SED fractions for a quiescent hot flow (bracket over ADAF/jet families)
     f_X = 10 ** rng.uniform(np.log10(0.03), np.log10(0.3), n)

@@ -21,7 +21,7 @@ year: coverage peaks in 2029, when SKA-Mid and ELT/MICADO come online while
 the MeerKAT, JWST, and KM3NeT programs are still running.
 
 All years transcribed from campaign-paper.tex (Section 1.1 facility list,
-Table 5 program timelines, Section sec:cost timeline, Section sec:decision
+Table tab:programs (campaign-paper.tex:651) program timelines, Section sec:cost timeline, Section sec:decision
 D1-D4 definitions).
 
 Run:  python fC_timeline.py
