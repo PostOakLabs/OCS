@@ -1,8 +1,6 @@
-# JWST/NIRCam limits on the companions of three omega Centauri millisecond pulsars
+# Paper M: JWST/NIRCam limits on the companions of three omega Centauri millisecond pulsars
 
-[Author name], [Affiliation]. ORCID: [ORCID iD]
-
-Author, affiliation and ORCID are placeholders; no venue is decided.
+Tim Swanson, Post Oak Labs / The Omega Centauri Society, orcid.org/0009-0003-6176-5840
 
 ## Abstract
 

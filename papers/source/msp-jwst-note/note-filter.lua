@@ -1,6 +1,6 @@
 -- note-filter.lua: maps NOTE.md onto the AASTeX 7 front matter without
--- changing any text. First H1 -> title; the first paragraph -> author line;
--- the second paragraph -> author note; the "Abstract" section -> abstract;
+-- changing any text. First H1 -> title; the author paragraph is set by the
+-- template's AASTeX author block (same text); the "Abstract" section -> abstract;
 -- every remaining "## N. Heading" becomes an unnumbered \section (the number
 -- is already part of the heading text).
 -- AASTeX 7.0.1 rejects pandoc's longtable column spec, so the one table is
@@ -47,8 +47,6 @@ function Pandoc(doc)
       meta.title = pandoc.MetaInlines(b.content)
     elseif state == 'start' and b.t == 'Para' and paras == 0 then
       meta.authorline = pandoc.MetaInlines(b.content); paras = 1
-    elseif state == 'start' and b.t == 'Para' and paras == 1 then
-      meta.authornote = pandoc.MetaInlines(b.content); paras = 2
     elseif b.t == 'Header' and b.level == 2 and pandoc.utils.stringify(b.content) == 'Abstract' then
       state = 'abstract'
     elseif state == 'abstract' and b.t ~= 'Header' then
