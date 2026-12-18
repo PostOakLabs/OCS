@@ -45,7 +45,7 @@
 \author{Tim Swanson\\[2pt]
 \small The Omega Centauri Society / Post Oak Labs\\
 \small \texttt{tim@postoaklabs.com}}
-\date{August 2026 \\[4pt] \small v1.33 (last revised 2026-12-17) --- eighth paper of the set (Paper G); companion to the Macro\\ \small Transcension Hypothesis (Paper A), the inward-migration review (Paper B), the Omega Centauri campaign\\ \small (Paper C), the migration economics (Paper D), the engineered-IMBH systems paper (Paper E), the joint\\ \small accretion bound (Paper F), and the mass-tension paper (Paper H); prepared for omegacentauri.me\\[4pt]\small DOI: \href{https://doi.org/10.5281/zenodo.25385963}{10.5281/zenodo.25385963}}
+\date{August 2026 \\[4pt] \small v1.34 (last revised 2026-12-18) --- eighth paper of the set (Paper G); companion to the Macro\\ \small Transcension Hypothesis (Paper A), the inward-migration review (Paper B), the Omega Centauri campaign\\ \small (Paper C), the migration economics (Paper D), the engineered-IMBH systems paper (Paper E), the joint\\ \small accretion bound (Paper F), and the mass-tension paper (Paper H); prepared for omegacentauri.me\\[4pt]\small DOI: \href{https://doi.org/10.5281/zenodo.25385963}{10.5281/zenodo.25385963}}
 
 \begin{document}
 \maketitle
@@ -748,7 +748,7 @@ The following are stated as limitations of this analysis and are not corrected f
 \item \textbf{The internal membership fit is degenerate} and is reported as a diagnostic only; membership uses external normalisations throughout.
 \item \textbf{The control is an optimistic bound.} The control catalogue was itself astrometrically registered against its MSP truth set, so control recovery bounds match performance from above rather than testing astrometry independently.
 \item \textbf{The candidate ranking is a follow-up ordering}, not a set of identifications. Its rule was fixed before it was computed, its chance-coincidence factor is numerically inert, and four of its top twenty rows are already-identified MSP counterparts that the pre-registered pool definition retains.
-\item \textbf{The epoch-comparison table of Appendix~\ref{app:variability}} assumes the shallower epoch differs from the deeper one only in exposure. It does not, so the tabulated sensitivity is a floor.
+\item \textbf{The epoch-comparison table of Appendix~\ref{app:variability}} assumes the shallower epoch differs from the deeper one only in exposure. It does not, so the tabulated sensitivity is a floor. Its source counts also assume constant flux, and a real flux change moves them either way (23 to 66 aperture sources at a factor of two).
 \item \textbf{Five pulsars are left out} of the cross-match because \citet{ColomiBernadich2026} carry no usable position for them (they have only beam-centre positions in \citet{Chen2023}, too coarse for the tier-1 radii), so every match count is conditional on a 14-probe subset of the 19-pulsar timing set.
 \end{enumerate}
 
@@ -767,9 +767,10 @@ The catalogue's counts come from the 2012 ACIS-I exposure alone, 173.7 and
 48.5\,ks \citep{Henleywillis2018}. The other deep Chandra epoch of this field is
 the $\sim$70\,ks exposure of \citet{Haggard2009}, so a second epoch collects
 $r = 0.315$ of the counts at constant flux. Propagating Poisson errors on the two
-rates, the smallest flux ratio a three-sigma comparison could detect is
+rates, computed from the detected medium-band counts (the catalogue's
+exposure-corrected counts are not Poisson variates), the smallest flux ratio a three-sigma comparison could detect is
 $R_{\min} = \exp[3(1/n_{2012} + 1/n_{2000})^{1/2}]$. Table~\ref{tab:variability}
-counts how many sources clear each threshold. Rows are given twice: once
+counts how many sources clear each threshold at constant flux. Rows are given twice: once
 restricted to sources where the shallower epoch expects at least ten counts, which
 is where the Gaussian propagation holds, and once without that restriction. The
 restriction takes effect at 31.7 counts in the deep epoch, where $R_{\min}$ is already
@@ -785,8 +786,9 @@ column counts the 39 candidates of Section~\ref{sec:targets}. Columns 2--3 keep
 only rows where the shallower epoch expects at least ten counts; columns 4--5 drop
 that restriction and are indicative only: the $R_{\min}$ formula assumes Gaussian
 propagation on both epochs, an assumption those rows are outside, and their counts
-are not to be read as detection forecasts.
-Values from \texttt{../figs/fG\_expand\_variability.json}.}
+are not to be read as detection forecasts. Counts use the detected medium-band
+counts at constant flux; a real flux change moves them in either direction (text).
+Values from \texttt{../figs/fG\_v11\_variability.json}.}
 \label{tab:variability}
 \begin{tabular}{lcccc}
 \toprule
@@ -794,23 +796,29 @@ Values from \texttt{../figs/fG\_expand\_variability.json}.}
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Flux ratio & aperture (200) & pool (39) & aperture (200) & pool (39) \\
 \midrule
-1.5 & 18 & 0 & 18 & 0 \\
-2.0 & 53 & 0 & 53 & 0 \\
-3.0 & 98 & 10 & 98 & 10 \\
-5.0 & 98 & 10 & 165 & 35 \\
-10.0 & 98 & 10 & 194 & 39 \\
+1.5 & 11 & 0 & 11 & 0 \\
+2.0 & 41 & 0 & 41 & 0 \\
+3.0 & 88 & 9 & 88 & 9 \\
+5.0 & 88 & 9 & 161 & 31 \\
+10.0 & 88 & 9 & 191 & 39 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The candidate pool is worse placed than the aperture at large. Ninety-eight of the 200
-aperture sources sit in the Gaussian regime and 53 would show a factor-of-two
-change, but none of those 53 is in the candidate pool: the MSP-like region selects
-faint sources. Ranked by detectable flux-change factor rather than by
+The candidate pool is worse placed than the aperture at large. Eighty-eight of the 200
+aperture sources sit in the Gaussian regime and 41 would show a factor-of-two
+change at constant-flux counts, and none of those 41 is in the candidate pool: the
+MSP-like region selects faint sources. The constant-flux counts are neither a floor
+nor a ceiling. A source that really changed by a factor $R$ has $r\,n_{2012}/R$
+counts in 2000 if 2012 was the brighter epoch and $r\,n_{2012}R$ if it was the
+fainter, and at $R = 2$ the Gaussian-regime aperture count is 23 in the first case
+and 66 in the second, with 0 and 2 pool members; the statement that no pool member
+reaches a factor of two holds for the brightening direction only
+(\texttt{../figs/fG\_v11\_variability.json}). Ranked by detectable flux-change factor rather than by
 Table~\ref{tab:targets}'s follow-up rank, the five best-placed pool members
-(21d, 41a, 43a, 84f, 74a) need factors of 2.2 to 2.4; the five top-ranked
+(21d, 41a, 84f, 74a, 21e) need factors of 2.2 to 2.7; the five top-ranked
 entries of Table~\ref{tab:targets} (12c, 11e, 13g, 22l, 11f) need factors of
-4.0 to 6.0, since follow-up rank orders by membership probability and chance
+3.9 to 5.9, since follow-up rank orders by membership probability and chance
 rate, not by the counts a variability comparison needs.
 Reaching a factor of two on the top of Table~\ref{tab:targets} needs new exposure,
 not a re-reduction of the archive. The comparison itself carries costs this
@@ -869,6 +877,8 @@ Chart & ID & RA (J2000) & Dec (J2000) & $r$ & $\epsilon_{95}$ & $C_{0.5-4.5}$ & 
 
 \section{Revision record}
 \label{app:revisions}
+
+\textbf{v1.34 (2026-12-18).} Post-publication review fixes (Valency triage; board/notes/VALENCY-RECHECK\_2026-12-18.md): W10, W11. (W11) Table~\ref{tab:variability} is recomputed from the detected medium-band counts, since the exposure-corrected counts used before are not Poisson variates (\texttt{../figs/fG\_v11\_variability.py}, output \texttt{../figs/fG\_v11\_variability.json}): Gaussian-regime aperture counts 11, 41, 88, 88, 88 (were 18, 53, 98, 98, 98) and pool counts 0, 0, 9, 9, 9 (were 0, 0, 10, 10, 10) at factors 1.5, 2, 3, 5, 10; without the validity cut 161 and 191 (were 165 and 194) and pool 31 and 39 (were 35 and 39) at factors 5 and 10; 88 sources in the Gaussian regime (was 98) and 41 at a factor of two (was 53); the five best-placed pool members are 21d, 41a, 84f, 74a, 21e at 2.2 to 2.7 (were 21d, 41a, 43a, 84f, 74a at 2.2 to 2.4); the five top-ranked entries need 3.9 to 5.9 (was 4.0 to 6.0). (W10) Appendix~\ref{app:variability} and the limitations list state that the counts assume constant flux and are neither a floor nor a ceiling: at a factor of two the aperture count is 23 if 2012 was the brighter epoch and 66 if the fainter (0 and 2 pool members), so the statement that no pool member reaches a factor of two holds for the brightening direction only.
 
 \textbf{v1.33 (2026-12-17).} Round-25b addition. The 24f supersession paragraph cites \citet{Chen2026Chandra}, who place the red-giant association 0.5\as{} from the X-ray position, outside the 0.42\as{} 95 per cent positional uncertainty. Source 21b, which that paper treats as the likely MSP~Q counterpart, is not in the \citet{Henleywillis2018} catalogue, so the statement that 24f is the one superseded class assignment in it stands. No number changes.
 

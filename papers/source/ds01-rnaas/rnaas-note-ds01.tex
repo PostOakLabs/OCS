@@ -7,13 +7,15 @@
 % No figure: no atlas asset or per-epoch photometry is committed (DS-H1).
 % No build performed (no TeX toolchain on this host).
 % ---------------------------------------------------------------------------
+% 2026-12-18 (post-publication review fixes; Valency triage, board/notes/VALENCY-RECHECK_2026-12-18.md): K-RN W2, W4, W8. Low states read three to four episodes (no DECam night between MJD 56753 and 56822, so the two 2014 windows may be one state); 3.2e-4 and 1.3e-2 are labelled expected field-CV counts in a window set around the candidate, conditional on that choice (was "pre-specified" window and "probability that DS-01 is a field CV"); the 1000-EPIC-count Fe-line test is restricted to a strong line (EW of order 0.5 keV or more). No number changes. Not mirrored to rnaas-note-ds01.md.
+% 2026-12-18 (layout fix, no text change): \facility/\software moved from before the abstract to after the acknowledgments; before the title block they printed over the running header.
 % 2026-12-17 (style pass, batches 96/100): Style pass: wording only; no change to numbers, equations, citations or claims.
 % 2026-12-10 (round 20, batch 66): ROSAT L_X range carries its exponent (0.74 to 3.4 x 10^33); \date added; data-availability statement added before the acknowledgments. Mirrored in rnaas-note-ds01.md.
 % 2026-12-04 (round 17, batch 48 (1)): "to our knowledge" added before "the first detailed study", as in the K master.
 % 2026-12-03 (round 15, D1084): low states 0.9 to 2.2 mag; DECam fade ends MJD 57855; chance probabilities print as ranges; 12.4 stated as the SD over 21 rotations.
 \documentclass{aastex701}
 % \date = last-revised date (round 20, Tim batch 66).
-\date{2026 December 17}
+\date{2026 December 18}
 
 
 \begin{document}
@@ -30,11 +32,6 @@ variable candidate 27.8\,arcmin from $\omega$ Centauri\footnote{DOI: \href{https
 % Paper I author block; email and affiliation string set by Tim 2026-10-19 (popup).
 % DS-L7 closed. Acknowledgements: eROSITA-DE DR1 required text + 2SXPS sentence only; no SkyMapper data or text (Tim 2026-11-16 "Required only, drop SkyMapper").
 
-\facility{Gaia, DECam, ATLAS, GALEX, Swift, eROSITA, ROSAT,
-Fermi-LAT}
-
-\software{Astropy \citep{Astropy2022}, astroquery \citep{Ginsburg2019},
-fermipy \citep{Wood2017}, Omega Centauri Society tools \citep{OCSTools}}
 
 
 
@@ -43,7 +40,7 @@ Gaia DR3 6083772968079356544 (OCS-DS-01, hereafter DS-01) lies 27.8\,arcmin from
 Gaia's variability classifier returns cataclysmic variable (CV) as the best
 class, a weak lead once calibrated. The star has cluster-consistent astrometry,
 a far-UV excess with a 95\% lower bound of 1.6\,mag, low states of 0.9 to 2.2\,mag in Gaia, DECam and
-ATLAS (four episodes), and X-ray rows that are not independently significant.
+ATLAS (three to four episodes), and X-ray rows that are not independently significant.
 I read it as a candidate accreting compact binary, most simply a CV or a
 transitional millisecond pulsar, and give, to our knowledge, the first detailed study of the star,
 although it appears in a published catalogue \citep{MayerBecker2024}. Membership
@@ -56,14 +53,14 @@ Gaia DR3 astrometry \citep{Prusti2016,Vallenari2023} is clean (RUWE 0.89). The p
 $(-3.46 \pm 0.34,\ -7.32 \pm 0.32)$\,mas\,yr$^{-1}$ differs from the cluster mean by 0.6\,mas\,yr$^{-1}$ ($\chi^2$ = 2.46, 2 dof, p = 0.29, a $1.1\sigma$ equivalent, at the measured 0.253\,mas\,yr$^{-1}$ intrinsic dispersion), and calibrated NSC DR2 DECam positions agree (p = 0.26 with systematics) but cannot test the offset (95\% radial sensitivity 4.0\,mas\,yr$^{-1}$); with the full covariance the Gaia motion is $27\sigma$ from zero, disfavouring a quasar. \citet{VasilievBaumgardt2021} list membership
 probability 0.9989 ($\mathrm{qflag} = 1$), and my own field-density
 estimate gives 0.989, so the star is consistent with membership within $2\sigma$,
-pending a spectrum. Control cones predict 0.047 blue field stars in the pre-specified proper-motion window, which excludes DS-01 (95\% Poisson interval 0.0013 to 0.284), and the probability that DS-01 is a field CV is $3.2\times10^{-4}$ ($1.3\times10^{-2}$ at the doubly conservative corner).
+pending a spectrum. Control cones predict 0.047 blue field stars in a proper-motion window set around the candidate, which excludes DS-01 (95\% Poisson interval 0.0013 to 0.284). The expected number of field CVs in that window is $3.2\times10^{-4}$ ($1.3\times10^{-2}$ at the doubly conservative corner); this is a count conditional on the window choice, not a probability that DS-01 is a field CV.
 
 The classifier's \texttt{best\_class\_score} of 0.129 is a normalised rank, not a probability, and lies below the score of 0.20 at which the DR3 CV class reaches its maximum F1 (Table~2 of \citealt{Rimoldini2023}).
 
 Gaia photometry is flat near $G = 18.85$ for about 830\,d, then falls to
 $G = 19.8$ over 101\,d. DECam shows the same fade ($g = 19.73$ to
-$20.37$ over MJD 57827 to 57855) and records two earlier low states; ATLAS
-forced photometry \citep{Tonry2018,Smith2020,Heinze2018} adds a fourth, MJD 59219 to about 59300, at least 1.8\,mag
+$20.37$ over MJD 57827 to 57855) and records two earlier low-state windows 70\,d apart with no DECam night between them, so possibly one state; ATLAS
+forced photometry \citep{Tonry2018,Smith2020,Heinze2018} adds another, MJD 59219 to about 59300, at least 1.8\,mag
 deep in $c$. With differential zero points applied \citep{Nidever2021}, 81 of
 864 DECam epochs are faint at the 0.5\,mag bar (9.4\%; night bootstrap 2.8 to 24.8\%).
 
@@ -107,7 +104,7 @@ The X-ray luminosity separates neither reading: it overlaps the transitional mil
 
 No spectrum exists. A bright-state spectrum ($G$ of about 19, 4 to 10\,m telescope)
 should show Balmer emission, possibly He~II; redshifted lines indicate a
-quasar. Candidate disc-state pulsars show power-law X-ray spectra without a 6 to 7\,keV Fe line \citep[Sec.~3.1.5]{Kyer2025}; about 1000 EPIC counts would test for the line.
+quasar. Candidate disc-state pulsars show power-law X-ray spectra without a 6 to 7\,keV Fe line \citep[Sec.~3.1.5]{Kyer2025}; about 1000 total EPIC counts would test only for a strong line (equivalent width of order 0.5\,keV or more).
 
 \section*{Data availability}
 
@@ -121,6 +118,12 @@ This work made use of data supplied by the UK Swift Science Data Centre at the U
 Catalogue queries, analysis code, citation checks and drafting were performed with substantial assistance from a large language model (Claude, Anthropic), under the author's direction.
 
 \end{acknowledgments}
+
+\facility{Gaia, DECam, ATLAS, GALEX, Swift, eROSITA, ROSAT,
+Fermi-LAT}
+
+\software{Astropy \citep{Astropy2022}, astroquery \citep{Ginsburg2019},
+fermipy \citep{Wood2017}, Omega Centauri Society tools \citep{OCSTools}}
 
 \bibliographystyle{aasjournalv7}
 \bibliography{rnaas-note-ds01}
