@@ -160,7 +160,7 @@ def mdot_bondi():
 def v_orb(a_m):
     return np.sqrt(GM / a_m)
 
-# --- D1: bound-cusp perturber model (OCS-MC-PHYSICS, sec:D1-MODEL, 2026-07-30) ---
+# --- D1: bound-cusp perturber model (OCS-MC-PHYSICS, Appendix D1, 2026-07-30) ---
 # Sources: Gonzalez Prieto, Rodriguez & Cabrera 2025 (arXiv:2507.06316) for the
 # cusp slopes and the perturber mass; Banares-Hernandez et al. 2025 for the
 # extended dark component; Gnedin & Ostriker 1999 for the adiabatic kernel

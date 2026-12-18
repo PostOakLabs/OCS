@@ -27,21 +27,21 @@ pc = 3.0856775814913673e16  # m
 yr = 3.15576e7            # s (Julian)
 LN2 = math.log(2)
 
-M_FID = 2e4               # Msun, paper's fiducial hole mass (mth-paper.tex:170)
-M_CL = 4e6                # Msun, paper's cluster mass (:389/:403)
-D_KPC = 5.49              # kpc, paper's adopted distance (:389/:402)
+M_FID = 2e4               # Msun, paper's fiducial hole mass (mth-paper.tex:185)
+M_CL = 4e6                # Msun, paper's cluster mass (:446)
+D_KPC = 5.49              # kpc, paper's adopted distance (:459)
 RC_AMIN = 2.37            # Harris core radius, arcmin
 RH_AMIN = 5.00            # Harris half-mass radius, arcmin
 CONC = 1.31               # Harris concentration c = log10(rt/rc)
 LOG_RHO0_L = 3.15         # Harris log10 central luminosity density, Lsun/pc^3
 LOG_TRC = 9.60            # Harris log10 core relaxation time, yr
-ETA_REF = 0.1             # paper's reference efficiency (:217)
-T_CMB = 2.7               # K, paper's value (:258)
-MEAN_STAR = 0.43          # Msun/star, paper's own implied conversion (:217)
+ETA_REF = 0.1             # paper's reference efficiency (:507)
+T_CMB = 2.7               # K, paper's value (:287)
+MEAN_STAR = 0.43          # Msun/star, paper's own implied conversion (:501)
 MEAN_STAR_BRACKET = (0.35, 0.43, 0.55)
-NE_AMBIENT = 0.23         # cm^-3, paper's ambient (:269)
-NE_FED_LO = 1e4           # cm^-3 (:269)
-NE_FED_HI = 1e8           # cm^-3 (:269)
+NE_AMBIENT = 0.23         # cm^-3, paper's ambient (:289)
+NE_FED_LO = 1e4           # cm^-3 (:289)
+NE_FED_HI = 1e8           # cm^-3 (:289)
 
 ARCSEC_RAD = math.pi / (180 * 3600)
 PC_PER_AMIN = D_KPC * 1000 * (60 * ARCSEC_RAD)
@@ -89,7 +89,7 @@ def gate_A2():
     # R9-A-1 (A-R9-08): anchor was 3e3 (then quoted in Table 1 as the
     # catalogued value and cited to BV21; the catalogue value is 1.7e3, Baumgardt
     # GC db v4, log rho_c 3.23, since 2026-11-21); the King model this paper integrates has rho_c = 4.03e3, and
-    # the prose at :231 uses 4e3. Flat-core M(<1pc) at 4e3 lands within 6%
+    # the prose at :235 uses 4e3. Flat-core M(<1pc) at 4e3 lands within 6%
     # of the profile's 1.58e4; at 3e3 it is 20% low.
     flat_M1 = (4 * math.pi / 3) * 4e3
     efolds = math.log(2.2024)
@@ -250,7 +250,7 @@ def spinup_track(lnm_end=math.log(2.2024), n=40000):
 
 def spinup_eta_of_m(ms, etas, eta_plateau=0.30, a_cap=0.998):
     """Strict branch: geodesic-track efficiency until a* reaches the Thorne cap,
-    then the capture-corrected equilibrium efficiency 0.30 (the paper's own value, :181)."""
+    then the capture-corrected equilibrium efficiency 0.30 (the paper's own value, :196)."""
     dl = math.log(ms[1] / ms[0])
 
     def _dadl(a_):
@@ -280,9 +280,9 @@ def gate_A4():
     gate still passed: nothing here touched the ISCO, so nothing caught it.
 
     Checks: eta(0) = 1 - sqrt(8/9) = 0.05719 (r_ISCO = 6 r_g);
-            eta(0.998) = 0.32100 (paper :190, Fig. 1 node);
+            eta(0.998) = 0.32100 (paper :196, Fig. 1 node);
             r_ISCO(0.998) = 1.2370 r_g;
-            m(a* = 0.998) = 2.2024 (paper :267 growth factor);
+            m(a* = 0.998) = 2.2024 (paper :271 growth factor);
             m(a* -> 1) -> sqrt(6) = 2.4495 (Bardeen 1970).
     """
     E0, _ = isco_energy_angular(0.0)
@@ -388,8 +388,10 @@ flat_M1 = (4 * math.pi / 3) * 1.7e3   # catalogue rho_c (Baumgardt GC db v4); wa
 print(f"Eddington fuel years per Msun at eta=0.1, M=2e4: {t_edd:.0f} yr")
 
 dM = 24048.0
-dep_prof_2 = 100 * dM / prof_mass[2.0]
-dep_prof_10 = 100 * dM / prof_mass[10.0]
+# the depletion gate follows printed Table 5 (rounded 1.1e5, 1.9e6 -> 21.9/1.27; batch 94 (1))
+TAB5_PRINTED = {1.0: 1.6e4, 2.0: 1.1e5, 10.0: 1.9e6}
+dep_prof_2 = 100 * dM / TAB5_PRINTED[2.0]
+dep_prof_10 = 100 * dM / TAB5_PRINTED[10.0]
 dep_printed = dict(pct2=21.9, pct10=1.27)
 dep_adj = dict(M2=gA1["inv_M2"], M10=gA1["inv_M10"], pct2=100 * dM / gA1["inv_M2"], pct10=100 * dM / gA1["inv_M10"])
 print(f"\ndelivered Phase-4 mass dM = {dM:.1f} Msun (= {(2.2024-1)*2e4:.1f})")
@@ -398,13 +400,12 @@ print(f"ADJ inversion:   {dep_adj['pct2']:.1f}% inside 2 pc, {dep_adj['pct10']:.
 print(f"printed at :470: {dep_printed['pct2']:.0f}% inside 2 pc, ~{dep_printed['pct10']:.0f}% inside 10 pc")
 
 # --- G-A1b: the census gate the paper actually prints (replaces G-A1's stale set)
-TAB5_PRINTED = {1.0: 1.6e4, 2.0: 1.1e5, 10.0: 1.9e6}
 tab5_dev = {r: prof_mass[r] / TAB5_PRINTED[r] - 1 for r in radii}
 check("G-A1b Table 5 vs King profile", max(abs(v) for v in tab5_dev.values()) < 0.05,
       "; ".join(f"{r:g} pc: {prof_mass[r]:.4g} vs printed {TAB5_PRINTED[r]:.2g} "
                 f"({100*tab5_dev[r]:+.1f}%)" for r in radii))
-check("G-A1b depletion vs :645", abs(dep_prof_2 / 22.5 - 1) < 2e-3 and abs(dep_prof_10 / 1.29 - 1) < 5e-3,
-      f"{dep_prof_2:.2f}% inside 2 pc (previously printed 22.5), {dep_prof_10:.3f}% inside 10 pc (previously printed 1.29)")
+check("G-A1b depletion vs :645", abs(dep_prof_2 / 21.9 - 1) < 2e-3 and abs(dep_prof_10 / 1.27 - 1) < 5e-3,
+      f"{dep_prof_2:.2f}% inside 2 pc (printed 21.9), {dep_prof_10:.3f}% inside 10 pc (printed 1.27)")
 
 # --- growth-aware Eddington durations for Table 5 (A-R8-01) -------------
 # The printed column is fuel mass expressed in Eddington-years at FIXED
@@ -498,7 +499,7 @@ print(f"delivered rest mass = {m_rest_delivered:.4e} Msun vs hole increment "
       f"{m_rest_delivered/MEAN_STAR:.3e} stars at 0.43 Msun")
 print(f"star cost: {n_stars_spinup:.3e} @0.43 (printed 1e4-5); rate {rate:.2e}/yr (printed 1-2e-3 stars/yr, A:710)")
 
-# ---------------------------------------------------------------- Phase-4 tug pricing rescale (A-M3 rider, :476)
+# ---------------------------------------------------------------- Phase-4 tug pricing rescale (A-M3 rider, :709)
 print("\n--- :476 delta-v pricing rescale (linear in consumed mass) ---")
 v_kvms = 1e5  # 100 km/s
 KE_printed = 0.5 * 3e4 * Msun * v_kvms ** 2
@@ -516,7 +517,7 @@ print(f"rescaled at 2.4048e4: KE={KE_new:.3e} J, E_ph={EP_new:.3e} J, L_avg={L_k
       f"photon-tug={L_ph_new:.3e} Lsun = {ratio_new:.1f}x ambient ceiling")
 
 # --- A-R9-02: the exclusion verdict depends on a delta-v the paper does not
-# use anywhere else. :647 states the per-star impulse is "of order the local
+# use anywhere else. :709 states the per-star impulse is "of order the local
 # orbital speed, tens of km/s"; the King profile gives 8.2/15.2/28.3 km/s at
 # 1/2/10 pc. Price the bracket at both candidate episode durations.
 print("")

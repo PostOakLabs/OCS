@@ -12,7 +12,7 @@ Boundaries (exact curves, transcribed from the paper):
       rho* (G)      = ln(G p_s)/tau        = ln(0.5 G)/1e5
   hybrid breakeven (Eq. eq:hybrid at f = 1e-6):
       rho_hyb (G)   = ln(G p_s / f)/tau    = ln(5e5 G)/1e5
-    (= 1.7 rho* at the fiducial G = 1e9; the paper quotes ln(5e14) approx 34 (D:319))
+    (= 1.7 rho* at the fiducial G = 1e9; ln(5e14) = 33.85 is this script's derivation; economics-paper.tex:325 quotes 1.7 rho*)
 
 Regions (dominance structure of Sections sec:crossover and sec:hybrid):
 
