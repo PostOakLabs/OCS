@@ -6,7 +6,7 @@
   Curated data tables: CC0 1.0 Universal
   Author: The Omega Centauri Society (Tim Swanson)
   Schema version: 1.0
-  Last updated: 2026-12-12
+  Last updated: 2026-12-18
 
   This file is the single source of truth for IMBH mass measurements,
   globular cluster properties, and Omega Centauri pulsar timing data
@@ -177,6 +177,54 @@ window.OCS_MEASUREMENTS = {
       doi: "10.1051/0004-6361/202659916",
       url: "https://doi.org/10.1051/0004-6361/202659916",
       notes: "Independent constraint from Fourier-domain acceleration searches and timing of OC millisecond pulsars. Limit is the v2 value, below 8×10⁴ M☉ at 90 per cent (v1 gave 10⁵ M☉). Discovered a new isolated MSP (PSR J1326-4728S) along the way."
+    },
+    {
+      id: "goold2026",
+      year: 2026,
+      authors: "Goold et al.",
+      value: 1.66e4,
+      uncertaintyLo: 0.16e4,
+      uncertaintyHi: 0.40e4,
+      limitType: "lower",
+      // No credible level is attached to the limit itself: 1.66e4 is the nominal minimum mass over trial IMBH positions;
+      // the +0.40/-0.16 errors are the 16th-84th percentiles of 1000 Monte Carlo realizations (68% interval). No sigma/CL field on purpose.
+      method: "kinematics",
+      methodLabel: "JWST/NIRSpec line-of-sight velocities + HST proper motions (10 fast stars)",
+      journal: "arXiv:2612.17784 (submitted to MNRAS)",
+      doi: "10.48550/arXiv.2612.17784",
+      url: "https://arxiv.org/abs/2612.17784",
+      notes: "Lower limit M > 1.66 (+0.40/-0.16) x 10^4 M☉ from 10 fast stars (cluster-frame speed above 62 km/s) among 102 stars with new NIRSpec velocities in the central 3 arcsec. A lower limit because projected separation R <= 3D separation r; assumes the stars are bound. Errors are the 16th-84th percentiles over 1,000 Monte Carlo realizations, relative to the nominal value, not a credible level on the limit. Intrinsic line-of-sight dispersion sigma_los = 22.70 (+1.88/-1.67) km/s."
+    },
+    {
+      id: "henaultbrunet2026",
+      year: 2026,
+      authors: "Hénault-Brunet, Hayduk & Thompson",
+      value: 4.5e4,
+      uncertaintyLo: 0.7e4,
+      uncertaintyHi: 1.2e4,
+      limitType: "detection",
+      confidenceLevel: 0.68,  // the +1.2/-0.7 interval is a 68% credible interval about the posterior median
+      method: "propermotion",
+      methodLabel: "Bound Keplerian orbit fit to 5 fast stars (HST proper motions + accelerations)",
+      journal: "arXiv:2612.05975 (submitted to ApJ)",
+      doi: "10.48550/arXiv.2612.05975",
+      url: "https://arxiv.org/abs/2612.05975",
+      notes: "Posterior median M = 4.5 (+1.2/-0.7) x 10^4 M☉ (68% credible interval) from simultaneous bound-orbit fits to the five most reliably measured fast stars, marginalizing over unmeasured line-of-sight distances and velocities. Model-dependent measurement (assumes the stars are among the fastest members of a population bound to the IMBH). The one-sided lower limit is recorded separately as henaultbrunet2026lo."
+    },
+    {
+      id: "henaultbrunet2026lo",
+      year: 2026,
+      authors: "Hénault-Brunet, Hayduk & Thompson",
+      value: 3.2e4,
+      limitType: "lower",
+      sigma: 2.33,  // one-sided 99% (z = 2.326)
+      confidenceLevel: 0.99,  // one-sided 99% credible lower limit; the same paper gives 3.4e4 at 95%
+      method: "propermotion",
+      methodLabel: "Bound Keplerian orbit fit to 5 fast stars (HST proper motions + accelerations)",
+      journal: "arXiv:2612.05975 (submitted to ApJ)",
+      doi: "10.48550/arXiv.2612.05975",
+      url: "https://arxiv.org/abs/2612.05975",
+      notes: "One-sided 99% credible lower limit M > 3.2 x 10^4 M☉ (3.4 x 10^4 M☉ at 95%) from the same orbit fit as henaultbrunet2026; the paper calls it its most robust result. Varies by at most 4% across orbit priors and stays at or above 2.8 x 10^4 M☉ when any single star is excluded."
     }
   ],
 
@@ -231,7 +279,8 @@ window.OCS_MEASUREMENTS = {
       isOmegaCentauri: true,
       imbhRefs: ["noyola2008", "vandermarel2010", "baumgardt2017", "baumgardt2019",
                  "haberle2024", "banares2025", "chen2025jwst",
-                 "trapum2026", "omegacat6_2025"],
+                 "trapum2026", "omegacat6_2025",
+                 "goold2026", "henaultbrunet2026", "henaultbrunet2026lo"],
       imbhSummary: {
         value: 8200,
         limitType: "lower",
@@ -494,7 +543,7 @@ window.OCS_MEASUREMENTS = {
      Metadata
      ================================================================ */
   meta: {
-    lastUpdated: "2026-10-15",
+    lastUpdated: "2026-12-18",
     schemaVersion: "1.0",
     sources: [
       "10.3847/2041-8213/ae7a5c",
@@ -507,7 +556,9 @@ window.OCS_MEASUREMENTS = {
       "10.3847/1538-4357/adbe67",
       "10.48550/arXiv.2511.20945",
       "10.48550/arXiv.2603.21845",
-      "10.3847/2041-8213/adfd4a"
+      "10.3847/2041-8213/adfd4a",
+      "10.48550/arXiv.2612.17784",
+      "10.48550/arXiv.2612.05975"
     ],
     methodColors: {
       kinematics:   "#1dba90",  // teal-bright

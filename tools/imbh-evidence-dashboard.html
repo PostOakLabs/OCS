@@ -271,7 +271,7 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
       </div>
       <p class="card-body" id="mass-body"></p>
       <div class="card-foot">
-        <span class="card-ref">Häberle 2024 · Bañares 2025 · González Prieto 2025</span>
+        <span class="card-ref">Häberle 2024 · Hénault-Brunet 2026 · Bañares 2025 · González Prieto 2025</span>
         <a class="card-link" href="constraint-stacker.html">Open constraint stacker →</a>
       </div>
     </div>
@@ -536,7 +536,7 @@ const OC_AGE  = 12e9;          // OC age in years (approx)
 
 // Canonical published bounds (not slider-controlled). Both survive as
 // themselves: the library never reconciles a tension into one number.
-const MASS_LO = IMBH_WINDOW.lo;       // Häberle 2024 kinematics lower bound
+const MASS_LO = IMBH_WINDOW.lo;       // strongest lower bound in the proper-motion + timing lanes (Hénault-Brunet 2026 one-sided 99%)
 const MASS_HI = IMBH_WINDOW.hi;       // Bañares 2025 3σ upper limit
 
 // ── Core formulae ───────────────────────────────────────────────────
@@ -647,7 +647,7 @@ function update(){
   if(tension){
     setDot('mass-dot','red');
     setText('mass-status','TENSION — lower bound exceeds upper bound');
-    setText('mass-body','The Häberle 2024 kinematic lower bound (8,200 M☉) exceeds the Bañares 2025 3σ point-mass upper limit (6,000 M☉). This tension is the central open question in OC research. The mass slider sets your working assumption for downstream panels.');
+    setText('mass-body','The '+IMBH_WINDOW.lowSrc.authors+' '+IMBH_WINDOW.lowSrc.year+' lower bound ('+fmtComma(MASS_LO)+' M☉) exceeds the '+IMBH_WINDOW.hiSrc.authors+' '+IMBH_WINDOW.hiSrc.year+' upper limit ('+fmtComma(MASS_HI)+' M☉). This tension is the central open question in OC research. The mass slider sets your working assumption for downstream panels.');
   } else {
     setDot('mass-dot','green');
     setText('mass-status','Consistent window');
