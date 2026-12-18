@@ -57,6 +57,14 @@ function loadMeasurements() {
 const measurements = loadMeasurements();
 const SHIPPED = constraintsFromMeasurements(measurements);
 
+// Entries added after the published record was anchored (2026-08-30). The
+// anchored golden and its mirror fixture are replayed against the dataset as
+// it stood at anchoring (every shipped entry except these); the anchored
+// record is never edited to follow the data. Current-data output is pinned
+// separately by constraint-stacker.artifact.current.json.
+const POST_ANCHOR_IDS = new Set(['goold2026', 'henaultbrunet2026', 'henaultbrunet2026lo']);
+const AS_ANCHORED = SHIPPED.filter((m) => !POST_ANCHOR_IDS.has(m.id));
+
 // Minimal hand-built sets, so window tests do not silently change meaning
 // when a new paper is added to the shipped compilation.
 const C = {
@@ -317,10 +325,18 @@ test('tension records are preserved, never collapsed', async (t) => {
   await t.test('the real Häberle/Bañares conflict is live in the shipped data', () => {
     const w = computeWindow(SHIPPED, { show: 'propermotion,timing' });
     assert.equal(w.tension, true);
-    assert.equal(w.lowSrc.id, 'haberle2024');
+    assert.equal(w.lowSrc.id, 'henaultbrunet2026lo');
     assert.match(w.hiSrc.id, /banares2025|trapum2026/);
-    assert.equal(w.lo, 8200, 'Häberle 2024 lower bound');
+    assert.equal(w.lo, 32000, 'Hénault-Brunet et al. 2026 one-sided 99% lower limit is the strongest lower bound');
     assert.equal(w.hi, 6000, 'Bañares 2025 is the tighter upper limit of the two timing constraints');
+  });
+
+  await t.test('the dataset as anchored (before the 2026-12 additions) still shows Häberle 8,200 vs Bañares 6,000', () => {
+    const w = computeWindow(AS_ANCHORED, { show: 'propermotion,timing' });
+    assert.equal(w.tension, true);
+    assert.equal(w.lowSrc.id, 'haberle2024');
+    assert.equal(w.lo, 8200);
+    assert.equal(w.hi, 6000);
   });
 
   await t.test('the verdict string names both sides of a tension', () => {
@@ -386,6 +402,36 @@ test('dataset adapter', async (t) => {
     assert.ok(SHIPPED.some((m) => m.id === 'trapum2026'), 'TRAPUM 2026 must be present');
   });
 
+  await t.test('Goold 2026 and Hénault-Brunet 2026 entries carry the verified type, level and value', () => {
+    const by = (id) => SHIPPED.find((m) => m.id === id);
+    const g = by('goold2026');
+    assert.equal(g.limitType, 'lower');
+    assert.equal(g.value, 1.66e4);
+    assert.equal(g.uncertaintyHi, 0.40e4);
+    assert.equal(g.uncertaintyLo, 0.16e4);
+    assert.equal(g.confidenceLevel, undefined, 'Goold states no credible level for the limit itself');
+    assert.equal(g.doi, '10.48550/arXiv.2612.17784');
+    const m = by('henaultbrunet2026');
+    assert.equal(m.limitType, 'detection');
+    assert.equal(m.value, 4.5e4);
+    assert.equal(m.uncertaintyHi, 1.2e4);
+    assert.equal(m.uncertaintyLo, 0.7e4);
+    assert.equal(m.confidenceLevel, 0.68);
+    assert.equal(m.doi, '10.48550/arXiv.2612.05975');
+    const l = by('henaultbrunet2026lo');
+    assert.equal(l.limitType, 'lower');
+    assert.equal(l.value, 3.2e4);
+    assert.equal(l.confidenceLevel, 0.99);
+    assert.equal(validateConstraintSet(SHIPPED).valid, true);
+  });
+
+  await t.test('a lower limit per lane: JWST kinematics lane now has a closed window against van der Marel', () => {
+    const w = computeWindow(SHIPPED, { show: 'kinematics' });
+    assert.equal(w.lo, 1.66e4);
+    assert.equal(w.hi, 1.8e4);
+    assert.equal(w.tension, false);
+  });
+
   await t.test('accepts a bare scope as well as a window-shaped one', () => {
     assert.doesNotThrow(() => constraintsFromMeasurements({ OCS_MEASUREMENTS: { imbh: [] } }));
   });
@@ -407,7 +453,7 @@ test('anchored golden — the published artifact must still reproduce', async (t
   const golden = JSON.parse(readFileSync(resolve(REPO, 'tools/data/anchored-evidence.json'), 'utf8'));
 
   await t.test('replays tools/data/anchored-evidence.json byte-for-byte', () => {
-    const { output_payload } = computeStackerPayload(golden.policy_parameters, SHIPPED);
+    const { output_payload } = computeStackerPayload(golden.policy_parameters, AS_ANCHORED);
     assert.deepEqual(
       output_payload,
       golden.output_payload,
@@ -419,8 +465,15 @@ test('anchored golden — the published artifact must still reproduce', async (t
 
   await t.test('replays the constraint-stacker ChainGraph artifact fixture', () => {
     const fixture = JSON.parse(readFileSync(resolve(REPO, 'scripts/fixtures/constraint-stacker.artifact.json'), 'utf8'));
+    const { output_payload } = computeStackerPayload(fixture.policy_parameters, AS_ANCHORED);
+    assert.deepEqual(output_payload, fixture.output_payload);
+  });
+
+  await t.test('replays the current-data fixture (13 entries, window 32,000 / 709 M☉)', () => {
+    const fixture = JSON.parse(readFileSync(resolve(REPO, 'scripts/fixtures/constraint-stacker.artifact.current.json'), 'utf8'));
     const { output_payload } = computeStackerPayload(fixture.policy_parameters, SHIPPED);
     assert.deepEqual(output_payload, fixture.output_payload);
+    assert.equal(output_payload.n_constraints_active, SHIPPED.length);
   });
 
   await t.test('the golden encodes the tension, and it is still there', () => {

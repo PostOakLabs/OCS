@@ -389,7 +389,7 @@ const FSTAR   = C / (2*Math.PI*L_LISA);  // ~0.01909 Hz
 // Lane-restricted windows name the tightest published bound per channel; tension preserved.
 const _IMBH = globalThis.IMBHConstraints;
 const _CSET = _IMBH.constraintsFromMeasurements();
-const OCS_HABERLE = _IMBH.computeWindow(_CSET, { show: 'propermotion' }).lo || 8200;
+const OCS_HABERLE = _IMBH.computeWindow(_CSET.filter(function(m){return m.id==='haberle2024';}), { show: 'propermotion' }).lo || 8200;  // pinned to the Häberle 2024 entry by id: this tool's 'Häberle' marker must not move when a stronger lower limit is added
 const OCS_BANARES = _IMBH.computeWindow(_CSET, { show: 'timing' }).hi || 6000;
 const OC_DIST_KPC_SSOT = (window.OCS_MEASUREMENTS && OCS_MEASUREMENTS.clusterParams && OCS_MEASUREMENTS.clusterParams.OC_distance_pc / 1000) || 5.49; // SSOT: measurements.js OC_distance_pc
 

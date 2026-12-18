@@ -555,7 +555,7 @@ test('tier-c known-value — drake-monte-carlo seed-frozen runMC()', async (t) =
 
 // ---- Group 3: constraint-stacker (existing ChainGraph artifact fixture) ----
 test('tier-c known-value — constraint-stacker matches existing artifact fixture', async () => {
-  const fixture = JSON.parse(readFileSync(resolve(FIXTURES_DIR, 'constraint-stacker.artifact.json'), 'utf8'));
+  const fixture = JSON.parse(readFileSync(resolve(FIXTURES_DIR, 'constraint-stacker.artifact.current.json'), 'utf8'));
   const sandbox = loadTool('constraint-stacker');
   assert.equal(typeof sandbox.buildArtifact, 'function', 'constraint-stacker: expected buildArtifact()');
   assert.equal(typeof sandbox.loadStateFromHash, 'function', 'constraint-stacker: expected loadStateFromHash()');

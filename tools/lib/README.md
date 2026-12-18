@@ -12,7 +12,7 @@ allow none.
 
 - **Version** 1.0.0 · **Schema** 1.0 · **Licence** MIT (code), CC0 1.0 (data compilation)
 - **Dataset** [`../data/measurements.js`](../data/measurements.js) — curated compilation,
-  Noyola 2008 through TRAPUM 2026, every entry DOI-sourced
+  Noyola 2008 through Hénault-Brunet et al. 2026, every entry DOI-sourced
 - **Archive** Zenodo [10.5281/zenodo.20689279](https://doi.org/10.5281/zenodo.20689279) ·
   ASCL [ascl.net/code/v/4787](https://ascl.net/code/v/4787)
 
@@ -45,7 +45,7 @@ import { computeWindow, constraintsFromMeasurements } from './imbh-constraints.m
 const constraints = constraintsFromMeasurements(window); // or an injected scope in Node
 const win = computeWindow(constraints, { show: 'propermotion,timing' });
 
-win.lo       // 8200   — Häberle et al. 2024 lower bound
+win.lo       // 32000  — Hénault-Brunet et al. 2026 one-sided 99% lower limit (Häberle 2024 gave 8200)
 win.hi       // 6000   — Bañares-Hernández et al. 2025 upper limit
 win.tension  // true   — lo > hi: these cannot both be right
 win.lowSrc   // the full constraint object behind each bound
