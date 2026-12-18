@@ -2,6 +2,8 @@
 
 Tim Swanson, Post Oak Labs / The Omega Centauri Society, orcid.org/0009-0003-6176-5840
 
+DOI: https://doi.org/10.5281/zenodo.25385981
+
 ## Abstract
 
 Three millisecond pulsars in omega Centauri, PSR J1326-4728B, H and K, have timing-derived minimum companion masses of 0.010 to 0.042 Msun, where black-widow companions and low-mass white dwarfs both fall. Public NIRCam imaging covers all three positions. PSF-fitting photometry on the combined products gives 50 per cent completeness limits of 22.27 AB at B in F200W, 21.99 at H and 23.36 at K in F115W, with no counterpart at any of the three. The white-dwarf band lies 2.6 to 4.4 mag below the bright edge of these limits. A pre-registered DOLPHOT reduction of the native frames failed its gate against the published depth by 0.94 mag, and the band remains untested.
