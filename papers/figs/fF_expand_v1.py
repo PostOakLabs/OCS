@@ -1,5 +1,5 @@
 """
-Paper F v1.2 expansion analyses (WU OCS-F-EXPAND-1, referee items F-1..F-5).
+Paper F v1.2 expansion analyses (WU OCS-F-EXPAND-1, items F-1..F-5).
 
 Nothing here changes any v0.3 number.  The posterior of record remains
 fF_posterior_v3.py (seed 42); this script imports it as a library, rebuilds

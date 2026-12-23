@@ -7,13 +7,13 @@ are sampled directly; per history, the diffusion channel (random-walk eccentrici
 growth to orbit-crossing, e ~ 0.5) uses the sampled kick-variance with CLT scatter.
 Lifetime capped at 12 Gyr.
 
-Referee-M1 update (2026-07-23): the perturber mass function carries a
+Update (2026-07-23): the perturber mass function carries a
 mass-segregated heavy-remnant extension (1.4 Msun NSs at 2 per cent number
 fraction; BHs at 0.1 / 1 / 3 per cent).  The MC is run for the stars-only
 baseline and all three BH fractions; the figure shows the baseline and the
 fiducial (1 per cent) case with the bracketing fractions as thin lines.
 
-Referee-5 update (2026-07-30), three changes:
+Update (2026-07-30), three changes:
   * the radius grid now starts at the Schwarzschild ISCO (6 r_g) rather than at
     5 r_g, where circular orbits do not exist and v_orb = 0.44 c;
   * the perturber BH mass is 31 Msun (Gonzalez Prieto et al. 2025) not 10 Msun;

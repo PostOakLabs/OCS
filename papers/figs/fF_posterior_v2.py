@@ -4,27 +4,25 @@ efficiency eps for a central IMBH in omega Cen.  Supersedes the
 min-over-draws construction of fF_joint_bound.py (retained as an appendix
 cross-check; that script is unchanged).
 
-Referee-driven design (memos of 2026-08-13, VM Part C + Okafor A/B):
+Design (2026-08-13):
   - Forward model per (eps, M, theta): predicted radio / IR / X-ray
     observables; Gaussian/threshold likelihoods on the MEASURED values
     (radio central pixel 0 +/- 1.1 uJy; Chandra flux 0 +/- limit/3;
     JWST erf-threshold), not 3-sigma cliff inversions.
   - FP scatter is a LATENT variable used in the forward direction only
-    (dissolves the inverse-regression objection, VM F5).
+    (dissolves the inverse-regression objection).
   - Bondi rate: c_s-only denominator with lambda(gamma=5/3)=0.25
-    (comparison-literature convention; Okafor F1) and mu_e=1.17
-    (Okafor F3 / VM F8).  The Paper E turbulent-denominator variant is
+    (comparison-literature convention) and mu_e=1.17.
+    The Paper E turbulent-denominator variant is
     computed alongside for the appendix.
-  - r_B = GM/c_s^2 (Paper E convention; Okafor F5); s in [0.3, 0.5].
-  - c_s bracket 11.7-16.6 km/s (mu=0.6 isothermal .. pure-H adiabatic;
-    Okafor F2).
-  - Three SED families with distinct (f_X, f_IR) priors (VM F3 / exp.1):
+  - r_B = GM/c_s^2 (Paper E convention); s in [0.3, 0.5].
+  - c_s bracket 11.7-16.6 km/s (mu=0.6 isothermal .. pure-H adiabatic).
+  - Three SED families with distinct (f_X, f_IR) priors:
     RIAF, jet-dominated (IR-bright: JWST binds), thin-disk.
-  - Natural-flow expectation band eps_nat = eta_ADAF(mdot) * f_B
-    (Okafor F6 / B3).
-  - Distance rescales ALL bands (VM F7); band conversion 0.5-7 keV ->
-    2-10 keV for the FP leg at Gamma=2 (VM F10).
-  - Anchor rows evaluated at the exact anchor masses (VM F6).
+  - Natural-flow expectation band eps_nat = eta_ADAF(mdot) * f_B.
+  - Distance rescales ALL bands; band conversion 0.5-7 keV ->
+    2-10 keV for the FP leg at Gamma=2.
+  - Anchor rows evaluated at the exact anchor masses.
   - Output: eps95(M) credible curves per family (with and without the
     radio leg), eps-prior-floor sensitivity, wide-n_e variant,
     wind-floor-truncated variant, forecasts (n_e known; SKA-era radio

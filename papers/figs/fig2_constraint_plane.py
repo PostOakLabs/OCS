@@ -1,10 +1,10 @@
 """Fig 2: constraint planes for an omega Cen installation.
 
 Panel (a): the (P_comp, 1 - f_sink) plane -- JWST waste-heat exclusion for a
-warm (inner-envelope) swarm, transport floor on 1 - f_sink, ambient Bondi fuel
-ceiling, Eddington reference.  Matches sections 2.7 and 3.1 of the paper.
+warm (inner-envelope) swarm, absorption limit of the hole for thermal waste
+heat, transport losses, ambient Bondi fuel ceiling, Eddington reference.  Matches sections 2.7 and 3.1 of the paper.
 
-Panel (b) (referee M3): the (r, L_waste) plane.  A swarm of radius r
+Panel (b): the (r, L_waste) plane.  A swarm of radius r
 re-radiates its waste luminosity at T_eff = (L / 4 pi r^2 sigma_SB)^{1/4};
 which instrument bounds it depends on where that blackbody peaks.  Wedges:
 JWST/MIRI (warm, inner), WISE W3/W4 + Spitzer/MIPS 24 um (cool, mid), and
@@ -16,48 +16,55 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from common import LSUN, AU, C, mdot_bondi, L_EDD, t_eff, L_lim_mir, STYLE
+from common import GM, SIGMA_SB, LSUN, AU, C, mdot_bondi, L_EDD, t_eff, L_lim_mir, STYLE
 
 plt.rcParams.update(STYLE)
 
 L_LIM = 1.0 * LSUN          # JWST MIR point-source limit at the kinematic centre (Paper C)
-LEAK_FLOOR = 1e-4           # transport bound on 1 - f_sink (Appendix A.3)
+LEAK_FLOOR = 1e-4           # transport losses alone, 1 - f_sink (Appendix A.3)
 P_FUEL = mdot_bondi() * C**2 / LSUN     # ambient Bondi ceiling in Lsun, MAD efficiency ~ 1
 
 fig, (ax, ax2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
 
 # ---------------- panel (a): (P_comp, 1 - f_sink), warm swarm ----------------
-P = np.logspace(0, 10, 400)             # P_comp in Lsun
-leak = np.logspace(-6, 0, 400)
-PP, LK = np.meshgrid(P, leak)
+P = np.logspace(-8, 10, 2000)           # P_comp in Lsun
+P_FLOOR = 1e-6
+
+def p_max(T):
+    """Most thermal power of temperature T the hole accepts, in Lsun."""
+    return 4 * np.pi * 27 * (GM / C**2) ** 2 * SIGMA_SB * T**4 / LSUN
+
+def leak_min(T):
+    return np.maximum(LEAK_FLOOR, 1.0 - np.minimum(1.0, p_max(T) / P))
 
 ax.set_xscale("log"); ax.set_yscale("log")
-ax.contourf(PP, LK, (PP * LK > L_LIM / LSUN).astype(int),
-            levels=[0.5, 1.5], colors=["#c65b5b"], alpha=0.35)
-ax.plot(P, np.clip((L_LIM / LSUN) / P, 1e-6, 1), color="#c65b5b", lw=1.5)
-ax.text(2e7, 1.5e-2, "excluded by JWST waste heat\n(warm swarm)",
-        fontsize=7.5, color="#8a3030", ha="center")
+ax.fill_between(P, np.clip((L_LIM / LSUN) / P, P_FLOOR, 1), 1, where=P >= L_LIM / LSUN,
+                color="#c65b5b", alpha=0.35, lw=0)
+ax.plot(P[P >= 1], (L_LIM / LSUN) / P[P >= 1], color="#c65b5b", lw=1.5)
+ax.text(1.2e6, 1.2e-2, "excluded by JWST\nwaste heat (warm)",
+        fontsize=7.2, color="#8a3030", ha="center")
 
-ax.axhspan(1e-6, LEAK_FLOOR, facecolor="none", edgecolor="0.75", hatch="//", lw=0.0, alpha=0.7)
-ax.axhline(LEAK_FLOOR, color="0.35", lw=1.2, ls="--")
-ax.text(3e0, 1.35e-4, "adopted transport floor $1-f_{\\rm sink}=10^{-4}$",
-        fontsize=7, color="0.3")
-ax.text(3e0, 2.2e-5, "below the floor: disfavoured by the A.3\naccounting, not excluded by data",
-        fontsize=6.8, color="0.45")
+ax.fill_between(P, P_FLOOR, leak_min(1000.0), facecolor="none", edgecolor="0.72",
+                hatch="//", lw=0.0)
+for T, ls in ((390.0, ":"), (1000.0, "-")):
+    ax.plot(P, leak_min(T), color="0.15", lw=1.3, ls=ls)
+for x, ha, T in ((7e-7, "right", 390), (7e-5, "left", 1000)):
+    ax.text(x, 3e-3, f"{T} K", fontsize=7, ha=ha, color="0.15",
+            bbox=dict(fc="white", ec="none", alpha=0.85, pad=1.0))
+ax.text(3e1, 6e-6, "unreachable for thermal waste heat\n($T\\leq1000$ K), any optics",
+        fontsize=7, color="0.2", ha="center",
+        bbox=dict(fc="white", ec="none", alpha=0.85, pad=1.5))
 
 ax.axvline(P_FUEL, color="#3b4d8f", lw=1.5, ls="--")
-ax.text(P_FUEL * 0.5, 5e-1, "ambient Bondi ceiling\n($6.9\\times10^{5}\\,L_\\odot$)",
-        fontsize=7.5, color="#2c3a6b", ha="right")
+ax.text(P_FUEL * 0.5, 1.6e-4, "ambient Bondi\nceiling", fontsize=7,
+        color="#2c3a6b", ha="right",
+        bbox=dict(fc="white", ec="none", alpha=0.85, pad=1.0))
 ax.axvline(L_EDD / LSUN, color="0.5", lw=1, ls="-.")
-ax.text(L_EDD / LSUN * 1.3, 5e-1, "$L_{\\rm Edd}$", fontsize=7.5, color="0.4")
-
-ax.text(1.1e2, 1.1e-3, "allowed today:\ndormant / low-power,\ndeep envelope", fontsize=7.5,
-        color="#1c4d2e", ha="left",
-        bbox=dict(fc="#e4efe6", ec="#1c4d2e", lw=0.8, alpha=0.9))
+ax.text(L_EDD / LSUN * 1.3, 1e-3, "$L_{\\rm Edd}$", fontsize=7.5, color="0.4")
 
 ax.set_xlabel("processed power  $P_{\\rm comp}$  [$L_\\odot$]")
 ax.set_ylabel("radiated fraction  $1-f_{\\rm sink}$")
-ax.set_xlim(1e0, 1e10); ax.set_ylim(1e-6, 1)
+ax.set_xlim(1e-8, 1e10); ax.set_ylim(P_FLOOR, 1.6)
 ax.set_title("(a)  warm-swarm plane", fontsize=9)
 
 # ---------------- panel (b): (r, L_waste) with temperature axis --------------
