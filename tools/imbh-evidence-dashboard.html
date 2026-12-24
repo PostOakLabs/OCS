@@ -359,7 +359,7 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
       </div>
       <p class="card-body" id="gamma-body"></p>
       <div class="card-foot">
-        <span class="card-ref">f_leak = 10⁻⁵ · 25 MSPs · 15 yr Fermi obs</span>
+        <span class="card-ref">f_leak = 10⁻⁵ · 19 MSPs · 15 yr Fermi obs</span>
         <a class="card-link" id="gamma-link" href="gamma-ray-msp.html">Open gamma-ray tool →</a>
       </div>
     </div>
@@ -701,7 +701,7 @@ function update(){
   setDot('gamma-dot', gamma_ratio>=1?'green':gamma_ratio>=0.1?'amber':'red');
   setText('gamma-status', gamma_ratio>=1?'Above Fermi-LAT threshold':gamma_ratio>=0.1?'Within an order of magnitude of Fermi-LAT':'Below Fermi-LAT sensitivity');
   setText('gamma-body',`F_signal = f_leak · P_BZ / 4πd² with f_leak=10⁻⁵. Fermi-LAT 15-yr sensitivity: 4×10⁻¹³ GeV cm⁻²s⁻¹. ${gamma_ratio>=1?'Signal is above the Fermi threshold — the OC core should show a BZ-powered spectral component if the leakage fraction holds.':gamma_ratio>=0.1?'Signal is just below the Fermi threshold; higher BZ power or leakage fraction would bring it into range.':'Signal well below Fermi-LAT; increasing B field or leakage fraction could change this.'}`);
-  const gHash = `#n=25&l=32.5&p=${log_Pbz.toFixed(2)}&f=-5&t=15`;
+  const gHash = `#n=19&l=32.5&p=${log_Pbz.toFixed(2)}&f=-5&t=15`;
   document.getElementById('gamma-link').href = 'gamma-ray-msp.html'+gHash;
 
   // ── 6. Spin-up Timeline ────────────────────────────────────────
