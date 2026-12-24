@@ -15,10 +15,11 @@ Channels and data (2026):
 
 H_eng priors (pre-registered, log-flat):
   P_comp  : log-uniform over [1, P_fuel] Lsun  (fuel ceiling from fig2/common)
-  leak = 1 - f_sink : log-uniform over [1e-4, 1]  (transport floor)
-  r_swarm : log-uniform over the envelope [2e-2, 4e3] AU (referee M3)
+  leak = 1 - f_sink : log-uniform over [1e-4, 1]  (transport losses), then
+            raised to the absorption limit of the hole (--sink-temp)
+  r_swarm : log-uniform over the envelope [2e-2, 4e3] AU
   f_warm  : log-uniform mass-fraction split between the two blackbody
-            components (referee R5 5.3); the one new free parameter this
+            components; the one new free parameter this
             build introduces
   dormant fraction f_d: probability the installation is dormant (P_comp -> 0);
          prior 0.5 (varied 0.1--0.9 for the sensitivity band)
@@ -50,12 +51,14 @@ from ln K.
 
 Outputs fig3_lnk.pdf + prints the numbers quoted in section 5.
 
-Prior-edge sensitivity (referee R5-V3, R5-V7): every prior boundary is a
+Prior-edge sensitivity: every prior boundary is a
 command-line parameter, because ln K here is a prior-volume ratio and the
 boundaries are the levers.
 
   --leak-floor-dex   lower bound of the 1 - f_sink prior (default -4, the
                      Appendix A.3 transport floor; -6 is the softer alternative)
+  --sink-temp        radiator temperature that sets the most thermal power the
+                     hole can accept (default 1000 K; "shell"; 0 = no limit)
   --pcomp-floor-dex  lower bound of the P_comp prior in log10 Lsun (default 0,
                      i.e. 1 Lsun, which coincides with the warm instrument limit)
   --pcomp-ceiling    upper bound of the P_comp prior in Lsun (default: the
@@ -76,7 +79,7 @@ boundaries are the levers.
   --crowding-factor  multiplicative crowding/confusion penalty on the MIRI
                      sensitivities (default 3.0, OCS-MIRI-DATA / Paper C)
 
-Structural note (referee R5-V1): because P(no detection | H_gas) = 1, this
+Structural note: because P(no detection | H_gas) = 1, this
 channel is one-sided and its evidence is capped at ln K >= ln f_d for any
 depth of photometry. The script prints the capacity and the spent fraction
 alongside the value. The data-only statistic is xi = 1 - P(quiet | active),
@@ -93,7 +96,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from common import LSUN, AU, C, PC, mdot_bondi, t_eff, STYLE
+from common import GM, SIGMA_SB, LSUN, AU, C, PC, mdot_bondi, t_eff, STYLE
 
 P_FUEL = mdot_bondi() * C**2 / LSUN
 DIST_M = 5.49e3 * PC          # SSOT distance, 5.49 kpc (oMEGACat VI); was 5.43 before E v2.27
@@ -127,13 +130,18 @@ ap.add_argument("--w-thindisc", type=float, default=0.5,
                 help="mixture weight on the thin-disc (near-extremal) branch")
 ap.add_argument("--w-unsuppressed", type=float, default=0.5,
                 help="mixture weight on the engineered-unsuppressed outflow state")
+ap.add_argument("--sink-temp", default="1000",
+                help="hottest temperature, K, of the thermal waste heat sent to "
+                     "the hole; 'shell' = temperature of a unit-covering shell at "
+                     "r radiating all of P_comp; 0 = no limit (v2.41 and earlier)")
 args = ap.parse_args()
 LEAK_FLOOR_DEX = args.leak_floor_dex
 IS_DEFAULT = (LEAK_FLOOR_DEX == -4.0 and args.pcomp_floor_dex == 0.0
               and args.pcomp_ceiling == P_FUEL and args.r_range == [2e-2, 4e3]
               and args.split_floor_dex == -3.0 and args.split_ceiling == 0.999
               and args.soft_threshold == 0.0 and args.crowding_factor == 3.0
-              and not args.fuel_mixture)
+              and not args.fuel_mixture
+              and args.sink_temp == "1000")
 
 plt.rcParams.update(STYLE)
 rng = np.random.default_rng(20260717)
@@ -148,6 +156,24 @@ def planck_nu(nu, T):
     with np.errstate(over="ignore", divide="ignore"):
         x = H_PLANCK * nu / (K_BOLTZ * np.maximum(T, 1e-3))
         return (2.0 * H_PLANCK * nu**3 / C**2) / np.expm1(x)
+
+def radiated_fraction(logP, logleak, logr):
+    """1 - f_sink after the absorption limit of the hole (Sec. 3.1, E v2.42).
+
+    Thermal radiation of temperature T delivers at most
+    P_max = 4 pi b_crit^2 sigma_SB T^4 to a Schwarzschild hole, for any number
+    of radiators and any optics (conservation of phase-space density), so
+    1 - f_sink >= 1 - P_max / P_comp whatever the transport losses are.
+    """
+    leak, P = 10 ** logleak, 10 ** logP * LSUN
+    if args.sink_temp == "0":
+        return leak
+    if args.sink_temp == "shell":
+        T4 = P / (4 * np.pi * (10 ** logr * AU) ** 2 * SIGMA_SB)
+    else:
+        T4 = float(args.sink_temp) ** 4
+    p_max = 4 * np.pi * 27 * (GM / C**2) ** 2 * SIGMA_SB * T4
+    return np.maximum(leak, 1.0 - np.minimum(1.0, p_max / P))
 
 def p_quiet_given_active():
     """Fraction of the active-installation prior volume that evades every filter.
@@ -179,7 +205,7 @@ def p_quiet_given_active():
     logr = rng.uniform(np.log10(R_MIN_AU), np.log10(R_MAX_AU), N)
     logsplit = rng.uniform(args.split_floor_dex, np.log10(args.split_ceiling), N)
 
-    L_waste = 10 ** (logP + logleak) * LSUN         # W
+    L_waste = radiated_fraction(logP, logleak, logr) * 10 ** logP * LSUN   # W
     f_warm = 10 ** logsplit
     r_m = 10 ** logr * AU
     T_warm = t_eff(f_warm * L_waste, r_m)
@@ -248,12 +274,12 @@ for yi, v, ch in zip(y, vals, channels):
 ax.axvline(0, color="0.2", lw=1)
 ax.set_yticks([]); ax.set_ylim(-1.9, len(channels) - 0.4)
 ax.set_xlabel(r"per-channel $\ln K$  ($H_{\rm eng}$ vs $H_{\rm gas}$), forecast ETC depths")
-ax.set_xlim(min(lo * 1.3, -1.0), 0.6)
+ax.set_xlim(min(lo * 1.15, -1.0), 2.3)
 total = sum(vals)
-ax.text(0.55, -0.7,
+ax.text(2.2, -0.7,
         f"total $\\ln K = {total:+.2f}$  (band {lo:+.2f} to {hi:+.2f})\n"
-        f"null-favored; surviving $H_{{\\rm eng}}$ mass: dormant or "
-        f"$P_{{\\rm comp}}(1-f_{{\\rm sink}}) < L_{{\\rm lim}}$",
+        f"null-favored; surviving $H_{{\\rm eng}}$ mass: dormant, "
+        f"low-power, or cool and wide",
         fontsize=8, va="top", ha="right",
         bbox=dict(fc="#eef0f6", ec="#3b4d8f", lw=0.6))
 if IS_DEFAULT:

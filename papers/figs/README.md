@@ -46,7 +46,7 @@ estimate. Across the whole envelope x runs from 2.2 at the cluster stripping rad
 orbit in the envelope: the corrected lifetimes sit at the 12 Gyr cap inside ~30 AU and
 never fall below ~1.3×10⁹ yr at the outer edge.
 
-**Perturber mass** (referee R5, 2026-07-30): stellar-mass black holes are now 31 M☉,
+**Perturber mass** (2026-07-30): stellar-mass black holes are now 31 M☉,
 the mean mass of holes inspiraling into the IMBH in the González Prieto et al. (2025)
 ω Cen models, which name 10 M☉ as the assumption they are correcting. Kick variance
 scales as ⟨m²⟩, so this shortens the impulsive floor by a factor 8.0 at fixed f_BH.
@@ -74,8 +74,8 @@ seeds, which is where Appendix A's ±20–40 per cent figure comes from.
 
 ## The ln K computation (fig3)
 
-`fig3_lnk.py` implements the v1.0 continuous MIRI likelihood (OCS-MIRI-1, referee R5
-5.3): a two-temperature swarm SED integrated against the real JWST/MIRI point-source
+`fig3_lnk.py` implements the v1.0 continuous MIRI likelihood (OCS-MIRI-1):
+a two-temperature swarm SED integrated against the real JWST/MIRI point-source
 sensitivity curve (`miri_sensitivity.json`, OCS-MIRI-DATA), detected if it exceeds the
 crowding-penalized limit in any of the nine imaging filters (logical OR, never a sum).
 This replaces the earlier piecewise hard-threshold model. Every prior boundary is still

@@ -39,13 +39,13 @@ CS_GAS   = float(np.sqrt(KB * T_GAS / (MU_GAS * MP)))   # m/s, isothermal (gamma
 MF_MASSES = np.array([0.35, 0.60]) * MSUN
 MF_WEIGHTS = np.array([0.70, 0.30])
 
-# Mass-segregated heavy-remnant extension (referee M1): stellar-mass BHs and
+# Mass-segregated heavy-remnant extension: stellar-mass BHs and
 # neutron stars (1.4 Msun) as extra number-fraction components inside r_infl.
 # The Gonzalez Prieto et al. (2025) growth models retain a core BH population whose
 # global number fraction is ~0.1-1 per cent; mass segregation enhances the central
 # value, so 1 per cent is the fiducial and 0.1 / 3 per cent bracket it.
 #
-# Referee-5 update (2026-07-30): the perturber BH mass is now 31 Msun, the mean mass
+# Update (2026-07-30): the perturber BH mass is now 31 Msun, the mean mass
 # of black holes inspiraling into the IMBH in the Gonzalez Prieto et al. (2025)
 # models, which name 10 Msun as the assumption they are correcting.  Kick variance
 # scales as <m^2>, so this raises <m^2> by a factor 8.0 at fixed f_BH.  M_BH_PERT_OLD
@@ -112,7 +112,7 @@ def n_star(f_bh=None, m_bh=M_BH_PERT, mode="mass"):
 
 N_STAR = n_star()      # remnant-free baseline, 4.0e3 pc^-3 (7.06e3 at the earlier 3e3)
 
-# --- adiabatic suppression of impulsive kicks (referee M5 / R5-O2) --------------
+# --- adiabatic suppression of impulsive kicks --------------
 # For a bound orbit of semi-major axis a perturbed by a star passing at impact
 # parameter b with speed v, the adiabatic parameter is x = omega_orb * tau_enc =
 # (b/a)(v_orb/v).  The impulsive estimate holds only for x << 1; across the whole
@@ -128,7 +128,7 @@ def adiabatic_factor(x, gamma_ad=GAMMA_AD):
     """Gnedin & Ostriker (1999) adiabatic correction A(x) = (1 + x^2)^(-gamma_ad)."""
     return (1.0 + np.asarray(x, dtype=float) ** 2) ** (-gamma_ad)
 
-# Radius-dependent mid-infrared detection limit (referee M3): a swarm of radius r
+# Radius-dependent mid-infrared detection limit: a swarm of radius r
 # re-radiating L_waste does so at T_eff = (L / 4 pi r^2 sigma_SB)^{1/4}; which
 # instrument bounds it depends on where that blackbody peaks.  Order-of-magnitude
 # point-source limits at 5.43 kpc, degraded for crowding in the omega Cen core:

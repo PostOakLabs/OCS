@@ -1,4 +1,4 @@
-"""Paper G v1.2 expansion analyses (WU OCS-G-EXPAND-1, referee items G-1..G-6).
+"""Paper G v1.2 expansion analyses (WU OCS-G-EXPAND-1, items G-1..G-6).
 
 Nothing here changes any v1.1 number.  The analysis of record remains
 paper/g/analysis/run_g.py (seed 20260814); this script imports its three modules

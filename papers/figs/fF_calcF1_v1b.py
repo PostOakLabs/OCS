@@ -16,7 +16,7 @@ separate here:
     cent aprates bound and Chen et al. publish per-filter completeness-based
     limits.  Neither publishes a central value.  These are the legs where the
     paper reconstructs a Gaussian from a published bound, and these are the
-    legs where the referee's faithfulness question actually applies.
+    legs where the question of faithfulness to the source applies.
 
 This script therefore runs the ladder:
 
@@ -48,7 +48,7 @@ def log_like_mixed(eps, M, th, family, surv_xray=False, surv_ir=False,
     """Per-leg choice of Gaussian-at-zero vs survival reconstruction.
 
     Both forms use the SAME sigma on each leg, so the only thing that changes
-    is the shape of the term, which is exactly the referee's question.
+    is the shape of the term, which is the question here.
     """
     ir_set = P.IR_SETS[P.IR_COMPLETENESS_PRIMARY]
     use_radio = P.FAMILIES[family][4]

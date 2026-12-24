@@ -256,7 +256,7 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
     <article class="card" id="paper-in-your-hands">
       <div class="card-eyebrow">Showcase · F→N→P→R</div>
       <h3>Reproduce Paper E's headline ln K from the shipped JSON, then walk its scenario with live tools</h3>
-      <p class="one-line">Re-derive Paper E's two headline numbers (ln K = −0.474 mid-infrared channel, −0.501 framework total) from shipped files, then route on the total with bayes_factor_router.</p>
+      <p class="one-line">Re-derive Paper E's two headline numbers (ln K = −0.628 mid-infrared channel, −0.721 framework total) from shipped files, then route on the total with bayes_factor_router.</p>
       <div class="badges">
         <span class="badge-row"><span class="badge" title="shipped fixtures and paper JSON">F</span> <span class="badge" title="narrative chain or scenario page">N</span> <span class="badge" title="tool page with hash-state deeplink">P</span> <span class="badge" title="hosted MCP worker (mcp.omegacentauri.me/mcp)">R</span></span>
         <span class="requires">Requires: F · R</span>
@@ -268,15 +268,15 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
       <div class="body-wrap">
         <pre class="prompt-body" id="body-paper-in-your-hands">Reproduce Paper E's headline Bayes factor from the shipped figure data, then walk its scenario with live tools.
 
-1. Fetch https://omegacentauri.me/papers/figs/fE_calc7_windows.json and read p10_framings.fiducial.lnK. State the mid-infrared channel's ln K to three decimals (the paper quotes −0.474).
-2. Fetch https://omegacentauri.me/papers/figs/fig3_lnk.py and read how the framework total is assembled from per-channel values. State the total the paper reports (−0.501) and which channel carries most of the evidence budget.
-3. Feed the framework total to bayes_factor_router on mcp.omegacentauri.me/mcp. The router takes k = 2·ln K, so send k = −1.002. Record the action band and the prescribed action.
+1. Fetch fig3_lnk.py, miri_sensitivity.json and fE_mass_channel.json from https://omegacentauri.me/papers/figs/ and run the script. State the mid-infrared channel's ln K to three decimals (the paper quotes −0.628). Run it again with --sink-temp 0, which removes the limit on how much waste heat the hole absorbs, and state the change (the paper quotes −0.472 for that case).
+2. Read in the same script how the framework total is assembled from per-channel values. State the total the paper reports (−0.721) and which channel carries most of the evidence budget.
+3. Feed the framework total to bayes_factor_router on mcp.omegacentauri.me/mcp. The router takes k = 2·ln K, so send k = −1.441. Record the action band and the prescribed action.
 4. Check the band boundaries against the published Jeffreys/Kass–Raftery conventions yourself and state whether the router's bands match them.
-5. Open https://omegacentauri.me/tools/scenario-paper-e-feasibility.html and walk the scenario. Note where its numbers match the JSON and where it defers to the paper.
+5. Open https://omegacentauri.me/tools/scenario-paper-e-feasibility.html and walk the scenario. Note where its numbers match your run and where it defers to the paper.
 6. Close with: the two numbers you reproduced, the one you routed on, and anything you could not source to a shipped file.</pre>
         <button class="copy-btn" onclick="copyPrompt('body-paper-in-your-hands',this)">Copy prompt</button>
       </div>
-      <div class="card-verify">Verify: shipped JSON recompute; −0.474 MIR / −0.501 total two-number rule
+      <div class="card-verify">Verify: shipped script rerun; −0.628 MIR / −0.721 total two-number rule
       <a class="deeplink" href="/tools/scenario-paper-e-feasibility.html">Open tool page &#8599;</a></div>
     </article>
     <article class="card" id="fastfail-eligibility-gate">
@@ -382,7 +382,7 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
 1. Read both abstracts at the primaries. State each result in one sentence with its method and its blind spot.
 2. Call run_chain with chain_id imbh-evidence-window on mcp.omegacentauri.me. Report the allowed window, which constraint lanes are active, whether tension_detected fired, and the gate rules that fired.
 3. Call constraint_stacker directly and identify which single published measurement sets the floor and which sets the ceiling (the artifact names its sources). For each, state what would have to be wrong for that bound to move.
-4. Feed the framework's own evidence total to bayes_factor_router (Paper E quotes ln K = −0.474 for the mid-infrared channel and −0.501 for the framework total; the router takes k = 2·ln K). Report the action band each lands in and what the pre-registered routing prescribes.
+4. Feed the framework's own evidence total to bayes_factor_router (Paper E quotes ln K = −0.628 for the mid-infrared channel and −0.721 for the framework total; the router takes k = 2·ln K). Report the action band each lands in and what the pre-registered routing prescribes.
 5. Call gwtc_remnant_classifier on a synthetic merger remnant in the contested 6,000–8,200 M☉ gap; state whether any GWTC event to date constrains this cluster.
 6. Read https://omegacentauri.me/omega-centauri-mass-tension.html (Paper H). Quote its pre-registered verdict verbatim (the data cannot yet decide) and its stated reasons per data type. Check its headline numbers against the shipped fit JSONs in /papers/figs/ where they exist.
 7. Deliver a referee's summary: the two results, why both survive, the three observations Paper H says would decide it, and in which order. Flag anything the site claimed that you could not source to a primary or a shipped computation.</pre>

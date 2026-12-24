@@ -1,5 +1,5 @@
 """
-Paper F, WU OCS-R7-CALC-F-1: the three confirmed referee majors, computed.
+Paper F, WU OCS-R7-CALC-F-1: three corrections, computed.
 
 Nothing here changes any v0.3 number.  The posterior of record remains
 fF_posterior_v3.py (seed 42); this script imports it as a library, rebuilds
