@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A black hole put to use, in 3D</title>
+<meta name="description" content="What physics would allow an advanced civilisation to do with the possible black hole in Omega Centauri, with each stage marked as measured, calculated or imagined.">
+<link rel="canonical" href="https://omegacentauri.me/engineered-black-hole.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Omega Centauri Society">
+<meta property="og:title" content="A black hole put to use, in 3D">
+<meta property="og:description" content="What physics would allow an advanced civilisation to do with the possible black hole in Omega Centauri, with each stage marked as measured, calculated or imagined.">
+<meta property="og:url" content="https://omegacentauri.me/engineered-black-hole.html">
+<meta property="og:image" content="https://omegacentauri.me/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A black hole put to use, in 3D">
+<meta name="twitter:description" content="What physics would allow an advanced civilisation to do with the possible black hole in Omega Centauri, with each stage marked as measured, calculated or imagined.">
+<meta name="twitter:image" content="https://omegacentauri.me/og-image.png">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#05060b; --ink:#f1f3f6; --dim:#aeb4be; --line:#343842;
+  --panel:#0c0e13; --hole:#f4b65a; --spread:#9db0ff; --leave:#ff8672; --held:#86dfcd; --pulsar:#e0bcff;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas.drag{cursor:grabbing}
+button,input{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--line);border-radius:3px;padding:.5rem .9rem;min-height:42px;cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{background:rgba(241,243,246,.09);border-color:rgba(241,243,246,.4)}
+button.go{background:var(--ink);color:#14141b;border-color:var(--ink);font-weight:600}
+button.go:hover{background:#fff}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+a{color:inherit;text-decoration-color:var(--dim);text-underline-offset:.15em}a:hover{text-decoration-color:var(--ink)}
+cite{font-style:normal}
+h1,h2,h3,p{margin:0}
+
+#top{position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:calc(1rem + env(safe-area-inset-top)) 1.4rem 0;pointer-events:none;z-index:4}
+#top>*{pointer-events:auto}
+#top h1{font:600 0.86rem/1.3 var(--sans);text-shadow:0 1px 8px #000}
+#top nav{display:flex;gap:.5rem}
+#top button{background:var(--panel);font-size:.9rem}
+
+.panel,dialog{scrollbar-width:thin;scrollbar-color:rgba(241,243,246,.3) transparent}
+.panel{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:3px;z-index:3}
+#tour{left:1.4rem;bottom:1.4rem;width:min(410px,calc(100vw - 2.8rem));padding:1.35rem 1.45rem 1.15rem}
+#tour h2{font:600 1.43rem/1.25 var(--sans);text-wrap:balance;margin-bottom:.65rem}
+#tour p+p{margin-top:.6rem}
+.key{display:flex;gap:1.1rem;font-size:.875rem;color:var(--dim)}.key span{display:flex;align-items:center;gap:.45rem}.key i{width:16px;height:3px}.key .held{background:var(--held)}.key .leave{background:var(--leave)}.key .near{background:var(--spread)}.key .stars{background:var(--ink)}.key .gas{background:#ffb84d}
+#steps{display:flex;align-items:center;gap:.5rem;margin-top:1.15rem}
+#count{flex:1;min-width:0;height:42px;padding:0 .5rem;background:var(--panel);border:1px solid transparent;border-radius:3px;font:inherit;font-size:.875rem;color:var(--dim);text-align:center;text-align-last:center;text-overflow:ellipsis;cursor:pointer}#count:hover{border-color:var(--line);color:var(--ink)}#count option{color:var(--ink);background:var(--panel)}
+
+#lab{right:1.4rem;top:5rem;width:336px;max-height:calc(100vh - 6.4rem);overflow:auto;padding:1.15rem 1.25rem}
+#lab h2{font:600 1.11rem/1.25 var(--sans);margin-bottom:.8rem}
+fieldset{border:0;padding:0;margin:0 0 1rem}
+legend,.lbl{font-size:.875rem;color:var(--dim);padding:0;margin-bottom:.35rem;display:block}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.seg label{position:relative;text-align:center;font-size:.9rem;padding:.55rem .2rem;cursor:pointer}
+.seg label+label{border-left:1px solid var(--line)}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg label:has(:checked){background:var(--ink);color:#14141b;font-weight:600}
+.seg label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:-2px}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px;margin:0;cursor:pointer}
+.row{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline}
+.row output{font-variant-numeric:tabular-nums}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-bottom:1rem}
+.btns button{font-size:.875rem;padding:.4rem .5rem}
+table{width:100%;border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums}
+th{font-weight:400;color:var(--dim);text-align:right;padding:.2rem 0;vertical-align:bottom;line-height:1.25}
+td{text-align:right;padding:.24rem 0;border-top:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+#verdict{font-size:.9rem;margin:.75rem 0 1rem}
+.checks label{display:flex;align-items:center;gap:.55rem;min-height:34px;font-size:.9rem;cursor:pointer}
+.checks input{width:17px;height:17px;accent-color:var(--ink)}
+.note{font-size:.8125rem;color:var(--dim);line-height:1.45}
+
+#read{position:fixed;right:1.4rem;bottom:1.4rem;text-align:right;font-size:.875rem;color:var(--ink);z-index:2;pointer-events:none;text-shadow:0 0 6px #000,0 0 3px #000;font-variant-numeric:tabular-nums}
+#bar{height:7px;border:1px solid var(--ink);border-top:0;margin:.15rem 0 0 auto}
+
+#clock{font-size:1rem}#clock span{color:var(--dim);margin-right:.5rem;font-size:.875rem}#clock b{font-weight:600}#pace{color:var(--dim)}#scale{margin-top:.35rem}
+.chart{margin:.7rem 0;font-size:.8125rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.chart>div{display:grid;grid-template-columns:1rem 1fr 2rem;gap:.5rem;align-items:center;padding:.1rem 0}
+.chart.wide>div{grid-template-columns:6.9rem 1fr 6.4rem}
+.chart span:last-child{text-align:right}
+.chart u{position:relative;height:9px;background:#1b1f28;text-decoration:none}
+.chart b{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.chart.wide b{background:#69717f}.rise>div{grid-template-columns:9rem 1fr 3.6rem!important}.chart.wide s{background:var(--ink)}.chart .axis u{background:none;height:1rem}.chart .axis small{font-size:inherit;position:absolute;transform:translateX(-50%);color:var(--dim)}.chart .axis span{color:var(--dim)}
+.chart s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--leave)}
+#tour .chart p{color:var(--dim);margin-top:.3rem}
+#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.tag{position:absolute;left:0;top:0;white-space:nowrap;font-size:.8125rem;line-height:1.2;text-shadow:0 0 4px #000,0 0 8px #000,0 0 2px #000;will-change:transform}
+.tag span{position:absolute;left:12px;top:-8px}
+.tag em{font-style:normal}
+#tags:not(.speeds) em{display:none}
+.tag.group span{color:var(--ink)}
+.tag.group i{position:absolute;width:26px;height:26px;margin:-13px;border:1.5px solid var(--ink);border-radius:50%}
+.tag.group span{left:20px}.tag.low span,.tag.high span{left:0;top:20px;transform:translateX(-50%)}.tag.high span{top:-36px}
+
+dialog{width:min(660px,calc(100vw - 2rem));max-height:calc(100dvh - 3rem);background:#0e0f18;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:1.6rem 1.7rem}
+dialog::backdrop{background:rgba(3,4,8,.72)}
+dialog h2:focus{outline:none}
+dialog h2{font:600 1.27rem/1.25 var(--sans);margin-bottom:.8rem}
+dialog h3{font-size:1rem;font-weight:600;margin:1.25rem 0 .35rem}
+dialog p,dialog li{font-size:.94rem}
+dialog ul{margin:.3rem 0 0;padding-left:1.15rem}
+dialog li{margin:.35rem 0}
+.refs{list-style:none;padding:0!important}.refs li{padding-left:1.2rem;text-indent:-1.2rem}.refs a{overflow-wrap:anywhere}
+dialog form{margin-top:1.3rem;text-align:right}
+#msg{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:9;transition:opacity .7s;text-align:center;padding:2rem}
+#msg p{font:600 1.07rem/1.4 var(--sans);max-width:34ch}
+#msg.off{opacity:0;pointer-events:none}
+
+@media (min-width:761px){.exploring #read{right:auto;left:1.4rem;text-align:left}.exploring #bar{margin-left:0}.exploring #compass{flex-direction:row-reverse;justify-content:flex-end}}
+@media (max-width:760px){
+  #top{padding-inline:1rem}
+  #top h1{font-size:.95rem;max-width:9.5rem}
+  #tour{left:0;right:0;bottom:0;width:auto;border-radius:0;border-width:1px 0 0;padding:1.05rem 1.15rem calc(.8rem + env(safe-area-inset-bottom));max-height:62dvh;overflow:auto}
+  #tour h2{font-size:1.4rem;margin-bottom:.4rem}
+  #tour p{font-size:.9rem;line-height:1.42}
+  #steps{margin-top:.8rem}
+  #lab{left:0;right:0;top:auto;bottom:0;width:auto;max-height:50dvh;border-radius:0;border-width:1px 0 0;padding-bottom:calc(1rem + env(safe-area-inset-bottom))}
+  #read{right:1rem;bottom:auto;top:calc(4.6rem + env(safe-area-inset-top));font-size:.8125rem}
+}
+@media (max-height:560px) and (min-width:761px){#tour{padding:.9rem 1.1rem;max-height:calc(100vh - 5.5rem);overflow:auto;bottom:.8rem}#tour h2{font-size:1.3rem}}
+
+.plot{display:block;width:100%;height:auto;margin:.75rem 0 .2rem;overflow:visible}
+.plot text{font:11.5px var(--sans);fill:var(--dim)}.plot .ax{stroke:var(--line)}.plot .fit{fill:none;stroke:#7d8594;stroke-width:2}.plot .band{fill:#1c2a30}.plot .dot{fill:var(--hole)}.plot .in{fill:var(--held)}.plot .now{stroke:var(--ink);stroke-width:1.4}
+.st{display:flex;align-items:center;gap:.5rem;font-size:.8125rem;margin:0 0 .35rem;color:var(--dim)}.st span{margin-left:auto;text-align:right}.st i,.kinds i{width:10px;height:10px;border-radius:50%;background:var(--spread);flex:none}.st.m i,.kinds .m{background:var(--held)}.st.i i,.kinds .i{background:var(--hole)}
+.kinds{list-style:none;margin:.6rem 0 0;padding:0;font-size:.875rem;color:var(--dim)}.kinds li{display:flex;align-items:center;gap:.55rem;padding:.1rem 0}
+#hold{pointer-events:auto;font-size:.8125rem;min-height:34px;padding:.2rem .7rem;background:var(--panel);margin-bottom:.45rem}
+.tag i{position:absolute;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--ink)}
+.tag.plain i{display:none}.tag.plain span{left:0;top:0;transform:translateX(-50%)}.tag.plain.up span{top:-24px}.tag.flip span{left:auto;right:12px}
+.tag.hole i{width:12px;height:12px;margin:-6px;background:none;border:1.5px solid var(--hole)}.tag.hole span{color:var(--hole)}
+#found{font-size:.9rem;margin:.6rem 0 .9rem}
+@media (max-width:760px){.plot{margin:.5rem 0 .1rem}.plot text{font-size:12.5px}#read{left:1rem;right:1rem;top:calc(4.3rem + env(safe-area-inset-top));display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:.7rem;text-align:left}
+  #hold{grid-row:1/3;margin:0}#pace{grid-area:1/2}#note{grid-area:2/2;color:var(--dim)}#scale{grid-area:1/3;text-align:right}#bar{grid-area:2/3;align-self:start}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Three-dimensional view of a black hole and the machines that might surround it. Drag to turn, scroll or pinch to zoom."></canvas>
+<div id="tags" aria-hidden="true"></div>
+<header id="top">
+  <h1>A black hole put to use</h1>
+  <nav><button id="mode" type="button">Explore</button><button id="about" type="button">Sources</button></nav>
+</header>
+<section id="tour" class="panel" aria-label="Guided tour">
+  <div id="say" aria-live="polite"></div>
+  <div id="steps"><button id="back" type="button">Back</button><select id="count" aria-label="Choose a stage"></select><button id="next" type="button" class="go">Next</button></div>
+</section>
+<section id="lab" class="panel" aria-label="Explore controls" hidden>
+  <h2>Explore</h2>
+  <p class="note" style="margin-bottom:.7rem">Place a swarm around the black hole and see what physics says about it.</p>
+  <div><div class="row"><label class="lbl" for="mass">Mass of the black hole</label><output id="massout" for="mass"></output></div><input id="mass" type="range" min="8200" max="45000" step="100"></div>
+  <div><div class="row"><label class="lbl" for="spin">Spin, as a share of the maximum</label><output id="spinout" for="spin"></output></div><input id="spin" type="range" min="0" max=".998" step=".002"></div>
+  <div><div class="row"><label class="lbl" for="far">Distance of the swarm</label><output id="farout" for="far"></output></div><input id="far" type="range" min="-1.7" max="3.6" step=".01"></div>
+  <div><div class="row"><label class="lbl" for="heat">Heat given off</label><output id="heatout" for="heat"></output></div><input id="heat" type="range" min="-3" max="3" step=".05"></div>
+  <p id="found" aria-live="polite"></p>
+  <div class="btns"><button id="seehole" type="button">See the black hole</button><button id="seeswarm" type="button">See the swarm</button></div>
+  <div class="checks">
+    <label><input id="showgas" type="checkbox" checked>Glowing gas</label>
+    <label><input id="showswarm" type="checkbox" checked>Swarm</label>
+    <label><input id="showtags" type="checkbox" checked>Labels</label>
+  </div>
+</section>
+<div id="read"><button id="hold" type="button">Pause</button><div id="note"></div><div id="pace"></div><div id="scale"></div><div id="bar"></div></div>
+
+<dialog id="info" aria-labelledby="infoh">
+  <h2 id="infoh" tabindex="-1" autofocus>Sources and method</h2>
+  <p>Made by Tim Swanson for <a href="https://omegacentauri.me/" target="_blank" rel="noopener">The Omega Centauri Society</a> and Post Oak Labs (<a href="https://orcid.org/0009-0003-6176-5840" target="_blank" rel="noopener">ORCID 0009-0003-6176-5840</a>).</p>
+  <p style="margin-top:.6rem">More 3D pages: <a href="https://omegacentauri.me/heart-of-omega-cen.html" target="_blank" rel="noopener">The heart of Omega Centauri</a>, <a href="https://omegacentauri.me/v209-eclipsing-pair.html" target="_blank" rel="noopener">The eclipsing stars</a> and <a href="https://omegacentauri.me/trail-of-lost-stars.html" target="_blank" rel="noopener">The trail of lost stars</a>.</p>
+  <h3>Status</h3>
+  <ul>
+    <li>No sign of any engineering has been found in Omega Centauri or anywhere else beyond the Solar System.</li>
+    <li>The distances, survival times and the score in stage {{What silence can tell us}} come from <a href="https://omegacentauri.me/engineered-imbh-systems.html" target="_blank" rel="noopener">a paper by the maker of this page</a>. It is speculative and has not been refereed.</li>
+  </ul>
+  <h3>The history</h3>
+  <ul>
+    <li>Part 2 follows ideas first published between 1960 and 1998. They come from the reference lists of studies by the maker of this page.</li>
+    <li>The scene in stage {{A city run on rubbish}} follows a passage in Misner, Thorne &amp; Wheeler 1973, which was read in excerpts. The city in the book throws out a million tons a day.</li>
+    <li>These works are about black holes and civilisations in general. The numbers for 20,000 Suns were worked out for this page.</li>
+  </ul>
+  <h3>Placing the machines</h3>
+  <ul>
+    <li>The layers in stage {{A place for every job}} follow a draft paper by the maker of this page. It is speculative and has not been refereed. The studies cited in parts 4 and 5 are about computing, clocks, light and gravity in general.</li>
+    <li>Clock rates, message energies and the cost of changing orbit are for 99.8% of the highest spin unless the text says otherwise. The spin of a black hole in Omega Centauri has not been measured. Without spin, the slowing at the inner edge is 1.4 times.</li>
+    <li>The 11 times in stage {{Messages change on the way}} is for light that falls straight in. Light met head-on gains more, and light that catches up from behind gains less.</li>
+    <li>In stage {{The price of forgetting}} the warm room is at 300 K.</li>
+    <li>In stage {{Leaving before the gas arrives}} a machine soaks up all the light that hits it and gives off heat in every direction. The energy of an orbit is measured from far away.</li>
+    <li>In stage {{Hanging still on light}} the mirror reflects all the light. Around the Sun, the same sum gives 1.5 grams for each square metre.</li>
+    <li>The life of a tiny black hole counts about 100 kinds of particle, as Dvali &amp; Osmanov 2023 do. The spinning cylinder of Zel'dovich 1971 is described as in Cardoso et al. 2004 and Cromb et al. 2025, and the credit for the word computronium was not traced to its first source.</li>
+  </ul>
+  <h3>Measured</h3>
+  <ul>
+    <li>Seven fast stars at the centre need at least 8,200 Suns (Häberle et al. 2024). A study of other stars and pulsars finds a spread-out dark mass and at most 6,000 Suns in a black hole (Bañares-Hernández et al. 2025). The question is open.</li>
+    <li>No radio or infrared source has been identified with the black hole (Mahida et al. 2026, Chen et al. 2026).</li>
+  </ul>
+  <h3>Calculated</h3>
+  <ul>
+    <li>The black hole is taken as 20,000 Suns at 5,430 parsecs, except in Explore.</li>
+    <li>The picture follows each ray of light backwards through the curved space around a spinning black hole (the Kerr solution). The shadow and the bent light of the stars and gas come from that calculation. Rays far from the black hole use the simple weak bending formula.</li>
+    <li>Shares of mass turned into light are for a thin disc: 5.7% without spin and 32% at 99.8% of the maximum spin. Thorne 1974 gives about 30% once light that falls back in is counted.</li>
+    <li>The 400 km and 500 metre limits are for a straight rod that points at the black hole. The rod is carbon fibre that can bear 10 gigapascals.</li>
+    <li>The 12 minutes in stage {{A solid ring would fall in}} come from a direct calculation for this page. It uses Newton's gravity and a thin ring.</li>
+    <li>The brightest a black hole can shine while feeding steadily is taken as the Eddington limit, 2.5 × 10<sup>35</sup> watts for 20,000 Suns. One Sun every 2,200 years assumes that a tenth of the mass turns into light.</li>
+    <li>The 29% in stage {{The energy in the spin}} is for the highest spin that theory allows. The read-out starts at 99.8% of it, where the share is 27%. The ball is flattened by spin at first and ends up round. Its area does not change. One Sun's lifetime output is taken as 1.2 × 10<sup>44</sup> joules.</li>
+    <li>A million tonnes a day turned fully into energy is about 10<sup>21</sup> watts. People use about 2 × 10<sup>13</sup> watts.</li>
+    <li>The record in stage {{The largest memory}} is the surface area of a black hole without spin, in the units found by Bekenstein and Hawking. The number of atoms in all visible galaxies is usually put at about 10<sup>80</sup>.</li>
+    <li>The slowing of time in stage {{Where clocks run slow}} is for matter in a circular orbit at the inner edge of the disc, at 99.8% of the highest spin. It is 10.8 times.</li>
+    <li>The limit in stage {{A very small drain}} is four times the area that a black hole without spin offers to incoming light, times the heat given off by each square metre of the machines. Lasers could send in more energy, but they would carry very little of the waste heat with them. It follows the method of Opatrný et al. 2017. The black hole is drawn about 40 times too wide.</li>
+    <li>The mirror in stage {{A mirror around the spin}} is at the distance used by Cardoso et al. 2004. Only very slow waves gain energy here, with lengths of about 400,000 km or more. The waves in the picture are sketches.</li>
+    <li>The machine in stage {{Ripples from a heavy machine}} circles a black hole without spin. The ripples have their true spacing, and their height is a sketch. LISA was judged with its published sensitivity curve.</li>
+    <li>The steps of the Barrow scale in stage {{Counting by smallness}} are taken from the table in Vidal 2011. The objects shown are sketches.</li>
+    <li>The copying in stage {{A machine that builds itself}} is worked out square by square. A square is lit when an odd number of its four neighbours were lit one step before.</li>
+    <li>In stage {{Living off the land}} the number of factories doubles each year after the first, as in the NASA study. The moon is a sketch.</li>
+    <li>The spread of probes in stage {{A probe that copies itself}} was calculated for this page. The 900 stars are as closely packed as those near the Sun.</li>
+    <li>The map in stage {{Gaps in the map}} gives each colony a 60% chance of carrying on. Landis worked in three dimensions. The map is flat so that the gaps can be seen.</li>
+    <li>Temperatures assume a complete shell that gives off heat only outwards. A thinner swarm would be hotter.</li>
+    <li>Passing stars: one within 1,000 AU about every 1,000 to 2,000 years. This is for 10,000 to 5,500 stars in each cubic parsec, moving at 30 km/s. Strong focusing by the black hole is included.</li>
+    <li>Outer edge: 4,000 AU is a chosen limit, one tenth of the distance at which the cluster's gravity takes over. In 15% of the simulated histories a small black hole orbits near that edge, and the orbits there then last about 40 million years.</li>
+    <li>The time to grind to dust, about 1,000 years, is a rough estimate based on the method of Lacki 2025.</li>
+    <li>The score compares two explanations. Its natural logarithm is −0.72, which means odds of about 2 to 1 against. It depends on the assumptions fed into it. The study uses the same limit on heat sent into the black hole as light that stage {{The glow it could not hide}} describes.</li>
+  </ul>
+  <h3>Drawn for illustration</h3>
+  <ul>
+    <li>The background stars are invented. The faint glow behind them stands for stars too dim to pick out. The colours of the gas are also invented. Most of its real light would be ultraviolet or X-rays.</li>
+    <li>Collectors and passing stars are drawn far too large. A real swarm would have many more pieces.</li>
+    <li>Collectors are drawn over the bent light of the background without being bent themselves.</li>
+    <li>In stages {{The glow it could not hide}} and {{If nobody looks after it}} the collectors circle more slowly than the stated clock would give.</li>
+    <li>In stage {{When a star is torn apart}} the debris follows Newton's gravity. Debris that returns is simply placed in a disc.</li>
+    <li>The close views in stages {{Power on a rope}}, {{The energy in the spin}}, {{A city run on rubbish}} and {{The largest memory}} leave out the bending of light, so that the surface and the region around it can be seen. The paths of the weight and the shuttles are sketches.</li>
+    <li>The shape of the magnetic field in stage {{A dynamo in space}} is a sketch. Its rate of turning is half that of the black hole, which gives the most power.</li>
+    <li>In parts 4 and 5 the machines close to the black hole are shown by bent light, in one steady colour. The innermost ring is drawn as an even glow, because its pieces move too fast to follow. Many of the others are slowed down so that they can be followed. Light in stage {{Thinking together}} travels in straight lines.</li>
+    <li>The waves in stage {{Messages change on the way}}, the climb in stage {{The price of changing orbit}} and the flashes in stage {{Tiny black holes as computers}} are sketches.</li>
+    <li>The spread in stage {{Why the quiet is a puzzle}} is a sketch of Tipler's 300 million years, and the starting point is invented.</li>
+    <li>The Galaxy is a simple drawing. The Sun and Omega Centauri are in their measured places.</li>
+    <li>The stream in stage {{Taking gas from a star}} is a sketch, and the star is drawn far too large.</li>
+  </ul>
+  <h3>References</h3>
+  <ul class="refs">
+    <li>Abramowicz, M. et al. 2020, Scientific Reports 10, 7054. <a href="https://arxiv.org/abs/1903.10698" target="_blank" rel="noopener">arXiv:1903.10698</a></li>
+    <li>Álvarez-Domínguez, Á. et al. 2024, Phys. Rev. Lett. 133, 041401. <a href="https://doi.org/10.1103/PhysRevLett.133.041401" target="_blank" rel="noopener">doi:10.1103/PhysRevLett.133.041401</a></li>
+    <li>Amato, I. 1991, Science 253, 856. <a href="https://doi.org/10.1126/science.253.5022.856" target="_blank" rel="noopener">doi:10.1126/science.253.5022.856</a></li>
+    <li>Amoroso, S. &amp; Cooper, G. 1971, J. Comput. Syst. Sci. 5, 455. <a href="https://doi.org/10.1016/S0022-0000(71)80009-0" target="_blank" rel="noopener">doi:10.1016/S0022-0000(71)80009-0</a></li>
+    <li>Bañares-Hernández, A. et al. 2025, A&amp;A 693, A104. <a href="https://doi.org/10.1051/0004-6361/202451763" target="_blank" rel="noopener">doi:10.1051/0004-6361/202451763</a></li>
+    <li>Bardeen, J. M. 1970, Nature 226, 64. <a href="https://doi.org/10.1038/226064a0" target="_blank" rel="noopener">doi:10.1038/226064a0</a></li>
+    <li>Bardeen, J. M., Press, W. H. &amp; Teukolsky, S. A. 1972, ApJ 178, 347. <a href="https://doi.org/10.1086/151796" target="_blank" rel="noopener">doi:10.1086/151796</a></li>
+    <li>Barrow, J. D. 1998, Impossibility, Oxford University Press.</li>
+    <li>Bekenstein, J. D. 1973, Phys. Rev. D 7, 2333. <a href="https://doi.org/10.1103/PhysRevD.7.2333" target="_blank" rel="noopener">doi:10.1103/PhysRevD.7.2333</a></li>
+    <li>Bennett, C. H. 1973, IBM J. Res. Dev. 17, 525. <a href="https://doi.org/10.1147/rd.176.0525" target="_blank" rel="noopener">doi:10.1147/rd.176.0525</a></li>
+    <li>Bennett, C. H., Hanson, R. &amp; Riedel, C. J. 2019, Foundations of Physics 49, 820. <a href="https://doi.org/10.1007/s10701-019-00289-5" target="_blank" rel="noopener">doi:10.1007/s10701-019-00289-5</a></li>
+    <li>Bérut, A. et al. 2012, Nature 483, 187. <a href="https://doi.org/10.1038/nature10872" target="_blank" rel="noopener">doi:10.1038/nature10872</a></li>
+    <li>Blandford, R. D. &amp; Znajek, R. L. 1977, MNRAS 179, 433. <a href="https://doi.org/10.1093/mnras/179.3.433" target="_blank" rel="noopener">doi:10.1093/mnras/179.3.433</a></li>
+    <li>Borgue, O. &amp; Hein, A. M. 2021, Acta Astronautica 187, 546. <a href="https://doi.org/10.1016/j.actaastro.2021.03.004" target="_blank" rel="noopener">doi:10.1016/j.actaastro.2021.03.004</a></li>
+    <li>Bostrom, N. 2012, Minds and Machines 22, 71. <a href="https://doi.org/10.1007/s11023-012-9281-3" target="_blank" rel="noopener">doi:10.1007/s11023-012-9281-3</a></li>
+    <li>Bradbury, R. J. 1999, Matrioshka Brains, unpublished manuscript. <a href="https://gwern.net/doc/ai/1999-bradbury-matrioshkabrains.pdf" target="_blank" rel="noopener">gwern.net</a></li>
+    <li>Cardoso, V. et al. 2004, Phys. Rev. D 70, 044039. <a href="https://arxiv.org/abs/hep-th/0404096" target="_blank" rel="noopener">arXiv:hep-th/0404096</a></li>
+    <li>Carroll-Nellenback, J. et al. 2019, AJ 158, 117. <a href="https://doi.org/10.3847/1538-3881/ab31a3" target="_blank" rel="noopener">doi:10.3847/1538-3881/ab31a3</a></li>
+    <li>Chen, S. et al. 2026, ApJ 1001, 127. <a href="https://doi.org/10.3847/1538-4357/ae5242" target="_blank" rel="noopener">doi:10.3847/1538-4357/ae5242</a></li>
+    <li>Chou, C. W. et al. 2010, Science 329, 1630. <a href="https://doi.org/10.1126/science.1192720" target="_blank" rel="noopener">doi:10.1126/science.1192720</a></li>
+    <li>Christodoulou, D. 1970, Phys. Rev. Lett. 25, 1596. <a href="https://doi.org/10.1103/PhysRevLett.25.1596" target="_blank" rel="noopener">doi:10.1103/PhysRevLett.25.1596</a></li>
+    <li>Christodoulou, D. &amp; Ruffini, R. 1971, Phys. Rev. D 4, 3552. <a href="https://doi.org/10.1103/PhysRevD.4.3552" target="_blank" rel="noopener">doi:10.1103/PhysRevD.4.3552</a></li>
+    <li>Ćirković, M. M. &amp; Bradbury, R. J. 2006, New Astronomy 11, 628. <a href="https://doi.org/10.1016/j.newast.2006.04.003" target="_blank" rel="noopener">doi:10.1016/j.newast.2006.04.003</a></li>
+    <li>Colpi, M. et al. 2024, LISA Definition Study Report. <a href="https://arxiv.org/abs/2402.07571" target="_blank" rel="noopener">arXiv:2402.07571</a></li>
+    <li>Criswell, D. R. 1985, in Interstellar Migration and the Human Experience, University of California Press, p. 50.</li>
+    <li>Cromb, M. et al. 2025, Creation of a black hole bomb instability in an electromagnetic system. <a href="https://arxiv.org/abs/2503.24034" target="_blank" rel="noopener">arXiv:2503.24034</a></li>
+    <li>Damour, T. 1978, Phys. Rev. D 18, 3598. <a href="https://doi.org/10.1103/PhysRevD.18.3598" target="_blank" rel="noopener">doi:10.1103/PhysRevD.18.3598</a></li>
+    <li>Dvali, G. &amp; Osmanov, Z. N. 2023, International Journal of Astrobiology 22, 617. <a href="https://doi.org/10.1017/S1473550423000186" target="_blank" rel="noopener">doi:10.1017/S1473550423000186</a></li>
+    <li>Dyson, F. J. 1960, Science 131, 1667. <a href="https://doi.org/10.1126/science.131.3414.1667" target="_blank" rel="noopener">doi:10.1126/science.131.3414.1667</a></li>
+    <li>Dyson, F. J. 1979, Rev. Mod. Phys. 51, 447. <a href="https://doi.org/10.1103/RevModPhys.51.447" target="_blank" rel="noopener">doi:10.1103/RevModPhys.51.447</a></li>
+    <li>Event Horizon Telescope Collaboration 2019, ApJL 875, L1. <a href="https://doi.org/10.3847/2041-8213/ab0ec7" target="_blank" rel="noopener">doi:10.3847/2041-8213/ab0ec7</a></li>
+    <li>Forward, R. L. 1991, Journal of Spacecraft and Rockets 28, 606. <a href="https://doi.org/10.2514/3.26287" target="_blank" rel="noopener">doi:10.2514/3.26287</a></li>
+    <li>Fredkin, E. &amp; Toffoli, T. 1982, Int. J. Theor. Phys. 21, 219. <a href="https://doi.org/10.1007/BF01857727" target="_blank" rel="noopener">doi:10.1007/BF01857727</a></li>
+    <li>Freitas, R. A. 1980, JBIS 33, 251. <a href="https://www.rfreitas.com/Astro/ReproJBISJuly1980.htm" target="_blank" rel="noopener">rfreitas.com</a></li>
+    <li>Freitas, R. A. &amp; Gilbreath, W. P. (editors) 1982, Advanced Automation for Space Missions, NASA CP-2255. <a href="https://ntrs.nasa.gov/citations/19830007077" target="_blank" rel="noopener">ntrs.nasa.gov</a></li>
+    <li>Freitas, R. A. &amp; Merkle, R. C. 2004, Kinematic Self-Replicating Machines, Landes Bioscience, sections 2.1.3 and 2.2.1. <a href="http://www.molecularassembler.com/KSRM/2.2.1.htm" target="_blank" rel="noopener">molecularassembler.com</a></li>
+    <li>Garrett, M. 2026, Slysh haloes, preprint. <a href="https://arxiv.org/abs/2608.31153" target="_blank" rel="noopener">arXiv:2608.31153</a></li>
+    <li>González Prieto, E. et al. 2025, ApJL 990, L69. <a href="https://doi.org/10.3847/2041-8213/adfd4a" target="_blank" rel="noopener">doi:10.3847/2041-8213/adfd4a</a></li>
+    <li>Gray, R. H. 2015, Astrobiology 15, 195. <a href="https://arxiv.org/abs/1605.09187" target="_blank" rel="noopener">arXiv:1605.09187</a></li>
+    <li>Häberle, M. et al. 2024, Nature 631, 285. <a href="https://doi.org/10.1038/s41586-024-07511-z" target="_blank" rel="noopener">doi:10.1038/s41586-024-07511-z</a></li>
+    <li>Hart, M. H. 1975, Q. J. R. Astron. Soc. 16, 128. <a href="https://ui.adsabs.harvard.edu/abs/1975QJRAS..16..128H" target="_blank" rel="noopener">ui.adsabs.harvard.edu</a></li>
+    <li>Hawking, S. W. 1971, Phys. Rev. Lett. 26, 1344. <a href="https://doi.org/10.1103/PhysRevLett.26.1344" target="_blank" rel="noopener">doi:10.1103/PhysRevLett.26.1344</a></li>
+    <li>Hawking, S. W. 1974, Nature 248, 30. <a href="https://doi.org/10.1038/248030a0" target="_blank" rel="noopener">doi:10.1038/248030a0</a></li>
+    <li>Hoang, T. et al. 2017, ApJ 837, 5. <a href="https://doi.org/10.3847/1538-4357/aa5da6" target="_blank" rel="noopener">doi:10.3847/1538-4357/aa5da6</a></li>
+    <li>Hoffman, J. A. et al. 2022, Science Advances 8, eabp8636. <a href="https://doi.org/10.1126/sciadv.abp8636" target="_blank" rel="noopener">doi:10.1126/sciadv.abp8636</a></li>
+    <li>Hsiao, T. Y.-Y. et al. 2021, A Dyson sphere around a black hole. <a href="https://arxiv.org/abs/2106.15181" target="_blank" rel="noopener">arXiv:2106.15181</a></li>
+    <li>Hughes, S. A. &amp; Blandford, R. D. 2003, ApJL 585, L101. <a href="https://doi.org/10.1086/375495" target="_blank" rel="noopener">doi:10.1086/375495</a></li>
+    <li>Inoue, M. &amp; Yokoo, H. 2011, JBIS 64, 58. <a href="https://arxiv.org/abs/1112.5519" target="_blank" rel="noopener">arXiv:1112.5519</a></li>
+    <li>Johnson, C. I. &amp; Pilachowski, C. A. 2010, ApJ 722, 1373. <a href="https://doi.org/10.1088/0004-637X/722/2/1373" target="_blank" rel="noopener">doi:10.1088/0004-637X/722/2/1373</a></li>
+    <li>Jones, E. M. 1985, Los Alamos report LA-10311-MS. <a href="https://www.osti.gov/servlets/purl/5746675" target="_blank" rel="noopener">osti.gov</a></li>
+    <li>Kardashev, N. S. 1964, Soviet Astronomy 8, 217. <a href="https://ui.adsabs.harvard.edu/abs/1964SvA.....8..217K/abstract" target="_blank" rel="noopener">ui.adsabs.harvard.edu</a></li>
+    <li>Krauss, L. M. &amp; Starkman, G. D. 2000, ApJ 531, 22. <a href="https://doi.org/10.1086/308434" target="_blank" rel="noopener">doi:10.1086/308434</a></li>
+    <li>Lacki, B. C. 2025, ApJ 985, 191. <a href="https://doi.org/10.3847/1538-4357/adccc5" target="_blank" rel="noopener">doi:10.3847/1538-4357/adccc5</a></li>
+    <li>Landauer, R. 1961, IBM J. Res. Dev. 5, 183. <a href="https://doi.org/10.1147/rd.53.0183" target="_blank" rel="noopener">doi:10.1147/rd.53.0183</a></li>
+    <li>Landis, G. A. 1998, JBIS 51, 163. The link is to the summary of the 1993 conference version. <a href="https://ntrs.nasa.gov/citations/19940022867" target="_blank" rel="noopener">ntrs.nasa.gov</a></li>
+    <li>Lloyd, S. 2000, Nature 406, 1047. <a href="https://doi.org/10.1038/35023282" target="_blank" rel="noopener">doi:10.1038/35023282</a></li>
+    <li>Lubin, P. 2016, JBIS 69, 40. <a href="https://arxiv.org/abs/1604.01356" target="_blank" rel="noopener">arXiv:1604.01356</a></li>
+    <li>Mahida, A. D. et al. 2026, ApJ 996, 122. <a href="https://doi.org/10.3847/1538-4357/ae2ad4" target="_blank" rel="noopener">doi:10.3847/1538-4357/ae2ad4</a></li>
+    <li>Margolus, N. 1984, Physica D 10, 81. <a href="https://doi.org/10.1016/0167-2789(84)90252-5" target="_blank" rel="noopener">doi:10.1016/0167-2789(84)90252-5</a></li>
+    <li>McInnes, C. R. 2025, MNRAS 537, 1249. <a href="https://doi.org/10.1093/mnras/staf028" target="_blank" rel="noopener">doi:10.1093/mnras/staf028</a></li>
+    <li>McInnes, C. R. 2026, MNRAS 546, stag100. <a href="https://doi.org/10.1093/mnras/stag100" target="_blank" rel="noopener">doi:10.1093/mnras/stag100</a></li>
+    <li>Misner, C. W., Thorne, K. S. &amp; Wheeler, J. A. 1973, Gravitation, W. H. Freeman.</li>
+    <li>Narayan, R. et al. 2022, MNRAS 511, 3795. <a href="https://doi.org/10.1093/mnras/stac285" target="_blank" rel="noopener">doi:10.1093/mnras/stac285</a></li>
+    <li>Opatrný, T., Richterek, L. &amp; Bakala, P. 2017, Am. J. Phys. 85, 14. <a href="https://doi.org/10.1119/1.4966905" target="_blank" rel="noopener">doi:10.1119/1.4966905</a></li>
+    <li>Page, D. N. 1976, Phys. Rev. D 13, 198. <a href="https://doi.org/10.1103/PhysRevD.13.198" target="_blank" rel="noopener">doi:10.1103/PhysRevD.13.198</a></li>
+    <li>Page, D. N. 2025, Phys. Rev. Lett. 135, 261402. <a href="https://arxiv.org/abs/2505.16202" target="_blank" rel="noopener">arXiv:2505.16202</a></li>
+    <li>Penrose, R. 1969, Rivista del Nuovo Cimento 1, 252. The link is to the 2002 reprint. <a href="https://doi.org/10.1023/A:1016578408204" target="_blank" rel="noopener">doi:10.1023/A:1016578408204</a></li>
+    <li>Penrose, R. &amp; Floyd, R. M. 1971, Nature Physical Science 229, 177. <a href="https://doi.org/10.1038/physci229177a0" target="_blank" rel="noopener">doi:10.1038/physci229177a0</a></li>
+    <li>Pound, R. V. &amp; Rebka, G. A. 1960, Phys. Rev. Lett. 4, 337. <a href="https://doi.org/10.1103/PhysRevLett.4.337" target="_blank" rel="noopener">doi:10.1103/PhysRevLett.4.337</a></li>
+    <li>Press, W. H. &amp; Teukolsky, S. A. 1972, Nature 238, 211. <a href="https://doi.org/10.1038/238211a0" target="_blank" rel="noopener">doi:10.1038/238211a0</a></li>
+    <li>Rees, M. J. 1988, Nature 333, 523. <a href="https://doi.org/10.1038/333523a0" target="_blank" rel="noopener">doi:10.1038/333523a0</a></li>
+    <li>Reiss, C. &amp; Feng, J. C. 2026, Acta Astronautica 246, 114. <a href="https://doi.org/10.1016/j.actaastro.2026.04.003" target="_blank" rel="noopener">doi:10.1016/j.actaastro.2026.04.003</a></li>
+    <li>Ren, T., Garrett, M. A. &amp; Siemion, A. P. V. 2025, MNRAS 538, L56. <a href="https://arxiv.org/abs/2501.05152" target="_blank" rel="noopener">arXiv:2501.05152</a></li>
+    <li>Sandberg, A. 1999, Journal of Transhumanism 5. The link is to an online copy. <a href="https://simulation-argument.com/pdf/anders-sandberg-jupiter-brains.pdf" target="_blank" rel="noopener">simulation-argument.com</a></li>
+    <li>Sandberg, A., Armstrong, S. &amp; Ćirković, M. M. 2016, JBIS 69, 406. <a href="https://arxiv.org/abs/1705.03394" target="_blank" rel="noopener">arXiv:1705.03394</a></li>
+    <li>Schnittman, J. D. 2019, Life on Miller's Planet, preprint. <a href="https://arxiv.org/abs/1910.00940" target="_blank" rel="noopener">arXiv:1910.00940</a></li>
+    <li>Scoggins, M. T. &amp; Kipping, D. 2023, MNRAS 523, 3251. <a href="https://doi.org/10.1093/mnras/stad1617" target="_blank" rel="noopener">doi:10.1093/mnras/stad1617</a></li>
+    <li>Shakura, N. I. &amp; Sunyaev, R. A. 1973, A&amp;A 24, 337. <a href="https://ui.adsabs.harvard.edu/abs/1973A%26A....24..337S/abstract" target="_blank" rel="noopener">ui.adsabs.harvard.edu</a></li>
+    <li>Slysh, V. I. 1985, in The Search for Extraterrestrial Life: Recent Developments, IAU Symposium 112, 315. <a href="https://doi.org/10.1007/978-94-009-5462-5_40" target="_blank" rel="noopener">doi:10.1007/978-94-009-5462-5_40</a></li>
+    <li>Smart, J. M. 2012, Acta Astronautica 78, 55. <a href="https://doi.org/10.1016/j.actaastro.2011.11.006" target="_blank" rel="noopener">doi:10.1016/j.actaastro.2011.11.006</a></li>
+    <li>Suazo, M. et al. 2024, MNRAS 531, 695. <a href="https://doi.org/10.1093/mnras/stae1186" target="_blank" rel="noopener">doi:10.1093/mnras/stae1186</a></li>
+    <li>Tchekhovskoy, A., Narayan, R. &amp; McKinney, J. C. 2011, MNRAS 418, L79. <a href="https://doi.org/10.1111/j.1745-3933.2011.01147.x" target="_blank" rel="noopener">doi:10.1111/j.1745-3933.2011.01147.x</a></li>
+    <li>Thorne, K. S. 1974, ApJ 191, 507. <a href="https://doi.org/10.1086/152991" target="_blank" rel="noopener">doi:10.1086/152991</a></li>
+    <li>Thorne, K. S., Price, R. H. &amp; Macdonald, D. A. 1986, Black Holes: The Membrane Paradigm, Yale University Press.</li>
+    <li>Thorne, K. S. 1994, Black Holes and Time Warps, W. W. Norton.</li>
+    <li>Tipler, F. J. 1980, Q. J. R. Astron. Soc. 21, 267. <a href="https://ui.adsabs.harvard.edu/abs/1980QJRAS..21..267T" target="_blank" rel="noopener">ui.adsabs.harvard.edu</a></li>
+    <li>Vidal, C. 2011, Black Holes: Attractors for Intelligence?. <a href="https://arxiv.org/abs/1104.4362" target="_blank" rel="noopener">arXiv:1104.4362</a></li>
+    <li>von Neumann, J. 1966, Theory of Self-Reproducing Automata, edited and completed by A. W. Burks, University of Illinois Press. <a href="https://archive.org/details/theoryofselfrepr00vonn_0" target="_blank" rel="noopener">archive.org</a></li>
+    <li>Wright, J. T. et al. 2014, ApJ 792, 27. <a href="https://doi.org/10.1088/0004-637X/792/1/27" target="_blank" rel="noopener">doi:10.1088/0004-637X/792/1/27</a></li>
+    <li>Wright, J. T. 2020, Serbian Astronomical Journal 200, 1. <a href="https://doi.org/10.2298/SAJ2000001W" target="_blank" rel="noopener">doi:10.2298/SAJ2000001W</a></li>
+    <li>Wright, J. T. 2023, ApJ 956, 34. <a href="https://doi.org/10.3847/1538-4357/acf44f" target="_blank" rel="noopener">doi:10.3847/1538-4357/acf44f</a></li>
+    <li>Zhang, J. et al. 2014, Phys. Rev. Lett. 112, 033901. <a href="https://doi.org/10.1103/PhysRevLett.112.033901" target="_blank" rel="noopener">doi:10.1103/PhysRevLett.112.033901</a></li>
+    <li>Znajek, R. L. 1978, MNRAS 185, 833. <a href="https://doi.org/10.1093/mnras/185.4.833" target="_blank" rel="noopener">doi:10.1093/mnras/185.4.833</a></li>
+  </ul>
+  <form method="dialog"><button class="go">Close</button></form>
+</dialog>
+<div id="msg"><p id="msgt">Loading the black hole</p></div>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),TAU=2*Math.PI,RAD=Math.PI/180;
+const cv=$("c"),gl=cv.getContext("webgl2",{antialias:true,alpha:false,powerPreference:"high-performance"});
+const fail=t=>{$("msgt").textContent=t;$("msg").classList.remove("off");throw Error(t)};
+if(!gl)fail("This page needs WebGL2, which this browser does not offer.");
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Lengths are in gravitational radii of the black hole, GM/c². The spin axis is world y. */
+let SUNS=2e4;
+const KM=()=>1.476625*SUNS,AU=()=>1.495978707e8/KM(),TG=()=>KM()/299792.458; // km, gravitational radii in 1 AU, seconds
+const period=r=>TAU*r**1.5*TG(); // seconds
+const isco=a=>{const z1=1+Math.cbrt(1-a*a)*(Math.cbrt(1+a)+Math.cbrt(1-a)),z2=Math.sqrt(3*a*a+z1*z1);return 3+z2-Math.sqrt((3-z1)*(3+z1+2*z2))};
+const yieldOf=a=>{const r=isco(a),q=r**1.5;return 1-(1-2/r+a/q)/Math.sqrt(1-3/r+2*a/q)};
+const warmth=(suns,au)=>393.6*Math.pow(suns,.25)/Math.sqrt(au); // K, a full shell radiating outwards
+
+/* ---------- Graphics ---------- */
+function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,"#version 300 es\nprecision highp float;\n"+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))fail("A drawing program did not compile: "+gl.getShaderInfoLog(o));gl.attachShader(p,o)}
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))fail("A drawing program did not link: "+gl.getProgramInfoLog(p));const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a]=gl.getUniformLocation(p,a)}return{p,u}}
+const FULL="out vec2 n;void main(){n=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(n,0.,1.);}";
+/* Light is followed backwards from the camera in Mino time, where 1/r and cos(theta) obey smooth polynomial equations.
+   Running time backwards flips the sign of the spin, so the tracer uses b=-a. */
+const pHole=prog(FULL,`in vec2 n;out vec4 o;uniform vec3 R,U,B;uniform vec2 f,sh;uniform float d,a,rin,rout,gas,tm,sky,pix,dim;uniform vec4 rg[4];uniform vec3 rc[4];
+float h1(vec3 p){p=fract(p*vec3(.1031,.11369,.13787));p+=dot(p,p.yzx+19.19);return fract((p.x+p.y)*p.z);}
+float ns(vec3 x){vec3 i=floor(x),w=fract(x);w=w*w*(3.-2.*w);return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),w.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),w.x),w.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),w.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),w.x),w.y),w.z);}
+vec3 stars(vec3 v){vec3 c=vec3(0.);for(int k=0;k<3;k++){float S=k==0?13.:k==1?30.:58.;vec3 p=v*S,i=floor(p);float r=h1(i+float(k)*31.);if(r>(k==0?.42:.5))continue;
+   vec3 q=i+.25+.5*vec3(h1(i+3.1),h1(i+7.7),h1(i+12.9));if(abs(length(q)-S)>.42)continue;float e=length(v-normalize(q))/pix,b=pow(h1(i+21.3),k==0?1.5:3.),s=k==0?1.2:.85;
+   float t=h1(i+40.);vec3 w=t<.72?mix(vec3(1.,.93,.82),vec3(1.,.72,.45),t):vec3(.72,.82,1.);c+=w*b*(k==0?1.3:k==1?1.:.8)*exp(-e*e/(s*s)*.9);}return (c+vec3(.026,.023,.02))*sky;}
+vec3 heat(float t){return t<.5?mix(vec3(.75,.16,.03),vec3(1.,.56,.2),t*2.):t<1.?mix(vec3(1.,.56,.2),vec3(1.,.93,.8),t*2.-1.):mix(vec3(1.,.93,.8),vec3(.68,.82,1.),min(1.,(t-1.)*1.4));}
+vec4 disc(float r,float ph,float L){float q=r*sqrt(r),Om=1./(q+a),ut=(1.+a/q)/sqrt(max(1e-4,1.-3./r+2.*a/q)),g=1./(ut*max(.05,1.+Om*L));
+  float e=(1.-sqrt(rin/r))/(r*r*r),e0=.0567/(rin*rin*rin),T=pow(max(e/e0,0.),.25);
+  float P=90.,x=tm/P,s=0.;for(int k=0;k<2;k++){float z=fract(x+.5*float(k)),A=ph-Om*P*(z-.5),w=1.-abs(2.*z-1.);vec3 y=vec3(cos(A),sin(A),0.)*2.4+vec3(0.,0.,log(r)*7.+floor(x+.5*float(k))*3.7);s+=w*(ns(y*vec3(1.,1.,1.6))*.55+ns(y*vec3(2.3,2.3,4.))*.45);}
+  float edge=smoothstep(rout,rout*.62,r)*smoothstep(rin,rin*1.06,r),I=pow(T*g*1.12,4.)*(.35+1.3*s);
+  return vec4(heat(T*g*.92)*I*1.15+heat(T*g*.8)*.05*T,1.)*edge*vec4(vec3(gas),gas*(.55+.4*s));}
+void main(){vec3 v=normalize(vec3((n-sh)/f,-1.));v=v.x*R+v.y*U-v.z*-B;
+  vec3 w=vec3(v.z,v.x,v.y),c=vec3(B.z,B.x,B.y); // to black hole axes, z along the spin
+  float u=clamp(c.z,-.9999,.9999),sn=sqrt(1.-u*u),p0=atan(c.y,c.x);
+  vec3 er=vec3(sn*cos(p0),sn*sin(p0),u),et=vec3(u*cos(p0),u*sin(p0),-sn),ep=vec3(-sin(p0),cos(p0),0.);
+  float nr=dot(w,er),nt=dot(w,et),np=dot(w,ep),b=-a,r=d,S=1.+a*a*u*u/(r*r),D=1.-2./r+a*a/(r*r),k=1.+a*a/(r*r),A=k*k-a*a/(r*r)*D*sn*sn;
+  float al=sqrt(S*D/A),va=r*sqrt(A/S)*sn,om=2.*b/(r*r*r*A),E=al+om*va*np,L=va*np/E,pt=r*sqrt(S)*nt/E,Q=pt*pt+u*u*(L*L/(sn*sn)-a*a),b2=L*L+Q;
+  float lim=70.;vec3 col=vec3(0.);float left=1.;
+  if(b2>lim*lim){vec3 x=-er-dot(-er,w)*w;w=normalize(w+normalize(x)*(2.-2.*nr)/sqrt(b2));o=vec4(1.-exp(-stars(w)*dim*1.25),1.);return;}
+  vec3 N=er,t=et*pt+ep*L/sn;float s=1./r,ds=-sqrt(S*D)*nr/E,K=Q+(L-b)*(L-b),h0=.05/sqrt(b2+9.),end=1./(1.+sqrt(1.-a*a));bool out_=false;
+  #define FS(s) ((a*a-L*L-Q)*(s)+3.*K*(s)*(s)-2.*a*a*Q*(s)*(s)*(s))
+  #define PH(s) (b*(1.+(a*a-b*L)*(s)*(s))/(1.-2.*(s)+a*a*(s)*(s))-b)
+  // the direction N moves on a sphere: a turn along a great circle, a small push from the spin, and the drag of space around the axis
+  #define PUSH(k) t+=(k)*a*a*N.z*(vec3(0.,0.,1.)-N.z*N)
+  for(int i=0;i<560;i++){float h=h0/(1.+1.5*s),s0=s;vec3 N0=N;
+    ds+=.5*h*FS(s);PUSH(.5*h);float sm=s+.5*h*ds;s+=h*ds;float W=max(length(t),1e-6),cw=cos(W*h),sw=sin(W*h);vec3 N1=N*cw+t*(sw/W);t=t*cw-N*(sw*W);N=normalize(N1);
+    float q=h*PH(sm),cq=cos(q),sq=sin(q);mat3 Z=mat3(cq,sq,0.,-sq,cq,0.,0.,0.,1.);N=Z*N;t=Z*t;ds+=.5*h*FS(s);PUSH(.5*h);
+    if((gas>0.||rg[0].x>0.)&&N.z*N0.z<0.){float f_=N0.z/(N0.z-N.z),x=mix(s0,s,f_);if(x>0.){float g=1./x;vec3 m=mix(N0,N,f_);
+      for(int k=0;k<4;k++){vec4 z=rg[k];float e=z.x>0.?abs(g-z.x)/z.y:2.;if(e<1.){float c=abs(fract((atan(m.y,m.x)-z.w)*z.z/6.2831853)-.5)*2.,y=(z.z>1.?smoothstep(.8,.4,c):z.z>0.?smoothstep(.12,.05,c):.8)*(1.-e*e);col+=left*rc[k]*(y*1.9+.2*(1.-e));left*=1.-.85*y;}}
+      if(gas>0.&&g>rin&&g<rout){vec4 y=disc(g,atan(m.y,m.x),L);col+=left*y.rgb;left*=1.-clamp(y.a,0.,1.);}}}
+    if(s>=end*.985||left<.02)break;
+    if(s<=0.){N=normalize(mix(N0,N,s0/(s0-s)));out_=true;break;}}
+  if(out_)col+=left*stars(N)*dim;
+  o=vec4(1.-exp(-col*1.25),1.);}`);
+const pCopy=prog(FULL,`in vec2 n;out vec4 o;uniform sampler2D t;uniform float e;void main(){vec2 p=n*.5+.5;vec3 c=texture(t,p).rgb;o=vec4(pow(c,vec3(.92))+vec3(.006,.007,.014),1.);}`);
+const pDots=prog(`layout(location=0)in vec4 p;layout(location=1)in vec4 q;uniform mat3 V;uniform vec2 f,sh;uniform float d,px,H,hid;out vec4 c;
+void main(){vec3 w=V*p.xyz;float z=d-w.z;c=q;if(z<=d*1e-4||(w.z<0.&&length(w.xy)*d/z<hid)){gl_Position=vec4(9.);gl_PointSize=1.;return;}gl_Position=vec4(w.xy*f/z+sh,0.,1.);gl_PointSize=p.w<0.?max(1.5*px,-p.w*f.y/z*H*.5):p.w*px;}`,
+`in vec4 c;out vec4 o;uniform float kind;void main(){float r=kind>.5&&kind<2.5?length(gl_PointCoord-.5)*2.:0.,a=kind>1.5?1.-smoothstep(.9,1.,r):kind>.5?pow(max(0.,1.-r),1.5):1.;o=vec4(c.rgb*c.a*a,kind>1.5?a:0.);}`);
+const vao=gl.createVertexArray(),empty=gl.createVertexArray(),vb=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vb);for(const l of[0,1]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,32,l*16)}gl.bindVertexArray(null);
+const tex=gl.createTexture(),fbo=gl.createFramebuffer();let tw=0,th=0,share=0;
+function target(w,h){if(w===tw&&h===th)return;tw=w;th=h;gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
+
+/* ---------- Things around the black hole ---------- */
+let batch=[];
+const put=(a,mode,kind)=>batch.push([a,mode,kind]);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,gauss=()=>Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(TAU*rnd());
+const AMB=[1,.72,.36],ICE=[.62,.69,1],MINT=[.53,.87,.8],CORAL=[1,.5,.42],WHITE=[.95,.96,1];
+const circle=(r,c,al=.8,tilt=0,n=160)=>{const L=[];for(let k=0;k<=n;k++){const t=TAU*k/n;L.push(r*Math.cos(t),r*Math.sin(t)*Math.sin(tilt),r*Math.sin(t)*Math.cos(tilt),1,...c,al)}put(L,gl.LINE_STRIP,0)};
+const orbits=Array.from({length:4200},()=>{const z=2*rnd()-1,n=TAU*rnd(),s=Math.sqrt(1-z*z);// a random orbit plane, given by two unit vectors in it
+  const k=[s*Math.cos(n),z,s*Math.sin(n)],e=Math.abs(k[1])<.9?[0,1,0]:[1,0,0],a=[k[1]*e[2]-k[2]*e[1],k[2]*e[0]-k[0]*e[2],k[0]*e[1]-k[1]*e[0]],m=Math.hypot(...a),A=a.map(v=>v/m),B=[k[1]*A[2]-k[2]*A[1],k[2]*A[0]-k[0]*A[2],k[0]*A[1]-k[1]*A[0]];
+  return{A,B,p:TAU*rnd(),r:1+.02*(rnd()-.5),u:rnd(),v:rnd(),g:[gauss(),gauss(),gauss()]}});
+const heatCol=T=>T>300?[1,.62,.3]:T>90?[1,.45,.3].map((v,i)=>v+([1,.62,.3][i]-v)*(T-90)/210):T>25?[.75,.4,.62].map((v,i)=>v+([1,.45,.3][i]-v)*(T-25)/65):[.42,.46,.85].map((v,i)=>v+([.75,.4,.62][i]-v)*Math.max(0,T-3)/22);
+function shell(R,turn,col,al=1,n=orbits.length,size=3.4){const L=[];for(let i=0;i<n;i++){const o=orbits[i],t=o.p+turn/Math.pow(o.r,1.5),c=Math.cos(t)*o.r*R,s=Math.sin(t)*o.r*R;L.push(c*o.A[0]+s*o.B[0],c*o.A[1]+s*o.B[1],c*o.A[2]+s*o.B[2],size,...col,al*(.55+.45*o.u))}put(L,gl.POINTS,1)}
+function ring(R,turn,col=AMB,al=1,n=220){const L=[];for(let k=0;k<n;k++){const t=TAU*k/n+turn,x=R*Math.sin(t),z=R*Math.cos(t);L.push(x,0,z,4.6,...col,al)}put(L,gl.POINTS,1)}
+
+/* a solid ring that has slipped by 1% of its radius: Newton's gravity, ring radius and orbital speed equal to 1 */
+const HOOP=(()=>{const F=d=>{let s=0;for(let k=0;k<240;k++){const x=d+Math.cos(TAU*k/240),y=Math.sin(TAU*k/240);s-=x/Math.pow(x*x+y*y,1.5)}return s/240};let d=.01,v=0,t=0;const o=[];while(d<.945){o.push([t,d]);for(let j=0;j<5;j++){const h=.004;v+=h/2*F(d);d+=h*v;v+=h/2*F(d);t+=h}}return o})();
+/* light paths in the plane, without spin */
+const RAYS=(()=>{const o=[];for(let b=-15;b<=15.01;b+=1.25){const D=60,x0=-D,r0=Math.hypot(x0,b);let u=1/r0,p=Math.atan2(b,x0),dir=b>=0?-1:1,du=Math.sqrt(Math.max(0,1/(b*b||1e-6)-u*u+2*u**3));const pts=[[x0,b]];let gone=false;
+  if(Math.abs(b)<1e-3){for(let x=-D;x<-2;x+=.5)pts.push([x,0]);o.push({pts,gone:true});continue}
+  for(let k=0;k<4000;k++){const h=.012;du+=h/2*(3*u*u-u);u+=h*du;du+=h/2*(3*u*u-u);p+=dir*h;if(u>.5){gone=true;break}if(u<1/75)break;if(k%2===0)pts.push([Math.cos(p)/u,Math.sin(p)/u])}o.push({pts,gone})}return o})();
+/* one star passing through a swarm 1,000 AU in radius; GM and 1,000 AU are 1, so one orbit at the edge takes 2 pi */
+const FLY={p:null,reset(){this.p=orbits.slice(0,3600).map(o=>{const r=Math.cbrt(.02+.98*o.v),v=1/Math.sqrt(r),c=Math.cos(o.p),s=Math.sin(o.p);return[0,1,2].map(i=>r*(c*o.A[i]+s*o.B[i])).concat([0,1,2].map(i=>v*(-s*o.A[i]+c*o.B[i])),0)});
+    const q=.45,vi=.2,vp=Math.sqrt(vi*vi+2/q);let x=[-q*.5,q*.6,q*.62],m=Math.hypot(...x);x=x.map(v=>v*q/m);let w=[.77,.63,0];const k=w[0]*x[0]+w[1]*x[1]+w[2]*x[2];w=w.map((v,i)=>v-k*x[i]/q/q);const l=Math.hypot(...w);w=w.map(v=>-v*vp/l);
+    let s=[...x,...w];const a=s=>{const r3=Math.hypot(s[0],s[1],s[2])**3;return[-s[0]/r3,-s[1]/r3,-s[2]/r3]};let T=0;while(Math.hypot(s[0],s[1],s[2])<2.4){const h=.001,A=a(s);for(let i=0;i<3;i++)s[i+3]+=h/2*A[i];for(let i=0;i<3;i++)s[i]+=h*s[i+3];const C=a(s);for(let i=0;i<3;i++)s[i+3]+=h/2*C[i];T+=h}
+    this.s=[s[0],s[1],s[2],-s[3],-s[4],-s[5]];this.end=2*T+.6;this.t=0;this.trail=[]},
+  step(T){const m=.5/SUNS;while(T>0){const h=Math.min(T,.004);T-=h;const S=this.s,kick=(s,h)=>{const r3=Math.pow(s[0]*s[0]+s[1]*s[1]+s[2]*s[2],1.5);for(let i=0;i<3;i++)s[i+3]-=h*s[i]/r3};
+      const pull=h=>{for(const p of this.p){kick(p,h);const x=S[0]-p[0],y=S[1]-p[1],z=S[2]-p[2],r2=x*x+y*y+z*z;if(r2<.09){const g=m*h/Math.pow(r2+1e-6,1.5);p[3]+=g*x;p[4]+=g*y;p[5]+=g*z;p[6]+=g*Math.sqrt(r2)}}};
+      kick(S,h/2);pull(h/2);for(let i=0;i<3;i++)S[i]+=h*S[i+3];for(const p of this.p)for(let i=0;i<3;i++)p[i]+=h*p[i+3];kick(S,h/2);pull(h/2);this.t+=h;if(!this.trail.length||Math.hypot(S[0]-this.trail.at(-1)[0],S[1]-this.trail.at(-1)[1],S[2]-this.trail.at(-1)[2])>.02)this.trail.push(S.slice(0,3))}
+    if(this.t>this.end)this.reset()}};
+/* a Sun-like star torn apart; GM and the breaking distance are 1 */
+const TDE={reset(){const R=1/Math.cbrt(SUNS);this.R=R;this.t=-26;this.p=null;let s=[1,0,0,Math.SQRT2];for(let k=0;k<26/.002;k++){const h=-.002,r3=Math.hypot(s[0],s[1])**3;s[2]-=h/2*s[0]/r3;s[3]-=h/2*s[1]/r3;s[0]+=h*s[2];s[1]+=h*s[3];const q=Math.hypot(s[0],s[1])**3;s[2]-=h/2*s[0]/q;s[3]-=h/2*s[1]/q}this.star=s},
+  mv(s,h){let r3=Math.hypot(s[0],s[1])**3;s[2]-=h/2*s[0]/r3;s[3]-=h/2*s[1]/r3;s[0]+=h*s[2];s[1]+=h*s[3];r3=Math.hypot(s[0],s[1])**3;s[2]-=h/2*s[0]/r3;s[3]-=h/2*s[1]/r3},
+  step(T){while(T>0){if(this.t<0){const h=Math.min(T,.02,-this.t+1e-9);T-=h;this.mv(this.star,h);this.t+=h;if(this.t>=-1e-6){this.t=0;this.p=orbits.slice(0,2600).map(o=>{const x=1+this.R*(2*o.u-1)*.999;return[x,this.R*.5*o.g[0]*.4,0,Math.SQRT2,x>1?0:1,o.g[1]*.012,o]})}}
+      else{const h=Math.min(T,.25);T-=h;this.t+=h;for(const p of this.p){if(p[4]===2)continue;let q=h;while(q>0){const r=Math.hypot(p[0],p[1]),k=Math.min(q,.03*Math.pow(r,1.5));this.mv(p,k);q-=k;if(p[4]===1&&r>3)p[4]=1.5;if(p[4]===1.5&&r<1.4){p[4]=2;p[7]=1.1+2.2*p[6].v;p[8]=this.t;break}}}}}
+    if(this.t>950)this.reset()}};
+
+/* ---------- Scenes for the history, the journey and the wider Galaxy ---------- */
+/* Drawings close to the black hole leave out the bending of light. They use DR scene units to one gravitational radius,
+   so the ray-traced black hole at the origin is too small to see. Galaxy scenes use GS scene units to one light year. */
+const DR=1000,GS=100,LYU=1/GS;
+const horizon=a=>1+Math.sqrt(1-a*a),spare=a=>Math.sqrt((1+Math.sqrt(1-a*a))/2); // horizon radius, mass left when the spin is gone
+const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},mix3=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+const POWER={x:v=>14+(Math.log10(v)-12)/26*(330-28)};
+/* a dark ball that hides what is behind it */
+function ball(R,E,rim=[.34,.3,.3]){for(const[q,c]of[[1.025,rim],[1,[0,0,0]]]){const L=[...E(0,0),1,...c,1];for(let k=0;k<=72;k++){const t=TAU*k/72;L.push(...E(R*q*Math.cos(t),R*q*Math.sin(t)),1,...c,1)}put(L,gl.TRIANGLE_FAN,3)}}
+/* a wire surface r(theta) around the spin axis; side 1 draws the half that faces the viewer, -1 the far half */
+function mesh(fr,B,side,c,al,wide=0){const L=[],P=(th,ph)=>{const r=fr(th),x=Math.sqrt(r*r+wide*wide);return[x*Math.sin(th)*Math.sin(ph),r*Math.cos(th),x*Math.sin(th)*Math.cos(ph)]},seg=(a,b)=>{if((a[0]*B[0]+a[1]*B[1]+a[2]*B[2])*side>0)L.push(...a,1,...c,al,...b,1,...c,al)};
+  for(let i=1;i<8;i++)for(let k=0;k<72;k++)seg(P(Math.PI*i/8,TAU*k/72),P(Math.PI*i/8,TAU*(k+1)/72));
+  for(let i=0;i<14;i++)for(let k=0;k<32;k++)seg(P(Math.PI*k/32,TAU*i/14),P(Math.PI*(k+1)/32,TAU*i/14));put(L,gl.LINES,0)}
+const polar=(r,w,y=0)=>[r*Math.sin(w),y,r*Math.cos(w)];
+/* the Galaxy: centre at the origin, north up, the Sun 26,670 light years out on the +z side */
+const SUNAT=[0,0,26670],OMEGA=[13277,4575,15880];
+const GALAXY=(()=>{const L=[];for(let i=0;i<7600;i++){let x,y,z,c,al;if(i<1300){const r=3200*Math.abs(gauss());const q=2*rnd()-1,w=TAU*rnd(),s=Math.sqrt(1-q*q);x=r*s*Math.sin(w);z=r*s*Math.cos(w);y=r*q*.6;c=[1,.82,.58];al=.5}
+  else{const r=-13000*Math.log(1-rnd()*.978),arm=Math.floor(rnd()*4),w=arm*TAU/4-Math.log(Math.max(r,2500)/2500)/Math.tan(13*RAD)+gauss()*(i%3?.2:.7);x=r*Math.sin(w);z=r*Math.cos(w);y=380*gauss();c=i%3?[.62,.72,1]:[1,.86,.7];al=.5}L.push(x,y,z,...c,al*(.35+.65*rnd()))}return L})();
+const drawGalaxy=(at,al)=>{const L=[];for(let i=0;i<GALAXY.length;i+=7)L.push((GALAXY[i]-at[0])*GS,(GALAXY[i+1]-at[1])*GS,(GALAXY[i+2]-at[2])*GS,3.7,GALAXY[i+3],GALAXY[i+4],GALAXY[i+5],GALAXY[i+6]*al);put(L,gl.POINTS,1)};
+const inG=(p,at)=>p.map((v,i)=>(v-at[i])*GS);
+/* probes that build one copy of themselves every 500 years and travel at 12% of the speed of light */
+let PROBE=null;const probes=()=>{if(PROBE)return PROBE;const N=900,R=37.7,S=[];while(S.length<N){const p=[0,1,2].map(()=>(2*rnd()-1)*R);if(Math.hypot(...p)<R)S.push({p,on:1e9,from:-1,left:0})}
+  let c=0;S.forEach((s,i)=>{if(Math.hypot(...s.p)<Math.hypot(...S[c].p))c=i});S[c].on=0;const Q=[[500,c]];let n=1,end=0;
+  while(n<N&&Q.length){let m=0;for(let i=1;i<Q.length;i++)if(Q[i][0]<Q[m][0])m=i;const[T,i]=Q[m];let b=-1,bd=1e9;for(let j=0;j<N;j++)if(S[j].from<0&&j!==c){const d=Math.hypot(S[j].p[0]-S[i].p[0],S[j].p[1]-S[i].p[1],S[j].p[2]-S[i].p[2]);if(d<bd){bd=d;b=j}}
+    const s=S[b];s.from=i;s.left=T;s.on=T+bd/.12;end=Math.max(end,s.on);n++;Q[m]=[T+500,i];Q.push([s.on+500,b])}
+  return PROBE={S,end}};
+/* settlement as percolation on a flat map: each colony either sends out more ships to its four neighbours or stops for good */
+let PERC=null;const perc=()=>{if(PERC)return PERC;const n=59,N=n*n,c=(N-1)/2;let best=null;for(let k=0;k<80;k++){const go_=Array.from({length:N},()=>rnd()<.6),g=new Int16Array(N).fill(-1);go_[c]=true;g[c]=0;let q=[c],m=1,last=0;
+    while(q.length){const o=[];for(const i of q){if(!go_[i])continue;const x=i%n,y=Math.floor(i/n);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b;if(X<0||Y<0||X>=n||Y>=n)continue;const j=X+n*Y;if(g[j]<0){g[j]=last=g[i]+1;m++;o.push(j)}}}q=o}
+    const off=Math.abs(m-.66*N);if(!best||off<best.off)best={off,go_,g,m,last}}
+  best.P=Array.from({length:N},(_,i)=>[(i%n-29+.6*(rnd()-.5))*.27,.25*gauss()*.5,(Math.floor(i/n)-29+.6*(rnd()-.5))*.27]);best.N=N;return PERC=best};
+const FIB=Array.from({length:3000},(_,i)=>{const y=1-2*(i+.5)/3000,s=Math.sqrt(1-y*y),w=i*2.399963;return[s*Math.sin(w),y,s*Math.cos(w),rnd()]});
+const NAPS=(()=>{const o=[];let x=0;for(let k=0;k<7;k++){const z=.55*Math.pow(1.52,k);o.push([x,x+1.1]);x+=1.1+z}return{o,end:x}})();
+
+function scene(s,t,V,E){let note="";const B=[V[2],V[5],V[8]],q=st.t,add=(L,p,z,c,a)=>L.push(...p,z,...c,a);
+  if(s.star60){put([0,0,0,150,1,.74,.4,.5,0,0,0,46,1,.92,.72,1],gl.POINTS,1);shell(au(2),t/(Math.pow(2,1.5)*YR)*TAU,AMB,.95);circle(au(1),ICE,.75);
+    const w=.9-t/YR*TAU,e=polar(au(1),-w);put([...e,9,...ICE,1],gl.POINTS,1);labels.push(["Star like the Sun",E(0,-au(.62)),"plain"],["Earth",e,""])}
+  if(s.rope){const a=.9,ho=horizon(a)*DR,er=th=>(1+Math.sqrt(1-a*a*Math.cos(th)**2))*DR,k=q%11,W=q*.32,w0=.62+W,out=5*DR,inn=3*DR,r=k<4?out-(out-2.75*DR)*ease(k/4):k<7?2.75*DR-(2.75-1.72)*DR*ease((k-4)/3):k<8.2?1.72*DR-(1.72*DR-ho)*ease((k-7)/1.2):0,front=p=>p[0]*B[0]+p[1]*B[1]+p[2]*B[2]>=0;
+    const draw=side=>{const L=[];for(let j=0;j<150;j++){const p=polar(out,TAU*j/150);if(front(p)===(side>0))add(L,p,5,AMB,1)}for(let j=0;j<100;j++){const p=polar(inn,TAU*j/100+W);if(front(p)===(side>0))add(L,p,4.6,MINT,1)}const S=[];for(let j=0;j<12;j++){const p=polar(out,TAU*j/12),z=polar(out,TAU*j/12,.35*DR);if(front(p)===(side>0))S.push(...p,1,...AMB,.8,...z,1,...AMB,.8)}if(L.length)put(L,gl.POINTS,1);if(S.length)put(S,gl.LINES,0);mesh(er,B,side,ICE,side>0?.42:.18)};
+    draw(-1);ball(ho,E);draw(1);const top=polar(k<4?out:inn,w0),p=polar(r,w0);if(r){if(k<7)put([...top,1,...WHITE,.95,...p,1,...WHITE,.95],gl.LINES,0);put([...p,15,1,.95,.85,1],gl.POINTS,1)}
+    labels.push(["Outer structure",polar(out,2.2),"plain up"],["Inner structure",polar(inn,-1.9+W*0),"plain up"]);if(r&&k<7)labels.push(["Weight",p,""]);note=k<4?"The weight is lowered on a rope":k<7?"The inner structure takes over":k<8.2?"The weight is let go":"More energy came out than went in"}
+  if(s.unspin){const k=q%15,a=.998*(1-ease((k-1.5)/9.5)),M=spare(.998)/spare(a),U=M*DR,er=th=>(1+Math.sqrt(1-a*a*Math.cos(th)**2))*U,ho=horizon(a)*U,wd=a*U,eq=Math.hypot(ho,wd),fl=Math.sqrt(B[1]*B[1]+(1-B[1]*B[1])*ho*ho/eq/eq);/* spheroid with the true widths of the horizon: flattened by spin, same area throughout */const L=[[],[]];
+    for(let i=0;i<420;i++){const o=orbits[i],r=horizon(a)+(2.9-horizon(a))*(.04+.96*o.u),w=o.p+spin9(i,r,a),p=polar(Math.hypot(r*U,wd),w,.1*DR*o.g[0]);L[p[0]*B[0]+p[1]*B[1]+p[2]*B[2]>0?1:0].push(...p,3.6,...AMB,.95)}
+    mesh(er,B,-1,ICE,.18,wd);put(L[0],gl.POINTS,1);ball(eq,(x,y)=>E(x,y*fl));mesh(er,B,1,ICE,.42,wd);put(L[1],gl.POINTS,1);labels.push(["Dragged space",[0,er(0)+.05*DR,0],"plain up"]);note=`Spin ${pcent(a)}%, ${Math.round((1-M)*100)}% of the mass taken as energy`}
+  if(s.city){const a=.9,ho=horizon(a)*DR,er=th=>(1+Math.sqrt(1-a*a*Math.cos(th)**2))*DR,C=6*DR,dot3=p=>p[0]*B[0]+p[1]*B[1]+p[2]*B[2],F=[[],[]],D=[[],[]],seg=(x,y,c,al)=>F[dot3(x)>0?1:0].push(...x,1,...c,al,...y,1,...c,al);
+    for(let j=0;j<120;j++){const w=TAU*j/120,v=TAU*(j+1)/120;for(const[r,y]of[[C,-.12*DR],[C,.12*DR],[C*1.07,0]])seg(polar(r,w,y),polar(r,v,y),AMB,.75);if(j%2===0){seg(polar(C,w,-.12*DR),polar(C*1.07,w,0),AMB,.6);seg(polar(C,w,.12*DR),polar(C*1.07,w,0),AMB,.6)}}
+    for(let i=0;i<190;i++){const o=orbits[i],w=o.p,h=(.18+.5*o.u*o.u)*DR,r=C*(1.01+.05*o.v);seg(polar(r,w,.1*DR),polar(r,w,h),[1,.86,.62],.8);D[dot3(polar(r,w))>0?1:0].push(...polar(r,w,h),4,1,.93,.75,1)}
+    let tag=null;for(let i=0;i<6;i++){const u=(q*.085+i/6)%1,w0=i*2.4,re=1.85*DR,IN=.62,wE=w0+TAU*1.15;if(u<IN){const z=u/IN,r=C-(C-re)*Math.pow(z,1.25),p=polar(r,w0+TAU*1.15*z*z);D[dot3(p)>0?1:0].push(...p,9,...ICE,1);if(!tag&&z>.1&&z<.75)tag=["Shuttle",p,""]}
+      else{const z=(u-IN)/(1-IN),r=re+(C-re)*Math.pow(z,.8),W=wE+1.9*Math.pow(z,.7),L=[];for(let j=0;j<=14;j++){const y=Math.max(0,z-j*.018),R=re+(C-re)*Math.pow(y,.8);L.push(...polar(R,wE+1.9*Math.pow(y,.7)),1,...MINT,.8*(1-j/15))}put(L,gl.LINE_STRIP,0);const p=polar(r,W);D[dot3(p)>0?1:0].push(...p,12,...MINT,1);if(z<.32){const g=z/.32,p=polar(re-(re-ho)*g,wE-.5*g);D[dot3(p)>0?1:0].push(...p,8,...CORAL,1);labels.push(["Rubbish",p,"plain up"])}}}
+    put(F[0],gl.LINES,0);put(D[0],gl.POINTS,1);mesh(er,B,-1,ICE,.12);ball(ho,E);mesh(er,B,1,ICE,.26);put(F[1],gl.LINES,0);put(D[1],gl.POINTS,1);if(tag)labels.push(tag);labels.push(["City",polar(C,-.75,.7*DR),"plain up"])}
+  if(s.bits){const R=2*DR,k=q%9,hit=[.5,.42,.76],A=k<4?0:k-4,L=[];const G=[];for(let i=0;i<170;i++){const o=orbits[i],f=k-o.u*1.6;if(f<0||f>2.6)continue;const z=1-f/2.6,r=R*(1+3.1*z*z),w=[hit[0]+.13*o.g[0]*(.3+z),hit[1]+.13*o.g[1]*(.3+z),hit[2]+.13*o.g[2]*(.3+z)],m=Math.hypot(...w);G.push(...w.map(v=>v/m*r),5,...AMB,1)}
+    ball(R,E,[.2,.22,.34]);for(const p of FIB){const c=p[0]*B[0]+p[1]*B[1]+p[2]*B[2];if(c<.08)continue;const on=Math.sin(p[3]*97+Math.floor(q*.5+p[3]*9)*p[3]*41)>0,g=Math.acos(Math.min(1,p[0]*hit[0]+p[1]*hit[1]+p[2]*hit[2])),wv=Math.exp(-(((g-(k-2)*.62)/.2)**2))*(k>2?1:0);L.push(p[0]*R,p[1]*R,p[2]*R,on?7.5:4.4,...mix3(on?ICE:[.3,.34,.62],AMB,Math.min(1,wv*1.3)),(.35+.65*c)*(on?1:.65))}
+    put(L,gl.POINTS,1);if(G.length)put(G,gl.POINTS,1);note=k<2?"Something falls in":k<6?"The surface records it":""}
+  if(s.field){const O=.18/TG(),w=t*O;for(let j=0;j<20;j++){const up=j<10?1:-1,L=[];for(let k=0;k<=70;k++){const y=4.6+k*.82,rho=2.6*Math.pow(1+(y-4)/3.4,.62),A=TAU*(j%10)/10+w-(y-4)*.16,g=.32+.68*Math.pow(.5+.5*Math.sin(y*.42-q*4.2+j),5);L.push(rho*Math.sin(A),up*y,rho*Math.cos(A),1,...mix3(MINT,WHITE,g*.4),g*(1-k/74))}put(L,gl.LINE_STRIP,0)}labels.push(["Magnetic field",E(15,27),"plain"])}
+  if(s.naps){const x=q*1.15%(NAPS.end+1),i=NAPS.o.findIndex(o=>x>=o[0]&&x<o[1]),n=NAPS.o.filter(o=>o[0]<=x).length;s.lit=(s.lit||0)+((i>=0?1:0)-(s.lit||0))*.12;shell(au(1),q*.25,mix3([.42,.47,.85],AMB,s.lit),.75+.25*s.lit);note=i>=0?`Awake, spell ${n}`:`Asleep after spell ${n}`;const c=$("wd");if(c)c.setAttribute("cx",12+Math.min(x,NAPS.end)/NAPS.end*306)}
+  if(s.nest){const R=[.5,1.5,4.5],T=R.map(r=>warmth(1,r));put([0,0,0,30,1,.92,.72,1],gl.POINTS,1);R.forEach((r,j)=>{const L=[],n=[1100,2300,3400][j];for(let i=0;i<n;i++){const o=orbits[(i+j*1300)%orbits.length],w=o.p+q*.3/Math.pow(r,.75),c=Math.cos(w),d=Math.sin(w),p=[0,1,2].map(m=>c*o.A[m]+d*o.B[m]);const f=p[0]*B[0]+p[1]*B[1]+p[2]*B[2],h=p[0]*V[0]+p[1]*V[3]+p[2]*V[6];if(j&&f>-.1&&h>-.1)continue;L.push(...p.map(v=>v*au(r)),3.6,...heatCol(T[j]),.95)}put(L,gl.POINTS,1);labels.push([`${Math.round(T[j]/10)*10} K`,E(-au(r)*.72,au(r)*.72),"plain up"])})}
+  if(s.clocks){const k=dilate(.998),n=t/k;for(const[id,v]of[["hf",t],["hn",n]]){const e=$(id);if(e)e.setAttribute("transform",`rotate(${(v*6%360).toFixed(1)})`)}note=`${Math.floor(t)} seconds far away, ${Math.floor(n)} at the inner edge`}
+  if(s.spread){const at=[0,0,0],H=[-26000,900,-19000],y=Math.min(300,Math.max(0,(q%17-1.2)*24)),far=86000*y/300,L=[],N=GALAXY.length/7;for(let i=0;i<N;i++){const p=GALAXY.slice(i*7,i*7+7),r=Math.hypot(p[0]-H[0],p[1]-H[1],p[2]-H[2])*(.88+.24*(i*.618%1)),on=r<far;L.push(p[0]*GS,p[1]*GS,p[2]*GS,on?4.4:3.7,...(on?AMB:p.slice(3,6)),on?.95:p[6]*1.2)}put(L,gl.POINTS,1);const S=inG(SUNAT,at),K=inG(H,at);put([...S,13,1,.95,.8,1,...K,17,...MINT,1],gl.POINTS,1);labels.push(["Sun",S,""],["First civilisation",K,"plain up"]);note=`${Math.floor(y/5)*5} million years`}
+  if(s.ways){const at=[0,0,0];drawGalaxy(at,1.7);const rim=52000;circle(rim*GS,ICE,.55);const S=inG(SUNAT,at),O=inG(OMEGA,at),r=polar(rim*GS,-.62),L=[];for(let i=0;i<46;i++){const u=(i/46+q*.05)%1,h=Math.sin(u*Math.PI);L.push(...S.map((v,j)=>v+(r[j]-v)*u+(j===1?h*2500*GS:0)),4.6,...ICE,.35+.65*h);L.push(...S.map((v,j)=>v+(O[j]-v)*u+(j===1?h*2500*GS:0)),4.6,...AMB,.35+.65*h)}put(L,gl.POINTS,1);put([...S,13,1,.95,.8,1,...O,17,...AMB,1],gl.POINTS,1);labels.push(["Sun",S,""],["Omega Centauri",O,""],["Cold outer rim",r,"plain up"],["Centre of the Galaxy",[0,11000*GS,0],"plain up"])}
+  if(s.trip){const at=SUNAT.map((v,i)=>(v+OMEGA[i])/2);drawGalaxy(at,1.7);const S=inG(SUNAT,at),O=inG(OMEGA,at),u=Math.min(1,(q%15)/13),p=S.map((v,j)=>v+(O[j]-v)*u);put([...S,1,...WHITE,.3,...O,1,...WHITE,.3],gl.LINES,0);put([...S,1,...AMB,1,...p,1,...AMB,1],gl.LINES,0);const C=[];for(let i=0;i<260;i++){const o=orbits[i],r=700*GS*Math.abs(o.g[0])*.5;C.push(...[0,1,2].map(j=>O[j]+r*(o.A[j]*Math.cos(o.p)+o.B[j]*Math.sin(o.p))),2.8,1,.84,.62,.8)}put(C,gl.POINTS,1);
+    put([...S,13,1,.95,.8,1,...p,12,...MINT,1],gl.POINTS,1);labels.push(["Sun",S,""],["Omega Centauri",O,""]);note=u<1?`${(Math.round(u*118)*1000).toLocaleString("en-GB")} years at 15% of light speed`:"Arrival after about 118,000 years"}
+  if(s.copy){const P=probes(),y=(q*420)%(P.end+1400),L=[],K=[];let n=0;for(const o of P.S){const p=o.p.map(v=>v*GS),on=y>=o.on;if(on)n++;L.push(...p,on?6.4:3.6,...(on?AMB:ICE),on?1:.6);if(o.from>=0&&y>o.left){const f=P.S[o.from].p.map(v=>v*GS),u=Math.min(1,(y-o.left)/(o.on-o.left)),e=f.map((v,j)=>v+(p[j]-v)*u);K.push(...f,1,...AMB,.3,...e,1,...AMB,.3);if(u<1)L.push(...e,7,...MINT,1)}}if(K.length)put(K,gl.LINES,0);put(L,gl.POINTS,1);note=`${(Math.floor(Math.min(y,P.end+1)/10)*10).toLocaleString("en-GB")} years, ${n} of 900 stars`}
+  if(s.lift){const D=.5,w=-t/period(au(D))*TAU,S=polar(au(D),w),L=[],f=u=>{const r=D*Math.pow(1-u,.62),A=w-TAU*1.35*Math.pow(u,1.25);return polar(au(r),A)};
+    for(let i=0;i<2400;i++){const o=orbits[i],u=(o.u+q*.045)%1,pole=i%2?1:-1,p=f(Math.max(0,u-.05)),h=u<.2?Math.sin(Math.PI*u/.2)*.075*pole:0,j=.012+.012*u;L.push(p[0]+au(j*o.g[0]*.6),au(h+j*o.g[1]*.35*(1-u)),p[2]+au(j*o.g[2]*.6),3.3,...mix3([1,.62,.3],[1,.9,.75],u),.85)}
+    put(L,gl.POINTS,1);put([0,0,0,54,1,.84,.62,.85],gl.POINTS,1);put([...S,52,1,.7,.35,.55,...S,22,1,.93,.75,1],gl.POINTS,1);labels.push(["Star",S,""],["Black hole",[0,0,0],"hole"])}
+  if(s.gaps){const P=perc(),G=(q*9)%(P.last+40),L=[];let n=0;for(let i=0;i<P.N;i++){const p=P.P[i].map(v=>v*DR),g=P.g[i],on=g>=0&&g<=G;if(on)n++;L.push(...p,on?(P.go_[i]?5.4:7):4,...(on?(P.go_[i]?AMB:[1,.3,.24]):ICE),on?1:.5)}put(L,gl.POINTS,1);note=`${n.toLocaleString("en-GB")} of ${P.N.toLocaleString("en-GB")} stars reached`}
+  if(s.cube){const n=11,L=[],K=[],c=v=>(v-(n-1)/2)*.3*DR;for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<n;k++){const o=orbits[i+n*(j+n*k)],on=Math.sin(o.p*40+Math.floor(q*1.7+o.u*7)*o.v*60)>.35;L.push(c(i),c(j),c(k),on?6.5:3.2,...(on?AMB:ICE),on?1:.42)}
+    for(let i=0;i<150;i++){const o=orbits[i+1500],x=Math.floor(o.u*n),y=Math.floor(o.v*n),ax=i%3,u=(q*(.25+.3*o.u)+o.p)%1,A=[0,0,0];A[ax]=c(u*(n-1));A[(ax+1)%3]=c(x);A[(ax+2)%3]=c(y);const B_=A.slice();B_[ax]=c(Math.max(0,u-.16)*(n-1));K.push(...B_,1,...MINT,0,...A,1,...MINT,.95)}
+    put(K,gl.LINES,0);put(L,gl.POINTS,1)}
+  if(s.bit){const c=q%11,odd=Math.floor(q/11)%2,h=1-.92*ease((c-2)/1.6)+.92*ease((c-7)/1.5),w=.75*ease((c-3.6)/1.2)*(1-ease((c-8.6)/1.2)),U=x=>(.5*x**4-h*x*x-w*x)*DR*.62,at=(x,z)=>[x*DR*.95,U(x)+.2*DR,z*DR];
+    if(s.turn!==odd||c<.1){s.turn=odd;s.bx=odd?1:-1}for(let k=0;k<4;k++)s.bx-=(2*s.bx**3-2*h*s.bx-w)*Math.min(.02,.6/60);
+    for(let j=-4;j<=4;j++){const L=[];for(let k=0;k<=60;k++)L.push(...at(-1.45+2.9*k/60,j*.11),1,...ICE,j?.3:.95);put(L,gl.LINE_STRIP,0)}const K=[];for(let k=0;k<=18;k++){const x=-1.45+2.9*k/18;K.push(...at(x,-.44),1,...ICE,.25,...at(x,.44),1,...ICE,.25)}put(K,gl.LINES,0);
+    const b=at(s.bx,0);b[1]+=.09*DR;const hot=c>3.6&&c<8.6?1:0,G=[];for(let i=0;i<90;i++){const o=orbits[i],u=(q*.5+o.u)%1;if(c-u*2<3.6||c-u*2>7.4)continue;G.push(b[0]+u*.55*DR*o.g[0],b[1]+u*.8*DR*Math.abs(o.g[1])+.1*DR,u*.4*DR*o.g[2],4.5,...CORAL,(1-u)*.95)}if(G.length)put(G,gl.POINTS,1);
+    put([...b,40,1,.86,.6,.28,...b,24,1,.93,.8,1],gl.POINTS,1);labels.push(["0",at(-1,.75),"plain"],["1",at(1,.75),"plain"]);note=c<2?`The memory holds ${odd?1:0}`:hot?"Wiping gives off heat":c<3.7?"The barrier comes down":"Now it holds 1, whatever it held before"}
+  if(s.bbm){const F=bbm(),n=F.length-1,c=(q*11)%(2*n+46),k=c<18?0:c<18+n?Math.floor(c-18):c<28+n?n:Math.max(0,Math.floor(2*n+28-c)),L=[],P=F[k];for(let i=0;i<P.length;i+=2)L.push((P[i]-BN/2)*.052*DR,0,(P[i+1]-BN/2)*.052*DR,5,...(c<28+n?AMB:MINT),1);put(L,gl.POINTS,1);const e=BN/2*.052*DR;put([-e,0,-e,1,...ICE,.5,e,0,-e,1,...ICE,.5,e,0,e,1,...ICE,.5,-e,0,e,1,...ICE,.5,-e,0,-e,1,...ICE,.5],gl.LINE_STRIP,0);note=k===0?"The start":c<28+n?`Step ${k}, forwards`:`Step ${k}, backwards`}
+  if(s.talk){const c=t%27,R=c/TG(),w0=.7,A=polar(100,w0+TAU*t/period(100)),L=[],o0=polar(100,w0+TAU*(t-c)/period(100));let n=0;for(let k=0;k<200;k++){const p=polar(100,w0+TAU*(k/200+t/period(100))),on=Math.hypot(p[0]-o0[0],p[2]-o0[2])<=R;if(on)n++;L.push(...p,on?6.5:4.2,...(on?AMB:ICE),on?1:.55)}put(L,gl.POINTS,1);
+    if(R<205){const K=[];for(let k=0;k<=160;k++){const v=TAU*k/160,x=o0[0]+R*Math.sin(v),z=o0[2]+R*Math.cos(v),f=Math.hypot(x,z)<101?1:.12;K.push(x,0,z,1,...WHITE,.85*f)}put(K,gl.LINE_STRIP,0)}put([...A,15,...MINT,1],gl.POINTS,1);labels.push(["Caller",A,""]);note=n<200?`${c.toFixed(0)} seconds, ${Math.round(n/2)}% of the ring has heard`:"The whole ring has heard"}
+  if(s.dial){DIAL.forEach((r,i)=>{if(i&&(i!==1||innerWidth>760))labels.push([`${slowed(r,.998).toFixed(i>1?2:1)} seconds`,polar(r,[0,.5,-1.05,.75][i]),"plain"])});labels.push(["10.8 seconds between flashes",[0,1.6,0],"plain up"])}
+  if(s.vault||s.swap){const far=st.jump>50,D=s.vault?100:au(1000);if(far){if(s.vault){ring(100,TAU*q*.4/period(100)*10,AMB);circle(100,AMB,.3);labels.push(["Working machines",polar(100,-.7),"plain up"],["Archive",[0,0,0],"hole"])}else{shell(D,q*.05,ICE,.9);labels.push(["Archives",E(-D*.7,D*.74),"plain up"],["Minds",[0,0,0],"hole"])}}
+    else labels.push([s.vault?"Archive":"Minds",[0,2.6,0],"plain up"]);if(s.swap){const y=Math.floor(q*8);note=`${y} years outside, ${Math.floor(y/10.79)} at the inner edge`}else note=far?"Working machines, 3 million km out":"Archive, 37,000 km out"}
+  if(s.mail){const out=22,r0=1.7;ring(out,q*.03,AMB,.9,150);circle(out,AMB,.25);for(const[w,dn]of[[-.75,1],[.75,-1]]){const L=[],X_=polar(1,w),S=[Math.cos(w),0,-Math.sin(w)];let ph=0;for(let k=0;k<=900;k++){const r=out-(out-r0)*k/900,f=1/Math.sqrt(Math.max(.012,1-1.62/r)),g=Math.min(1,Math.log(f)/Math.log(4.4));ph+=(out-r0)/900*2.3*f;const y=.75*Math.sin(ph-dn*q*5)*Math.min(1,k/60)*(.35+.65*Math.min(1,r/9)),c=dn>0?mix3(AMB,[.5,.62,1],g):mix3([.8,.16,.1],AMB,g);L.push(X_[0]*r,y,X_[2]*r,1,...c,.95)}put(L,gl.LINE_STRIP,0)}
+    labels.push(["Sent down",polar(14,-.75,1.6),"plain up"],["Reply",polar(14,.75,1.6),"plain up"],["Archive",[0,2.8,0],"plain up"])}
+  if(s.track){const r=isco(spinNow);labels.push(["Without spin",polar(6,-.9),"plain"]);note=`Spin ${pcent(spinNow)}%, inner edge at ${dist(r)}`}
+  if(s.climb){const[r,w]=climbAt(q),L=[];for(let j=0;j<=240;j++){const z=climbAt(Math.max(0,q%16-j*.03),1);if(z[0]<14)break;L.push(...polar(z[0],z[1]),1,...AMB,.85*(1-j/250))}if(L.length>8)put(L,gl.LINE_STRIP,0);if(r>=14)put([...polar(r,w),14,...AMB,1],gl.POINTS,1);if(r>45)circle(100,ICE,.45);const u=bound(r,.998)-bound(isco(.998),.998);note=`${dist(r)} out, ${(100*u).toFixed(0)}% of its mass used as energy`;if(r>60)labels.push(["3 million km",polar(100,-.8),"plain up"]);if(r>26)mark_()}
+  if(s.flee){const f=fleeAt(q);if(f.r>=35){ring(f.r,q*.12,ICE,1,120);if(f.gas&&f.r>200)put([0,0,0,34,1,.8,.5,.9],gl.POINTS,1)}note=f.t}
+  if(s.float){ring(100,TAU*t/period(100),AMB,.9,160);circle(100,AMB,.25);const L=[],K=[];for(let i=0;i<14;i++){const y=[.42,-.38][i%2]+.12*Math.sin(i*2.1),w=TAU*i/14+.2,c=Math.sqrt(1-y*y),N=[c*Math.sin(w),y,c*Math.cos(w)],C=N.map(v=>v*74),a_=[Math.cos(w),0,-Math.sin(w)],b_=[N[1]*a_[2]-N[2]*a_[1],N[2]*a_[0]-N[0]*a_[2],N[0]*a_[1]-N[1]*a_[0]],P=(x,z)=>C.map((v,j)=>v+6.5*(x*a_[j]+z*b_[j])),Q=[P(-1,-1),P(1,-1),P(1,1),P(-1,1)];
+      const lit=.35+.25*Math.max(0,-(N[0]*B[0]+N[1]*B[1]+N[2]*B[2])),F=[];for(const z of Q)F.push(...z,1,...[1,.86,.62].map(v=>v*lit),1);put(F,gl.TRIANGLE_FAN,3);for(let j=0;j<4;j++)L.push(...Q[j],1,...WHITE,.95,...Q[(j+1)%4],1,...WHITE,.95);for(let j=0;j<3;j++){const u=((q*.45+j/3+i*.13)%1),h=u*66+6;K.push(...N.map(v=>v*h),4,1,.9,.7,.8*Math.min(1,u*4))}if(i===12)labels.push(["Mirror, standing still",C,"plain up"])}put(L,gl.LINES,0);put(K,gl.POINTS,1);labels.push(["Ring in orbit",polar(100,-.9),"plain"])}
+  if(s.cold){const R=au(1000),T=2*au(1000)*TG(),u=Math.min(1,(t%(T*1.2))/T);shell(R,t/period(R)*TAU,heatCol(12),1);const A=E(-R*.97,R*.1),Z=E(R*.97,-R*.1),p=A.map((v,j)=>v+(Z[j]-v)*u);put([...A,1,...AMB,.12,...p,1,...AMB,.9],gl.LINES,0);put([...p,11,...AMB,1],gl.POINTS,1);labels.push(["Message",p,"plain up"]);note=u<1?`Message under way for ${(u*T/DAY).toFixed(1)} days`:"Message received"}
+  if(s.tiny){const L=[],K=[];for(let i=0;i<5;i++){const x=(i-2)*1.02*DR,c=(q*.8+i*1.3)%6.5,C=[x,.12*DR*Math.sin(i*2.4),0],m=c<4.6?Math.cbrt(1-c/4.62):0,R=.26*DR;for(let j=0;j<44;j++){const v=TAU*j/44+q*.2;K.push(C[0]+R*1.35*Math.cos(v),C[1]+R*1.35*Math.sin(v),C[2],3.4,...ICE,.75)}
+      if(m){for(let j=0;j<70;j++){const o=orbits[i*70+j],u=(q*(.35+.5/m)*.6+o.u)%1,d=R*(m*.5+u*.8);L.push(C[0]+d*(o.A[0]*Math.cos(o.p)+o.B[0]*Math.sin(o.p)),C[1]+d*(o.A[1]*Math.cos(o.p)+o.B[1]*Math.sin(o.p)),C[2]+d*(o.A[2]*Math.cos(o.p)+o.B[2]*Math.sin(o.p)),3,...mix3([1,.5,.3],WHITE,1-m),(1-u)*(1.1-.8*m))}
+        const rim=[];for(let k=0;k<=40;k++){const z=TAU*k/40,p=E(R*.5*m*Math.cos(z),R*.5*m*Math.sin(z));rim.push(p.map((v,j)=>v+C[j]))}const fan=(k,c)=>{const G=[...C,1,...c,1];for(const p of rim)G.push(...p.map((v,j)=>C[j]+(v-C[j])*k),1,...c,1);put(G,gl.TRIANGLE_FAN,3)};fan(1.12,mix3([1,.55,.3],WHITE,1-m));fan(1,[0,0,0])}
+      else{const u=(c-4.6)/1.9;for(let j=0;j<150;j++){const o=orbits[i*150+j],d=R*(.2+u*4.2*(.55+.45*o.v));L.push(C[0]+d*(o.A[0]*Math.cos(o.p)+o.B[0]*Math.sin(o.p)),C[1]+d*(o.A[1]*Math.cos(o.p)+o.B[1]*Math.sin(o.p)),C[2]+d*(o.A[2]*Math.cos(o.p)+o.B[2]*Math.sin(o.p)),4,...(j%3?WHITE:MINT),Math.max(0,1-u))}if(u<.4)L.push(...C,70*(1-u*2.4),1,.95,.88,.9)}}
+    put(K,gl.POINTS,1);put(L,gl.POINTS,1);note="Drawn enormously enlarged"}
+  if(s.tiers){const J=[[.42,ICE,"Archives",40,-.5],[1.15,AMB,"Shared thinking",110,.95],[1.95,[1,.84,.6],"Power collectors",190,-1.15],[2.95,[.45,.5,.95],"Slow, cold work",300,.62]];ball(.2*DR,E);J.forEach(([r,c,n,k,w],i)=>{const L=[];for(let j=0;j<k*3;j++){const o=orbits[j+i*300],v=TAU*j/(k*3)+q*.5/Math.pow(r+.3,1.5),R=r*DR*(1+.05*(i?1:.4)*(o.u-.5)*2);L.push(...polar(R,v,.045*r*DR*o.g[0]*(i?1:.3)),i?3.8:4.6,...c,.95)}put(L,gl.POINTS,1);if(innerWidth>760)labels.push([n,polar(r*DR,w,i?0:.3*DR),i?"plain":"plain up"])})}
+  if(s.small){const T=2.9,i=Math.floor(q/T)%7,u=q%T/T,z=u<.2?Math.pow(.06,1-ease(u/.2)):u>.86?1+5*ease((u-.86)/.14):1,al=u<.2?ease(u/.2):u>.86?1-ease((u-.86)/.14):1,L=[],P=[],w=i===2||i===5?.6*Math.sin(q*.8):q*.5,c=Math.cos(w),d=Math.sin(w),X_=([x,y,k])=>[(x*c+k*d)*z*DR,y*z*DR,(k*c-x*d)*z*DR],ln=(a,b,k,o=.85)=>L.push(...X_(a),1,...k,o*al,...X_(b),1,...k,o*al),pt=(a,h,k,o=1)=>P.push(...X_(a),h*Math.min(1.6,z),...k,o*al);
+    if(i===0){const B_=(x,y,k,a,b,e)=>{const V_=[0,1,2,3,4,5,6,7].map(j=>[x+(j&1?a:-a),y+(j&2?b:-b),k+(j&4?e:-e)]);for(const[m,n]of[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]])ln(V_[m],V_[n],AMB)};for(const x of[-.5,.5])for(let j=0;j<3;j++)B_(x,-.55+.36*j,0,.17,.17,.2);B_(0,.53,0,.78,.13,.24)}
+    if(i===1)for(let j=0;j<64;j++){const y=-.95+1.9*j/63,t=j*.3,a=[.36*Math.cos(t),y,.36*Math.sin(t)],b=[-a[0],y,-a[2]];pt(a,8,ICE);pt(b,8,AMB);if(j%3===0)ln(a,b,j%2?MINT:CORAL,.7)}
+    if(i===2){const V_=[];for(let j=0;j<6;j++){const t=TAU*j/6,a=[.42*Math.cos(t),.42*Math.sin(t),0],b=[.76*Math.cos(t),.76*Math.sin(t),0];V_.push(a);ln(a,b,WHITE,.7);pt(a,26,AMB);pt(b,16,ICE)}V_.forEach((a,j)=>{ln(a,V_[(j+1)%6],WHITE);if(j%2)ln(a.map(v=>v*.86),V_[(j+1)%6].map(v=>v*.86),WHITE,.7)})}
+    if(i===3){pt([0,0,0],16,AMB);for(let j=0;j<900;j++){const o=orbits[j],r=.42*Math.pow(-Math.log(1-o.u*.985),.6),k=Math.cos(o.p+q*(.6+o.v)),h=Math.sin(o.p+q*(.6+o.v));pt([0,1,2].map(m=>r*(k*o.A[m]+h*o.B[m])),3.2,ICE,.7)}}
+    if(i===4)for(let j=0;j<44;j++){const o=orbits[j],r=.44*Math.cbrt((j+.5)/44),f=FIB[Math.floor(j*3000/44)],k=.02*Math.sin(q*5+o.p);pt([f[0]*(r+k),f[1]*(r+k),f[2]*(r+k)],24,j%2?AMB:ICE,.3)}
+    if(i===5){const V_=[0,1,2].map(j=>{const t=TAU*j/3+.35*Math.sin(q*1.7+j);return[.46*Math.cos(t),.46*Math.sin(t),.14*Math.sin(q*2+j*2)]});V_.forEach((a,j)=>{const b=V_[(j+1)%3];let p=a;for(let k=1;k<=40;k++){const e=k/40,y=.05*Math.sin(e*40-q*7)*Math.sin(Math.PI*e),n=a.map((v,m)=>v+(b[m]-v)*e+(m===2?y:y*.6));ln(p,n,WHITE,.75);p=n}pt(a,34,[CORAL,MINT,ICE][j])})}
+    if(i===6){const f=(x,k)=>-.55*Math.exp(-(x*x+k*k)*3.2)+.05*Math.sin(5*Math.hypot(x,k)-q*3)+.12;for(let a=-9;a<=9;a++)for(let b=-9;b<9;b++){const x=a/9,y0=b/9,y1=(b+1)/9;ln([x,f(x,y0),y0],[x,f(x,y1),y1],ICE,.6);ln([y0,f(y0,x),x],[y1,f(y1,x),x],ICE,.6)}}
+    if(L.length)put(L,gl.LINES,0);if(P.length)put(P,gl.POINTS,1);note=SMALL[i][1];const e=$("wd");if(e)e.setAttribute("cx",14-SMALL[i][0]/35*(330-34))}
+  if(s.twin){const F=twins(),[k,hold_]=twinAt(q),L=[];for(const[x,y]of F[k])L.push(x*TW*DR,0,y*TW*DR,(innerWidth>760?1:.6)*Math.max(5.5,Math.min(13,120/(k+7))),...(hold_?AMB:ICE),hold_?1:.75);put(L,gl.POINTS,1);const n={0:1,8:4,24:16,56:64}[k];note=k===0?"One shape":n?`Step ${k}, ${n} copies`:`Step ${k}`}
+  if(s.land){const R=1.55*DR,y=Math.min(11,1+(q%16)*.85),n=2**(Math.floor(y)-1),L=[],K=[...E(-.3*R,.35*R),1,.3,.27,.25,1];ball(R,E,[.3,.27,.25]);for(let k=0;k<=72;k++)K.push(...E(R*Math.cos(TAU*k/72),R*Math.sin(TAU*k/72)),1,.07,.062,.058,1);put(K,gl.TRIANGLE_FAN,3);for(let i=0;i<LAND.length;i++){const p=LAND[i],c=p[0]*B[0]+p[1]*B[1]+p[2]*B[2];if(c<.03)continue;const on=i<n,w=on&&i>=n/2&&n>1&&y%1<.45;L.push(p[0]*R*(on?1.012:1),p[1]*R*(on?1.012:1),p[2]*R*(on?1.012:1),on?7.5:3.6,...(w?MINT:on?AMB:[.6,.54,.5]),on?1:.25+.4*c)}put(L,gl.POINTS,1);note=`Year ${Math.floor(y)}, ${n.toLocaleString("en-GB")} ${n===1?"factory":"factories"}`}
+  if(s.drain){const R=2*DR,i=Math.floor(q/5)%3,[T,share,col]=[[12,"a trillionth of the Sun's output",[.45,.5,.85]],[390,"a millionth of the Sun's output",[1,.55,.35]],[1000,"a 23,000th of the Sun's output",[1,.78,.45]]][i],L=[],K=[],a0=-1.95,S0=polar(R,a0);
+    for(const p of FIB){const c=p[0]*B[0]+p[1]*B[1]+p[2]*B[2];K.push(p[0]*R,p[1]*R,p[2]*R,4.2,...col,c>0?.4:.85)}put(K,gl.POINTS,1);
+    for(let j=0;j<64;j++){const t=Math.acos(1-2*(j+.5)/64),f=j*2.39996,e=polar(1,a0),u=polar(1,a0+Math.PI/2),P=[0,1,2].map(m=>R*(e[m]*Math.cos(t)+Math.sin(t)*(u[m]*Math.cos(f)+(m===1?Math.sin(f):0))));for(let k=0;k<24;k++){const g=.1+.4*Math.pow(.5+.5*Math.sin(k*.5-q*4+j),6);for(const z of[k/24,(k+1)/24])L.push(...S0.map((v,m)=>v+(P[m]-v)*z),1,...ICE,g)}}
+    for(let k=0;k<40;k++){const g=.55+.45*Math.sin(k*.5-q*4);for(const z of[k/40,(k+1)/40])L.push(...S0.map(v=>v*(1-z)),1,...AMB,g)}
+    put(L,gl.LINES,0);put([...S0,20,...col,1],gl.POINTS,1);ball(.075*DR,E,AMB);{const Z=[];for(let k=0;k<=48;k++)Z.push(...E(.08*DR*Math.cos(TAU*k/48),.08*DR*Math.sin(TAU*k/48)),1,...AMB,1);put(Z,gl.LINE_STRIP,0)}labels.push(["Black hole",[0,.13*DR,0],"plain up"],["Machine",[S0[0],S0[1]+.08*DR,S0[2]],"plain up"]);note=`At ${T.toLocaleString("en-GB")} K, ${share} at most`}
+  if(s.bomb){const R=22*DR,c=q%17,T=1.6,n=Math.min(7,Math.floor(c/T)),open=c>7*T,k=c/T%1,r=(k<.5?22-40*k:2+40*(k-.5))*DR,al=open?0:.06+.11*n,cl=mix3(ICE,AMB,n/7),L=[];
+    mesh(()=>R,B,-1,[.75,.78,.9],.26);if(al)mesh(()=>r,B,-1,cl,al);ball(horizon(.998)*DR,E,cl);if(al)mesh(()=>r,B,1,cl,al);mesh(()=>R,B,1,[.75,.78,.9],.22);
+    if(open){const e=c-7*T,fade=1-ease((e-4)/1.6);for(let j=0;j<420;j++){const o=orbits[j],z=(o.u*60+e*16)%60;if(z>e*16)continue;const h=.4+z*.09;L.push(...polar((1.5+z)*DR,1.15,o.g[0]*h*DR*.35).map((v,m)=>v+(m===1?0:o.g[1]*h*DR*.2)),4,...AMB,.85*fade*(1-z/64))}if(L.length)put(L,gl.POINTS,1)}
+    labels.push(["Mirror",[0,R*1.02,0],"plain up"]);if(open||n<1||r>9*DR)labels.push(["Black hole",[0,2.4*DR,0],"plain up"]);note=open?"The mirror opens and lets the energy out":n?`Echo ${n}`:"A weak wave sets out"}
+  if(s.beacon){const v=TAU*q/9.12,L=[];for(let i=0;i<58;i++){const r=9+i*2.4;for(let j=0;j<120;j++){const w=TAU*(j+i%2*.5)/120,h=Math.cos(2*(w-v+r/14.7)),g=Math.max(0,h);L.push(...polar(r*DR,w,3.2*DR*h),3+3*g,...mix3([.36,.4,.72],ICE,g),(.2+.8*g*g)*Math.min(1,75/r)*(1-i/80))}}put(L,gl.POINTS,1);ball(2*DR,E);circle(6*DR,ICE,.35);put([...polar(6*DR,v),17,...AMB,1],gl.POINTS,1);labels.push(["Black hole and machine",[0,9*DR,0],"plain up"]);note="Real speed"}
+  return note}
+const mark_=()=>labels.push(["Black hole",[0,0,0],"hole"]);
+/* how many seconds pass far away for one second on a circular orbit of radius r, and the energy of that orbit per unit of mass */
+const slowed=(r,a)=>(1+a/r**1.5)/Math.sqrt(1-3/r+2*a/r**1.5),bound=(r,a)=>(1-2/r+a/r**1.5)/Math.sqrt(1-3/r+2*a/r**1.5);
+const SMALL=[[0,"Objects of human size"],[-7,"Genes"],[-9,"Molecules"],[-11,"Single atoms"],[-15,"The cores of atoms"],[-18,"The smallest particles"],[-35,"Space and time"]];
+/* each square is lit when an odd number of its four neighbours were lit one step before. Any shape 7 squares wide is copied after 8 steps */
+const TW=.03;let TWIN=null;const twins=()=>{if(TWIN)return TWIN;const pic=["..###..",".#...#.","##.#.##","#.###.#","##.#.##",".#...#.","#.#.#.#"],N=150,o=N/2-3;let g=new Uint8Array(N*N);pic.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==="#")g[x+o+N*(y+o)]=1}));const list=g=>{const a=[];for(let i=0;i<g.length;i++)if(g[i])a.push([i%N-N/2,Math.floor(i/N)-N/2]);return a},F=[list(g)];
+  for(let k=0;k<56;k++){const h=new Uint8Array(N*N);for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=x+N*y;h[i]=g[i-1]^g[i+1]^g[i-N]^g[i+N]}g=h;F.push(list(g))}if([[8,4],[24,16],[56,64]].some(([k,n])=>F[k].length!==n*F[0].length))console.error("The shape was not copied");return TWIN=F};
+const twinAt=q=>{let c=q%17.5;for(const[a,b,h]of[[0,8,1.6],[8,24,1.6],[24,56,1.6]]){if(c<h)return[a,1];c-=h;const T=(b-a)/12+.5;if(c<T)return[Math.min(b,a+1+Math.floor(c/T*(b-a))),0];c-=T}return[56,1]};
+/* places on a small moon, nearest to the first factory first */
+const LAND=FIB.map(p=>p.slice(0,3)).sort((a,b)=>{const S=[.2,.3,.93];return(b[0]*S[0]+b[1]*S[1]+b[2]*S[2])-(a[0]*S[0]+a[1]*S[1]+a[2]*S[2])});
+const DIAL=[1.23697,3.2,6,11];
+/* a machine that climbs from the inner edge to 100 gravitational radii */
+const climbAt=(q,raw)=>{const c=raw?q:q%16,r=isco(.998)*Math.pow(100/isco(.998),ease((c-1.5)/11.5));let w=0;for(let j=0;j<60;j++){const z=c*j/60,R=isco(.998)*Math.pow(100/isco(.998),ease((z-1.5)/11.5));w+=c/60*3.4/Math.pow(R,.42)}return[r,w]};
+/* a ring that leaves the inner edge before the gas comes and returns afterwards */
+const fleeAt=q=>{const c=q%25,i=isco(.6),up=ease((c-4)/5)*(1-ease((c-18.5)/4.5)),r=i*Math.pow(406/i,up);return{r,gas:c>9&&c<17?.95:0,t:c<4?"Quiet. Machines at the inner edge":c<9?"Gas is on its way. Climbing":c<18.5?"Feeding dimly. Waiting 12 million km out":c<23?"The gas has gone. Going back":"Quiet. Machines at the inner edge"}};
+/* rings close enough to be ray traced: [radius, half width, pieces, angle, colour]. Also the camera distance and gas for scenes that change them. */
+function NEAR(s,t,a){const q=st.t,w=(r,a,T)=>T/(TG()*(r**1.5+a)),bead=(r,h,n,T,c,k=1)=>[r,h,n,w(r,s.a,T)%TAU,c.map(v=>v*k)];
+  if(s.dial)return{rings:DIAL.map((r,i)=>{const f=t/slowed(r,.998)%1;return bead(r,i?.2+.012*r:.13,[0,26,38,54][i],t*.2,i?AMB:ICE,.22+1.1*Math.exp(-5*f))})};
+  if(s.vault||s.swap){const far=q%15>8.5,i=isco(.998);return{jump:far?(s.vault?130:au(1350)):8,rings:[bead(i,.12,0,0,s.vault?ICE:AMB,.9+.15*Math.sin(q*1.3))]}}
+  if(s.mail)return{rings:[bead(isco(.998),.14,0,0,ICE)]};
+  if(s.track){const r=isco(a);return{rings:[[r,.05+.045*r,0,0,ICE],[6,.07,0,0,[.42,.4,.38]]]}}
+  if(s.twin){const k=twinAt(q)[0];return{R:(k+7)*TW*DR*1.35,rings:[]}}
+  if(s.climb)return{R:Math.max(7,climbAt(q)[0]*1.3),rings:[bead(isco(.998),.13,0,0,ICE,.8),...(climbAt(q)[0]<14?[[climbAt(q)[0],.1+.05*climbAt(q)[0],1,(climbAt(q)[1]+Math.PI)%TAU,AMB]]:[])]};
+  if(s.flee){const f=fleeAt(q);return{R:Math.max(f.gas||q%25>17?34:15,f.r*1.27),gas:f.gas,rings:f.r<35?[[f.r,.12+.045*f.r,24,q*.6%TAU,ICE]]:[]}}
+  return{rings:[]}}
+/* balls on a grid, after Margolus 1984. Cells are taken in blocks of four. One ball crosses its block, two on a diagonal swap to the other diagonal. */
+const BN=78;let BBM=null;const bbm=()=>{if(BBM)return BBM;let g=new Uint8Array(BN*BN);for(let y=0;y<BN;y+=2)for(let x=0;x<BN;x+=2){const d=Math.hypot(x+1-BN/2,y+1-BN/2);if(d>12&&d<22){const k=Math.floor(rnd()*4);g[x+(k&1)+BN*(y+(k>>1))]=1}}
+  const list=g=>{const o=[];for(let i=0;i<g.length;i++)if(g[i])o.push(i%BN+.5,Math.floor(i/BN)+.5);return o},F=[list(g)],step=(g,f)=>{const o=new Uint8Array(BN*BN),m=v=>(v+BN)%BN;for(let y=f;y<BN+f;y+=2)for(let x=f;x<BN+f;x+=2){const I=[m(x)+BN*m(y),m(x+1)+BN*m(y),m(x)+BN*m(y+1),m(x+1)+BN*m(y+1)],v=I.map(i=>g[i]),n=v[0]+v[1]+v[2]+v[3],turn=n===1,swap=n===2&&v[0]===v[3];I.forEach((i,j)=>o[i]=turn?v[3-j]:swap?1-v[j]:v[j])}return o};
+  const G0=g;for(let k=0;k<110;k++){g=step(g,k%2);F.push(list(g))}let b=g;for(let k=109;k>=0;k--)b=step(b,k%2);if(b.some((v,i)=>v!==G0[i]))console.error("The grid did not run back to its start");return BBM=F};
+/* angle turned by gas held at radius r by the drag of space alone, added up frame by frame while the spin changes */
+const TURN=new Float32Array(420);let turnAt=0;function spin9(i,r,a){const n=st.t;if(i===0){scene.h=Math.max(0,Math.min(.1,n-turnAt));turnAt=n}return TURN[i]+=scene.h*6*2*a/(r**3+a*a*r+2*a)}
+const dilate=a=>{const r=isco(a),q=r**1.5;return(1+a/q)/Math.sqrt(1-3/r+2*a/q)};
+
+/* ---------- Charts ---------- */
+const W=330,svg=(h,b,t)=>`<svg class="plot" viewBox="0 0 ${W} ${h}" role="img" aria-label="${t}">${b}</svg>`;
+const CX=l=>44+(l+1)/4*(W-56),CY=T=>92-(Math.log10(T)-.7)/2.6*84;
+const CHART={
+  warm(){const x=l=>CX(l),d="M"+[-1,3].map(l=>x(l)+" "+CY(warmth(1,10**l)).toFixed(1)).join("L");
+    return svg(122,`<rect class="band" x="${x(-1)}" width="${x(3)-x(-1)}" y="${CY(1259)}" height="${CY(114)-CY(1259)}"/><text x="${x(3)-6}" y="${CY(330)}" text-anchor="end">Brightest where Webb can look</text>`+[10,100,1000].map(T=>`<line class="ax" x1="${x(-1)}" x2="${x(3)}" y1="${CY(T)}" y2="${CY(T)}"/><text x="38" y="${CY(T)+4}" text-anchor="end">${T.toLocaleString("en-GB")} K</text>`).join("")+`<path class="fit" d="${d}"/><circle class="dot" id="wd" r="5"/>`+[-1,0,1,2,3].map(l=>`<text x="${x(l)}" y="112" text-anchor="${l===3?"end":"middle"}">${(10**l).toLocaleString("en-GB")}${l===3?" AU":""}</text>`).join(""),"Temperature of a swarm that gives off as much heat as the Sun, falling as the swarm gets larger")},
+  power(){const x=POWER.x,m=(v,a,b,c="in",y=0)=>`<circle class="${c}" cx="${x(v)}" cy="36" r="${c==="dot"?6:4.5}"/><text x="${x(v)}" y="${y||54}" text-anchor="${b}">${a}</text>`;
+    return svg(76,`<line class="ax" x1="10" x2="${W-6}" y1="36" y2="36"/>`+m(4e12,"First: Earth in 1964","start")+m(4e26,"Second: a star","middle")+m(4e37,"Third: a galaxy","end","in",72)+m(2.52e35,"This black hole at its brightest","end","dot",16),"Power on a scale where each step is ten times the last. A black hole of 20,000 Suns at its brightest falls between a star and a galaxy")},
+  naps(){const x=v=>12+v/NAPS.end*306;return svg(48,`<line class="ax" x1="12" x2="318" y1="16" y2="16"/>`+NAPS.o.map(o=>`<rect class="in" x="${x(o[0])}" width="${x(o[1])-x(o[0])}" y="9" height="14" rx="2"/>`).join("")+`<circle class="dot" id="wd" r="5" cx="12" cy="16"/><text x="12" y="42">Awake now</text><text x="318" y="42" text-anchor="end">The far future</text>`,"Spells awake along a line of time, with longer and longer gaps between them")},
+  clocks(){const c=(x,id,t)=>`<g transform="translate(${x} 40)"><circle r="33" class="fit"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(k=>`<line class="ax" y1="-30" y2="-26" transform="rotate(${k*30})"/>`).join("")}<g id="${id}"><line class="now" y2="-25" style="stroke-width:2.4"/></g><circle class="dot" r="3"/><text y="54" text-anchor="middle">${t}</text></g>`;return svg(100,c(88,"hf","Far away")+c(242,"hn","At the inner edge"),"Two clocks. The one at the inner edge of the disc turns 11 times more slowly than the one far away")},
+  barrow(){const x=l=>14-l/35*(W-34);return svg(64,`<line class="ax" x1="14" x2="${W-20}" y1="22" y2="22"/>`+SMALL.map(([l])=>`<circle class="in" cx="${x(l)}" cy="22" r="4"/>`).join("")+`<circle class="dot" id="wd" r="6.5" cx="14" cy="22"/><text x="8" y="48">1 metre</text><text x="${x(-15)}" y="48" text-anchor="middle">Core of an atom</text><text x="${W-8}" y="48" text-anchor="end">Space and time</text>`,"The seven steps of the Barrow scale placed by size, from one metre down to a ten million billion billion billionth of a billionth of a metre")},
+  dial(){const x=r=>30+Math.log(r/1.2)/Math.log(100/1.2)*(W-46),y=v=>84-v*72,P=[];for(let r=1.237;r<=100;r*=1.05)P.push(x(r).toFixed(1)+" "+y(1/slowed(r,.998)).toFixed(1));
+    return svg(112,[0,.5,1].map(v=>`<line class="ax" x1="30" x2="${W-16}" y1="${y(v)}" y2="${y(v)}"/><text x="24" y="${y(v)+4}" text-anchor="end">${v*100}%</text>`).join("")+`<path class="fit" d="M${P.join("L")}"/>`+DIAL.map(r=>`<circle class="dot" r="4.5" cx="${x(r)}" cy="${y(1/slowed(r,.998))}"/>`).join("")+`<text x="${x(1.237)}" y="106">37,000 km</text><text x="${x(100)}" y="106" text-anchor="end">3 million km</text>`,"Speed of a clock against its distance from the black hole. It is 9% at the inner edge and 98.5% at 3 million kilometres")},
+  tiers(){const x=k=>14+(Math.log10(k)-4)/8*(W-30),m=(k,a,b,y,c)=>`<circle style="fill:${c}" cx="${x(k)}" cy="42" r="5"/><text x="${x(k)}" y="${y}" text-anchor="${b}">${a}</text>`;
+    return svg(94,`<line class="ax" x1="10" x2="${W-8}" y1="42" y2="42"/>`+m(3.65e4,"Archives","start",22,"#9eb0ff")+m(2.95e6,"Shared thinking","middle",66,"#ffb85c")+m(1.5e8,"Power","middle",22,"#ffd699")+m(1.5e11,"Slow, cold work","end",66,"#7380f2")+`<text x="10" y="84">37,000 km</text><text x="${W-8}" y="84" text-anchor="end">1,000 AU</text>`,"Four jobs placed by distance from the black hole. Each step along the line is ten times farther out")},
+  odds(){const x=v=>W/2+v/3*(W/2-10);return svg(64,`<line class="ax" x1="10" x2="${W-10}" y1="26" y2="26"/><line class="now" x1="${W/2}" x2="${W/2}" y1="14" y2="38"/><circle class="dot" r="6" cx="${x(-.72)}" cy="26"/><text x="10" y="54">Against the idea</text><text x="${W/2}" y="54" text-anchor="middle">Even</text><text x="${W-10}" y="54" text-anchor="end">For the idea</text><text x="${x(-.72)}" y="10" text-anchor="middle">Today</text>`,"A scale from against to for, with today's score slightly on the against side")}};
+
+/* ---------- Tour ---------- */
+const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,doi=(d,t)=>link("https://doi.org/"+d,t),arx=(d,t)=>link("https://arxiv.org/abs/"+d,t);
+const REF={inoue:arx("1112.5519","Inoue & Yokoo 2011"),hab:doi("10.1038/s41586-024-07511-z","Häberle et al. 2024"),ban:doi("10.1051/0004-6361/202451763","Bañares-Hernández et al. 2025"),eht:doi("10.3847/2041-8213/ab0ec7","Event Horizon Telescope 2019"),
+  thorne:doi("10.1086/152991","Thorne 1974"),bpt:doi("10.1086/151796","Bardeen et al. 1972"),pen:doi("10.1038/physci229177a0","Penrose & Floyd 1971"),opat:doi("10.1119/1.4966905","Opatrný et al. 2017"),wr20:doi("10.2298/SAJ2000001W","Wright 2020"),wr14:doi("10.1088/0004-637X/792/1/27","Wright et al. 2014"),
+  mci:doi("10.1093/mnras/stag100","McInnes 2026"),chen:doi("10.3847/1538-4357/ae5242","Chen et al. 2026"),mah:doi("10.3847/1538-4357/ae2ad4","Mahida et al. 2026"),gp:doi("10.3847/2041-8213/adfd4a","González Prieto et al. 2025"),rees:doi("10.1038/333523a0","Rees 1988"),
+  lacki:doi("10.3847/1538-4357/adccc5","Lacki 2025"),hug:doi("10.1086/375495","Hughes & Blandford 2003"),nar:doi("10.1093/mnras/stac285","Narayan et al. 2022"),lisa:arx("2402.07571","Colpi et al. 2024"),
+  dy60:doi("10.1126/science.131.3414.1667","Dyson 1960"),kar:link("https://ui.adsabs.harvard.edu/abs/1964SvA.....8..217K/abstract","Kardashev 1964"),pen69:doi("10.1023/A:1016578408204","Penrose 1969"),chr:doi("10.1103/PhysRevLett.25.1596","Christodoulou 1970"),chru:doi("10.1103/PhysRevD.4.3552","Christodoulou & Ruffini 1971"),mtw:"Misner, Thorne & Wheeler 1973",th94:"Thorne 1994",
+  bek:doi("10.1103/PhysRevD.7.2333","Bekenstein 1973"),haw:doi("10.1038/248030a0","Hawking 1974"),page:doi("10.1103/PhysRevD.13.198","Page 1976"),bz:doi("10.1093/mnras/179.3.433","Blandford & Znajek 1977"),tpm:"Thorne, Price & Macdonald 1986",tch:doi("10.1111/j.1745-3933.2011.01147.x","Tchekhovskoy et al. 2011"),dy79:doi("10.1103/RevModPhys.51.447","Dyson 1979"),kra:doi("10.1086/308434","Krauss & Starkman 2000"),
+  brad:link("https://gwern.net/doc/ai/1999-bradbury-matrioshkabrains.pdf","Bradbury 1999"),wr23:doi("10.3847/1538-4357/acf44f","Wright 2023"),rei:doi("10.1016/j.actaastro.2026.04.003","Reiss & Feng 2026"),cir:doi("10.1016/j.newast.2006.04.003","Ćirković & Bradbury 2006"),sma:doi("10.1016/j.actaastro.2011.11.006","Smart 2012"),lub:arx("1604.01356","Lubin 2016"),hoa:doi("10.3847/1538-4357/aa5da6","Hoang et al. 2017"),fre:link("https://www.rfreitas.com/Astro/ReproJBISJuly1980.htm","Freitas 1980"),sua:doi("10.1093/mnras/stae1186","Suazo et al. 2024"),cri:"Criswell 1985",sco:doi("10.1093/mnras/stad1617","Scoggins & Kipping 2023"),lan:link("https://ntrs.nasa.gov/citations/19940022867","Landis 1998"),car:doi("10.3847/1538-3881/ab31a3","Carroll-Nellenback et al. 2019"),
+  ama:doi("10.1126/science.253.5022.856","Amato 1991"),bos:doi("10.1007/s11023-012-9281-3","Bostrom 2012"),lnd:doi("10.1147/rd.53.0183","Landauer 1961"),ber:doi("10.1038/nature10872","Bérut et al. 2012"),ben:doi("10.1147/rd.176.0525","Bennett 1973"),frt:doi("10.1007/BF01857727","Fredkin & Toffoli 1982"),mar:doi("10.1016/0167-2789(84)90252-5","Margolus 1984"),llo:doi("10.1038/35023282","Lloyd 2000"),
+  jup:link("https://simulation-argument.com/pdf/anders-sandberg-jupiter-brains.pdf","Sandberg 1999"),cho:doi("10.1126/science.1192720","Chou et al. 2010"),zha:doi("10.1103/PhysRevLett.112.033901","Zhang et al. 2014"),pou:doi("10.1103/PhysRevLett.4.337","Pound & Rebka 1960"),sch:arx("1910.00940","Schnittman 2019"),b70:doi("10.1038/226064a0","Bardeen 1970"),sha:link("https://ui.adsabs.harvard.edu/abs/1973A%26A....24..337S/abstract","Shakura & Sunyaev 1973"),
+  fwd:doi("10.2514/3.26287","Forward 1991"),gar:arx("2608.31153","Garrett 2026"),aes:arx("1705.03394","Sandberg et al. 2016"),bhr:doi("10.1007/s10701-019-00289-5","Bennett et al. 2019"),dva:doi("10.1017/S1473550423000186","Dvali & Osmanov 2023"),alv:doi("10.1103/PhysRevLett.133.041401","Álvarez-Domínguez et al. 2024"),pag25:arx("2505.16202","Page 2025"),znj:doi("10.1093/mnras/185.4.833","Znajek 1978"),dam:doi("10.1103/PhysRevD.18.3598","Damour 1978"),haw71:doi("10.1103/PhysRevLett.26.1344","Hawking 1971"),ren:arx("2501.05152","Ren et al. 2025"),frm:link("http://www.molecularassembler.com/KSRM/2.2.1.htm","Freitas & Merkle 2004"),sly:doi("10.1007/978-94-009-5462-5_40","Slysh 1985"),har:link("https://ui.adsabs.harvard.edu/abs/1975QJRAS..16..128H","Hart 1975"),tip:link("https://ui.adsabs.harvard.edu/abs/1980QJRAS..21..267T","Tipler 1980"),jon:link("https://www.osti.gov/servlets/purl/5746675","Jones 1985"),gra:arx("1605.09187","Gray 2015"),
+  mc25:doi("10.1093/mnras/staf028","McInnes 2025"),hsi:arx("2106.15181","Hsiao et al. 2021"),pt:doi("10.1038/238211a0","Press & Teukolsky 1972"),card:arx("hep-th/0404096","Cardoso et al. 2004"),crom:arx("2503.24034","Cromb et al. 2025"),abr:arx("1903.10698","Abramowicz et al. 2020"),
+  bar:"Barrow 1998",vid:arx("1104.4362","Vidal 2011"),neu:link("https://archive.org/details/theoryofselfrepr00vonn_0","von Neumann 1966"),amo:doi("10.1016/S0022-0000(71)80009-0","Amoroso & Cooper 1971"),mox:doi("10.1126/sciadv.abp8636","Hoffman et al. 2022"),nas:link("https://ntrs.nasa.gov/citations/19830007077","Freitas & Gilbreath 1982"),bor:doi("10.1016/j.actaastro.2021.03.004","Borgue & Hein 2021"),joh:doi("10.1088/0004-637X/722/2/1373","Johnson & Pilachowski 2010")};
+const pcent=a=>a>.99?(a*100).toFixed(1):Math.round(a*100);
+const YR=3.156e7,DAY=86400,au=n=>n*AU();
+const TOUR=[],PARTS=[];
+const part=(name,...stages)=>{PARTS.push(name);for(const s of stages)TOUR.push(Object.assign(s,{part:PARTS.length}))};
+part("The black hole",
+ {k:"i",r:46,pitch:9,a:.6,gas:1,ring:34,rate:1,h:"A black hole put to use",p:`<p>Physicists have asked since 1969 what an advanced civilisation could do with a black hole. ${REF.inoue} and ${REF.hsi} studied power collectors around one.</p><p>This page tests the idea at a real place, the centre of the star cluster Omega Centauri. No sign of such machines has been found there.</p><p>Every stage carries one of three marks:</p><ul class="kinds"><li><i class="m"></i>Measured</li><li><i class="c"></i>Calculated from known physics</li><li><i class="i"></i>Imagined</li></ul>`},
+ {k:"m",r:17,pitch:0,a:.07,drift:1,h:"The evidence for a black hole",p:`<p>Seven stars at the centre of the cluster move so fast that they should have escaped. ${REF.hab} conclude that a black hole of at least 8,200 Suns holds them there.</p><p>${REF.ban} disagree. They favour a crowd of smaller dark objects.</p><p>The rest of this page assumes one black hole of 20,000 Suns. With no gas around it, you would see it only by the starlight it blocks and bends. The seven stars are too far out to show in this view.</p>`},
+ {k:"c",r:15,pitch:0,a:0,moon:1,h:"How large it would be",p:`<p>The dark circle is called the shadow. Light aimed inside it falls into the black hole.</p><p>For 20,000 Suns the shadow is about 307,000 km wide. That is four fifths of the way from Earth to the Moon. Both are drawn below it to the same scale.</p><p>${REF.eht} made the first picture of such a shadow. That black hole is more than 300,000 times heavier than this one.</p>`},
+ {k:"c",r:24,pitch:11,a:0,gas:1,rate:1,h:"Power from falling gas",p:`<p>Gas that spirals into a black hole forms a flat disc, heats up and shines. Without spin, about 6% of the gas's mass becomes light. Nuclear fusion in the Sun manages 0.7%.</p><p>The disc turns at its real speed. Its inner edge goes round in about 9 seconds. The left side looks brighter because the gas there moves towards you.</p><p>The arch above the shadow is the far side of the disc, seen by bent light. This gas is imagined. None has been detected.</p>`},
+ {k:"c",r:17,pitch:11,sweep:1,gas:1,rate:1,h:"What spin adds",p:`<p>A spinning black hole drags the space around it. ${REF.bpt} showed that gas can then circle much closer in before it falls. The closest orbit that lasts is called the inner edge.</p><p>It gives up more energy on the way. ${REF.thorne} found that a black hole spun up by its own disc turns about 30% of the gas's mass into light.</p><p>The spin of this black hole has never been measured. Here it rises and falls.</p>`});
+part("How the idea grew",
+ {k:"i",rau:2.75,pitch:20,star60:1,nohole:1,rate:.12*YR,h:"Collectors around a star",p:`<p>The idea began with stars. ${REF.dy60} asked how a civilisation could use all the light of its sun. He credited a 1937 novel, Star Maker by Olaf Stapledon.</p><p>His answer was to take a planet as heavy as Jupiter apart and spread it around the star, at twice Earth's distance from the Sun. The pieces would catch the light and give off heat.</p><p>Dyson told astronomers to look for that heat. ${REF.sua} checked five million stars this way and picked out seven for a closer look. Radio images later showed a distant galaxy behind one of them (${REF.ren}).</p>`},
+ {k:"c",r:25,pitch:12,a:.6,gas:1,rate:1,chart:"power",h:"Counting by power",p:`<p>${REF.kar} ranked civilisations by the power they use. The first type uses about as much as people on Earth did then. The second uses the power of a star, and the third that of a whole galaxy.</p>`,q:`<p>A black hole of 20,000 Suns, fed as fast as it can take gas, would shine like 660 million Suns. It falls between the second type and the third.</p>`},
+ {k:"i",sc:1,r:2300,pitch:16,small:1,nohole:1,nobar:1,chart:"barrow",h:"Counting by smallness",p:`<p>${REF.bar} turned the count around. He ranked civilisations by the smallest thing they can control.</p>`,q:`<p>The first step is to build with objects of human size. Genes, molecules, atoms, the cores of atoms and the smallest particles come next. The last step is space and time.</p><p>${REF.vid} set this scale beside Kardashev's and argued that black holes would draw a civilisation that is far along on both.</p>`},
+ {k:"c",sc:1,r:5900,pitch:24,rope:1,nohole:1,h:"Power on a rope",p:`<p>${REF.pen69} imagined a civilisation that had built a structure around a spinning black hole. It lowers a weight on a rope and gains energy, as a falling weight drives a clock.</p><p>Inside the pale mesh, space itself is dragged round and nothing can stand still. A second structure that turns with the black hole lowers the weight into this region.</p><p>Let go in the right way, the weight gives back more energy than its whole mass. The extra comes from the spin.</p><p>Ropes and weights belong to the first step of the Barrow scale. Building anything so large is the difficulty.</p>`},
+ {k:"c",sc:1,r:3300,pitch:20,unspin:1,nohole:1,h:"The energy in the spin",p:`<p>${REF.chr} and ${REF.chru} worked out how much energy could be taken from a black hole in this way. The limit is 29% of its mass.</p><p>For this black hole, at the highest spin, that is as much as 9 million Suns give off in their lifetimes. ${REF.pen} described ways to collect it.</p><p>Here the spin is slowly used up. The mass falls, but the area of its surface, the point of no return, stays the same. That is the best case. Any waste makes the area grow. ${REF.haw71} showed that it can never shrink, if quantum effects are left out.</p><p>The last step of the Barrow scale is control of space and time. Slowing a black hole does change the space around it, though only in a crude way.</p>`},
+ {k:"i",sc:1,r:7600,pitch:27,city:1,nohole:1,h:"A city run on rubbish",p:`<p>This scene comes from a textbook. ${REF.mtw} pictured a city on a frame around a spinning black hole.</p><p>Shuttles carry rubbish down and throw it in against the spin. The kick sends them back faster than they left, and the city turns that speed into electricity. It gains the energy of the rubbish's whole mass, and some of the spin too.</p><p>A million tonnes a day would give about 50 million times the power that people use now. Kip Thorne later opened a popular book with an imagined voyage to black holes (${REF.th94}).</p>`},
+ {k:"c",sc:1,r:3500,pitch:14,bits:1,nohole:1,h:"The largest memory",p:`<p>${REF.bek} argued that a black hole keeps a hidden record of what falls in. The size of the record depends on the area of its surface.</p><p>This black hole could hold about 6 × 10<sup>85</sup> bits, or answers to yes and no questions. That is far more than the number of atoms in all visible galaxies.</p><p>Reading it back is the problem. ${REF.haw} found that black holes give off a very faint glow. From the rates in ${REF.page}, this one would need about 10<sup>80</sup> years to glow away. Whether the record comes back is still argued.</p>`},
+ {k:"c",r:44,pitch:8,a:.95,gas:.9,field:1,rate:1,h:"A dynamo in space",p:`<p>${REF.bz} found a more practical way to use the spin. A magnetic field around the black hole is twisted as space turns, and it carries energy away along the axis.</p><p>${REF.znj} and ${REF.dam} showed that the edge of a black hole acts like a surface that conducts electricity, as part of a generator does. ${REF.tpm} built a full picture of black holes on this.</p><p>In computer models by ${REF.tch}, a black hole at 99% of the highest spin sent out 40% more energy than the gas brought in.</p>`},
+ {k:"c",sc:1,r:26500,pitch:16,bomb:1,nohole:1,h:"A mirror around the spin",p:`<p>Some waves come back from a spinning black hole stronger than they went in. The extra energy comes from the spin. Yakov Zel'dovich predicted this in 1971 for any spinning body that absorbs waves. ${REF.pt} pictured a mirror all round that sends them back again and again.</p><p>The waves would grow until the mirror burst. They called this a black hole bomb. ${REF.card} worked out how fast it grows, and suggested that it could also be run as a power station.</p><p>${REF.crom} made a small version in a laboratory with a spinning metal cylinder.</p>`},
+ {k:"i",rau:1.35,pitch:18,naps:1,chart:"naps",rate:0,h:"Thinking for ever",p:`<p>${REF.dy79} asked whether life could go on for ever while the universe cools. A thought costs less energy when the surroundings are colder.</p>`,q:`<p>The trick is to sleep for longer and longer spells. By Dyson's sums, a society like the human one could then last for ever on as much energy as the Sun gives off in eight hours.</p><p>${REF.kra} argued that no civilisation can last for ever, even if the expansion of the universe does not speed up. A black hole offers a cold place now, but only a small one.</p>`});
+part("Building it here",
+ {k:"c",r:23,pitch:86,a:0,rays:1,h:"A cold place for waste heat",p:`<p>Every machine gives off waste heat, which needs somewhere colder to go. A black hole of this mass is only about 3 trillionths of a degree above absolute zero.</p><p>${REF.opat} worked out how life could run on the difference between a black hole and the warmer sky. The supply is small. Around this one it would be at most a two-hundredth of the power people use now.</p><p>The lines are rays of light. The amber ones are aimed close enough to fall in. Heat sent along them would never come back.</p>`},
+ {k:"c",sc:1,r:2500,pitch:14,drain:1,nohole:1,nobar:1,h:"A very small drain",p:`<p>A black hole is cold, but it is a small target. From as far away as Earth is from the Sun (1 AU), this one would look about as wide as a coin 11 metres away.</p><p>That limits how much heat it can take in. No mirror or lens gets round the limit. Only hotter machines can push in more waste heat.</p><p>A swarm at 390 K could lose at most a millionth of the Sun's output this way, whatever its size. That is still about 20 million times the power people use now. K counts degrees above absolute zero.</p>`},
+ {k:"c",r:125,pitch:24,a:.6,gas:.8,ring:100,rate:20,h:"How close is safe",p:`<p>This ring of collectors is about 3 million km from the black hole, eight times as far as the Moon is from Earth. It is safe there only while little or no gas is falling. Bright gas would melt it.</p><p>Each collector goes round in about 10 minutes, at a tenth of the speed of light.</p><p>The near side of each one is pulled harder than the far side. Even with the strongest materials of today, a collector longer than about 400 km would break.</p>`},
+ {k:"c",r:125,pitch:62,a:.6,hoop:1,rate:80,h:"A solid ring would fall in",p:`<p>One solid ring might seem simpler, but it cannot hold its place. If it slips, the side nearest the black hole is pulled hardest, and the slip grows.</p><p>A ring of this size that slips by 1% of its radius hits the black hole about 12 minutes later. ${REF.wr20} explains why solid shells fail too.</p><p>${REF.mc25} found an exception, a ring around the lighter of two bodies that circle each other. Here the black hole would be the heavier one.</p>`},
+ {k:"i",rau:1.35,pitch:18,swarm:1,rate:.18*DAY,h:"A swarm of separate machines",p:`<p>The usual answer is a swarm. Each collector is small and follows its own orbit, so nothing has to hold the whole thing together.</p><p>This one is as far from the black hole as Earth is from the Sun. Astronomers call that distance 1 AU. Each collector goes round in 2.6 days, at more than 4,000 km/s.</p><p>The black hole is in the middle, far too small to see from here.</p>`},
+ {k:"c",rau:1.35,pitch:62,shear:1,rate:2.8*DAY,h:"Falling out of step",p:`<p>Collectors closer to the black hole move faster. A group that starts out together does not stay together.</p><p>Here their distances differ by up to 2%. After about 33 orbits the fastest have gained a whole lap on the slowest. At 1 AU that takes 12 weeks.</p><p>A swarm would have to keep correcting its orbits or work in any arrangement.</p>`},
+ {k:"i",rau:5.2,pitch:16,nest:1,nohole:1,h:"Shells inside shells",p:`<p>${REF.brad} imagined a computer made of several swarms, one inside another. Each would run on the waste heat of the one inside it.</p><p>The front of the outer swarms is cut away here. The temperatures are for a source as bright as the Sun, which could be a star or a black hole fed with gas.</p><p>${REF.wr23} went through the physics and found little or no gain from the extra layers. One swarm does nearly as well.</p>`},
+ {k:"c",r:17,pitch:11,a:.998,gas:.9,clocks:1,rate:1,chart:"clocks",h:"Where clocks run slow",p:`<p>Time passes more slowly close to a black hole. ${REF.bpt} give the sums for a spinning one.</p>`,q:`<p>At the inner edge of this disc, at nearly the highest spin, one second lasts as long as 11 seconds far away. For the collectors in stage {{How close is safe}} the difference is under 2%.</p>`});
+part("The cost of thinking",
+ {k:"i",sc:1,r:3300,pitch:22,drift:1,cube:1,nohole:1,nobar:1,h:"Matter built to think",p:`<p>Computronium means matter arranged to compute as well as it can. The word is credited to Tommaso Toffoli and Norman Margolus, and it reached the journal Science in 1991 (${REF.ama}).</p><p>Steve Omohundro and later ${REF.bos} argued that a thinking machine with almost any goal would want more power and more computing. A black hole offers a great deal of both.</p><p>This block stands for one such machine. The next stages look at what its thinking would cost, and then at where it should be put.</p>`},
+ {k:"m",sc:1,r:2100,pitch:16,bit:1,nohole:1,nobar:1,h:"The price of forgetting",p:`<p>${REF.lnd} found that a computer must give off a little heat each time it wipes a piece of memory. The colder its surroundings, the less heat it needs to give off.</p><p>${REF.ber} tested this with one tiny bead held by a laser. The bead sat in one of two dips, which stood for 0 and 1. Pushing it into the right-hand dip wiped the memory, and the heat came close to Landauer's limit.</p><p>Under the open sky, at 2.7 degrees above absolute zero, wiping could cost 110 times less than in a warm room.</p>`},
+ {k:"c",sc:1,r:2900,pitch:64,bbm:1,nohole:1,nobar:1,h:"Working without forgetting",p:`<p>${REF.ben} showed that a computer could avoid most of this heat. It keeps each step and copies out the answer. Then it runs backwards and clears the steps away.</p><p>${REF.frt} pictured such a computer made of balls that bounce off one another. ${REF.mar} turned it into a simple rule on a grid.</p><p>That rule is running here. The ring breaks up into what looks like disorder. Then the same rule runs backwards and the ring returns.</p>`},
+ {k:"c",r:125,pitch:48,a:.6,talk:1,rate:2,h:"Thinking together",p:`<p>The parts of a machine must talk to each other, and no message can go faster than light. ${REF.llo} showed that packing a computer into less space lets its parts act more like one.</p><p>${REF.jup} looked at the same limit for computers the size of planets.</p><p>Here one machine calls out to a ring 3 million km from the black hole. The far side hears it after 20 seconds. In a swarm 1 AU from the black hole that would take 17 minutes.</p>`});
+part("Choosing an orbit",
+ {k:"c",r:14.5,pitch:40,a:.998,dial:1,rate:1,chart:"dial",h:"A clock for every orbit",p:`<p>Every ring here flashes once a second by its own clock. The labels give the time between flashes as seen from far away.</p>`,q:`<p>The effect is real on Earth too. ${REF.cho} saw it between two clocks when one was raised by less than a metre.</p><p>The numbers come from ${REF.bpt}, for a black hole at nearly the highest spin. By choosing an orbit, a builder also chooses how fast time passes for a machine.</p>`},
+ {k:"i",r:8,pitch:14,a:.998,vault:1,h:"Archives at the inner edge",p:`<p>The innermost orbit suits a machine that mostly waits. Around a fast-spinning black hole, a store of records there would age 1 year for every 11 that pass outside.</p><p>${REF.zha} wrote data into quartz glass that should last almost without limit at room temperature.</p><p>Each piece must be small. Even with the strongest materials of today, one longer than about 500 metres would break. A small push inwards would send it into the black hole, so a real archive would sit slightly farther out.</p><p>The larger loop is the same ring, seen by light that went round the black hole.</p>`},
+ {k:"c",r:27,pitch:30,a:.998,mail:1,h:"Messages change on the way",p:`<p>Light gains energy as it falls and loses it as it climbs. ${REF.pou} measured this in a tower at Harvard, over a drop of 22 metres.</p><p>Near this black hole the change is large. A message sent down to the inner edge arrives with about 11 times the energy, and it is squeezed into a shorter time.</p><p>The archive's replies come back weak and 11 times slower.</p>`},
+ {k:"i",r:8,pitch:32,a:.998,swap:1,nohole:1,h:"The other way round",p:`<p>The minds could go to the inner edge instead, and leave the archives far out in the cold.</p><p>For the minds, the wait for a distant event or a returning probe would be 11 times shorter. ${REF.rei} suggest settling near a black hole for this kind of reason.</p><p>Seen from outside, such minds think 11 times more slowly. ${REF.sch} worked out that starlight and even the cold glow of the sky grow stronger and hotter for anyone so deep. That makes it a poor place to lose heat.</p>`},
+ {k:"c",r:12,pitch:36,a:.6,sweep:1,track:1,h:"The inner edge moves",p:`<p>The innermost safe orbit is not fixed. ${REF.b70} showed that a black hole spins up when its gas always circles the same way, and that this orbit then moves inwards.</p><p>For 20,000 Suns it lies 177,000 km from the centre without spin. At the limit found by ${REF.thorne} it is only 37,000 km out.</p><p>Machines that want the slowest clocks would have to follow it. Feeding would also make the black hole about twice as heavy, and every orbit would grow with it.</p>`},
+ {k:"c",r:8,pitch:38,a:.998,climb:1,h:"The price of changing orbit",p:`<p>Moving between orbits here takes far more energy than it does near Earth. Close in, machines travel at half the speed of light or more.</p><p>Lifting a machine from the inner edge to 3 million km takes nearly a third of all the energy in its mass. For each kilogram, that means fusing about 45 kg of hydrogen.</p><p>Without spin the climb takes about 5% of the mass. Coming down gives the energy back, if the machine can store it. Heavy archives would rarely move, and light messages would do most of the travelling.</p>`},
+ {k:"i",r:24,pitch:20,a:.6,flee:1,h:"Leaving before the gas arrives",p:`<p>The inner edge is where falling gas is hottest. By the sums of ${REF.sha}, a disc feeding this black hole at full rate would pass a million degrees there.</p><p>The machines would need to climb out before each meal and return when it is over. The black hole could be fed on a timetable to allow this.</p><p>How far they go depends on the light. If the gas shone like one Sun, a machine 12 million km away would reach about 1,000 K. At full brightness it would have to be 2,000 AU away.</p>`},
+ {k:"c",r:112,pitch:14,a:.6,gas:1,float:1,rate:20,h:"Hanging still on light",p:`<p>A machine does not have to orbit at all. ${REF.fwd} described a spacecraft that hangs in one place, held up by light pressing on a sail.</p><p>At the same distance the black hole pulls 20,000 times harder than the Sun, so dim light is no help. At full brightness the light could hold up a mirror of 50 kg for each square metre.</p><p>The balance is the same at every distance. ${REF.mci} found that hovering mirrors still drift out of place, unless they form a dense cloud or carry extra weight in a rim.</p><p>The mirrors here are drawn close in. Real ones would have to stay far out, where they would not melt.</p>`},
+ {k:"i",rau:1400,pitch:20,cold:1,rate:.9*DAY,h:"Cold work far out",p:`<p>Work that is not urgent could be done far away, where machines stay cold. ${REF.sly} was the first to suggest looking for cold swarms. ${REF.gar} suggests that old civilisations may compute this way, at 5 to 30 degrees above absolute zero.</p><p>Using as much power as the Sun gives off, this swarm at 1,000 AU would be at 12 K.</p><p>${REF.aes} went further and suggested sleeping until the universe is colder. ${REF.bhr} replied that waiting gains nothing.</p>`},
+ {k:"i",sc:1,r:3000,pitch:12,tiny:1,nohole:1,nobar:1,h:"Tiny black holes as computers",p:`<p>${REF.dva} suggest that advanced civilisations would make black holes of their own and use them as computers. On their account, small ones give their information back quickly, in a flash of particles.</p><p>One of a thousand tonnes would last less than a second. If thousands of very powerful civilisations did this, their neutrinos together might be seen from Earth.</p><p>Making them is the hard part. ${REF.alv} calculated that light cannot be squeezed enough to do it. ${REF.pag25} replied that it can be done on paper, but agreed that it is highly implausible.</p>`},
+ {k:"i",sc:1,r:3900,pitch:34,tiers:1,nohole:1,nobar:1,chart:"tiers",h:"A place for every job",p:`<p>Put together, the last stages suggest a machine in layers.</p>`,q:`<p>Archives wait at the inner edge while no gas falls. Work that needs quick replies sits a few million kilometres out. Collectors circle at 1 AU, and slow work is done in the cold.</p><p>The picture squeezes the distances. Each ring is really 50 to 1,000 times wider than the last.</p><p>At 1 AU the collectors could handle about 40 Suns of power before they passed 1,000 K. The full 660 million would need a shell 4,000 AU out.</p>`});
+part("Getting there",
+ {k:"i",ly:1,r:5.3e6,pitch:44,yaw:.25,spread:1,nohole:1,h:"Why the quiet is a puzzle",p:`<p>Travel between stars is slow, but the Galaxy is very old. ${REF.har} argued that anyone able to make the trip would have settled here by now. Nobody has, so he concluded that the Galaxy holds no other advanced civilisation.</p><p>${REF.tip} worked with probes that copy themselves. They could cover the Galaxy in less than 300 million years, and it is more than 10 billion years old.</p><p>This is often called the Fermi paradox. Over lunch in 1950 the physicist Enrico Fermi asked where everybody was (${REF.jon}). ${REF.gra} points out that he never said nobody was out there.</p>`},
+ {k:"i",ly:1,r:5.3e6,pitch:44,yaw:.25,ways:1,nohole:1,h:"Cold rim or black hole",p:`<p>${REF.cir} argued that advanced civilisations would run on computers, and that computers work best in the cold. They would move to the outer rim of the Galaxy.</p><p>${REF.sma} proposed that they turn inwards instead, to ever smaller and denser machines, and end at something like a black hole.</p><p>Omega Centauri would be one place to find a black hole of a useful size, if it has one. Both ideas are guesses about why the sky seems quiet.</p>`},
+ {k:"c",ly:1,r:1.15e6,pitch:30,yaw:.5,trip:1,nohole:1,h:"The journey from here",p:`<p>Omega Centauri is about 17,700 light years from Earth.</p><p>${REF.lub} drew up a plan to push very light craft with lasers to a fair fraction of the speed of light. At 15% of light speed the trip would take about 118,000 years.</p><p>${REF.hoa} found that gas and dust would wear away the front of a fast craft even on the way to the nearest star. This trip is about 4,000 times longer.</p>`},
+ {k:"c",sc:1,r:900,pitch:62,twin:1,nohole:1,nobar:1,h:"A machine that builds itself",p:`<p>The idea of a machine that copies itself is older than the space age. In the late 1940s John von Neumann asked how one could work (${REF.neu}).</p><p>His answer was to give the machine a written plan of itself. It follows the plan to build a new machine, and passes on a copy of the plan. Living cells do much the same with their DNA.</p><p>Stanislaw Ulam suggested that he work it out on a grid of squares. The picture uses a far simpler rule found by Edward Fredkin (${REF.frm}). ${REF.amo} studied rules like it, in which any shape makes copies of itself.</p>`},
+ {k:"c",sc:1,r:2300,pitch:10,land:1,nohole:1,nobar:1,h:"Living off the land",p:`<p>A probe could not carry a whole factory's worth of metal. It would have to use what it finds, which engineers call in situ resource utilisation. The MOXIE experiment did this on Mars in 2021, when it made oxygen from the air there (${REF.mox}).</p><p>A NASA study edited by ${REF.nas} planned a factory on the Moon. It starts at 100 tonnes, runs on soil and sunlight, and makes a copy of itself in a year.</p><p>${REF.bor} think a small probe could soon make 70% of its own mass. It would still bring its microchips from home.</p><p>Omega Centauri is short of metal. More than half of its stars have about a fiftieth of the Sun's share of iron (${REF.joh}).</p>`},
+ {k:"c",ly:1,r:4100,pitch:18,copy:1,nohole:1,h:"A probe that copies itself",p:`<p>Nobody would need to send many ships. ${REF.fre} took up von Neumann's idea and designed a probe that lands a 443-tonne factory on a small moon. After 500 years of growth, the factory builds a new probe every 500 years.</p><p>Here each probe flies at 12% of the speed of light to the nearest star that has not been visited.</p><p>All 900 stars within about 38 light years are reached in about 5,900 years.</p>`},
+ {k:"i",rau:.66,pitch:30,lift:1,rate:.1*DAY,h:"Taking gas from a star",p:`<p>No gas has been seen falling in at the centre of the cluster. A black hole there would have to be fed.</p><p>${REF.cri} suggested that gas could be lifted off a star. ${REF.sco} have since modelled how a star would change as it loses mass.</p><p>The light of falling gas pushes other gas away, which limits how fast a black hole can be fed. At that limit this one would use up a star like the Sun in about 2,200 years.</p>`});
+part("What could go wrong",
+ {k:"c",rau:1400,pitch:20,fly:1,rate:9*YR,h:"Stars passing through",p:`<p>The centre of the cluster is crowded. A star should come within 1,000 AU of the black hole about once every 1,000 to 2,000 years.</p><p>This swarm reaches out to 1,000 AU. The passing star has half the Sun's mass, which is little beside 20,000 Suns.</p><p>Collectors turn red if the star changes their speed by more than one part in a thousand. No single pass breaks the swarm. The damage adds up over many.</p>`},
+ {k:"c",rau:5200,pitch:52,edge:1,rate:60*YR,h:"The outer edge",p:`<p>The black hole's pull weakens with distance. A careful builder would stay within about 4,000 AU. That is a tenth of the distance at which the cluster's own pull takes over.</p><p>One orbit out here takes about 1,800 years. The tiny circle in the middle is the size of Neptune's orbit.</p><p>Small black holes may circle here too. In about one in seven simulated histories, one of them breaks up the outer orbits within about 40 million years.</p>`},
+ {k:"c",rau:2.3,pitch:58,tde:1,rate:1.1*DAY,h:"When a star is torn apart",p:`<p>In the models of ${REF.gp}, a black hole of about 50,000 Suns here tears apart a star about once every 20 million years.</p><p>${REF.rees} worked out what follows. The star is pulled into a long stream, and about half of it escapes. The rest falls back, starting about six days later.</p><p>The flare at 1 AU would be hundreds of millions of times stronger than sunlight on Earth. Collectors would have to move away in time.</p>`},
+ {k:"c",rau:1.5,pitch:26,dust:1,rate:45*YR,h:"If nobody looks after it",p:`<p>Without steering, collectors start to collide. The pieces hit other collectors, and the damage spreads.</p><p>${REF.lacki} showed how quickly this can grind a swarm to dust. For a swarm at 1 AU here, a rough estimate is 1,000 years.</p><p>At more than 4,000 km/s, a crash would turn much of both machines into hot gas. What is left might drain into the black hole. How long that takes has not been worked out.</p>`});
+part("Looking for it",
+ {k:"c",warm:1,pitch:18,chart:"warm",rate:0,h:"The glow it could not hide",p:`<p>A swarm that uses energy warms up and shines in infrared light. ${REF.wr14} describe how to search for that glow.</p>`,q:`<p>This swarm gives off as much heat as the Sun does. At 1 AU it is at about 390 K, hotter than boiling water. At 1,000 AU it is at 12 K.</p><p>Heat sent into the black hole would not show. It could take in only about a millionth of this heat from a swarm at 390 K, so the glow could not be hidden that way.</p>`},
+ {k:"m",r:40,pitch:4,a:.07,drift:1,h:"What telescopes have found",p:`<p>${REF.chen} searched the centre of the cluster in infrared light with the Webb telescope. ${REF.mah} searched for radio waves for about 170 hours.</p><p>Both were looking for gas falling in, and neither was looking for machines. They found nothing that they could identify as the black hole.</p><p>A warm and powerful swarm should have stood out. A cold, small or idle one would have been missed.</p>`},
+ {k:"c",sc:1,r:9600,pitch:58,yaw:.35,gaps:1,nohole:1,h:"Gaps in the map",p:`<p>Silence need not mean that nobody is out there. ${REF.lan} treated settlement like water soaking through rock.</p><p>Each new colony either sends out more ships or stops for good. The amber ones carry on, and the red ones stop. The dim patches behind the red ones are never reached.</p><p>${REF.car} add the motion of the stars and find that a settled Galaxy could still leave the Solar System unvisited for a long time.</p>`},
+ {k:"c",r:17,pitch:11,flip:1,gas:.9,rate:1,h:"The trace that could last",p:`<p>Spin could outlast every machine. A black hole fed on purpose by a steady disc could reach nearly the highest possible spin. Left alone, it would keep that spin for longer than the age of the universe.</p><p>${REF.hug} found that mergers with small black holes usually slow a black hole down. In the models of ${REF.gp}, a black hole here grows mostly that way, so its spin would fade over billions of years.</p><p>${REF.nar} found that strongly magnetic gas also slows a black hole. One fed that way would be hard to tell from a natural one.</p>`},
+ {k:"c",rau:1.35,pitch:12,ghost:1,rate:.18*DAY,chart:"odds",h:"What silence can tell us",p:`<p>A study by the maker of this page compared two explanations for the silence. One is a black hole with nothing around it. The other is a quiet swarm.</p>`,q:`<p>The silence so far counts slightly against the swarm, with odds of about 2 to 1. That study has not been refereed.</p><p>More silence can never favour the swarm, because an empty black hole is silent too. Only a detection could do that.</p>`},
+ {k:"c",sc:1,r:125000,pitch:34,beacon:1,nohole:1,h:"Ripples from a heavy machine",p:`<p>Anything heavy that circles a black hole sends out ripples in space, called gravitational waves. ${REF.abr} suggested that a civilisation could use them as a beacon at the centre of our Galaxy.</p><p>A machine as heavy as Jupiter at the inner edge here would make about one ripple every 5 seconds. The planned LISA mission should be able to detect it. One as heavy as Earth would be too faint.</p><p>The ripples carry energy away. Without an engine the machine would fall in within about 2 years, so a signal that held steady for longer would be a strong hint.</p>`},
+ {k:"c",r:30,pitch:7,a:.6,gas:.9,rate:1,h:"What could settle it",p:`<p>The surest test for the black hole is to watch the paths of the fast stars bend. Sharper infrared images could rule out colder and fainter swarms.</p><p>The LISA mission, planned for the 2030s, should measure the spins of black holes like this one when small black holes fall into them (${REF.lisa}). In a cluster like this one that should happen only once in about 12 to 25 million years (${REF.gp}).</p><p>Explore lets you set the mass and spin, and place a swarm at any distance.</p>`});
+const KIND={m:"Measured",c:"Calculated",i:"Imagined"};
+
+const say=$("say"),pick=$("count");PARTS.forEach((n,k)=>{const g=document.createElement("optgroup");g.label=n;TOUR.forEach((s,i)=>{if(s.part===k+1)g.append(new Option(`${i+1} of ${TOUR.length}: ${s.h}`,i))});pick.add(g)});
+let step=0,labels=[];const view={yaw:0,pitch:0,ld:Math.log(200),sx:0,sy:0,a:0,gas:0,dim:1},goal={yaw:0,pitch:0,r:46};
+const st={s:null,t:0,run:!calm,explore:false,tags:true,born:0};
+function go(i){step=Math.max(0,Math.min(TOUR.length-1,i));const s=st.s=TOUR[step];SUNS=2e4;
+  say.innerHTML=`<p class="st ${s.k}"><i></i>${KIND[s.k]}<span>Part ${s.part} of ${PARTS.length}: ${PARTS[s.part-1]}</span></p><h2>${s.h}</h2>${s.p}${s.chart?CHART[s.chart]():""}${s.q||""}`.replace(/\{\{(.+?)\}\}/g,(_,h)=>TOUR.findIndex(s=>s.h===h)+1);
+  pick.value=step;$("back").disabled=!step;$("next").textContent=step===TOUR.length-1?"Start again":"Next";
+  goal.yaw=s.yaw||0;goal.pitch=(s.pitch||0)*RAD;goal.r=s.rau?au(s.rau):s.r||au(1.4);st.t=0;st.born=performance.now();if(s.fly)FLY.reset();if(s.tde){TDE.reset();st.far=0}$("tour").scrollTop=0;layout()}
+const near=(a,b)=>a+Math.round((b-a)/TAU)*TAU;
+const X={a:.6,far:0,heat:0};
+const span=(s,n=2)=>{const f=v=>v>=100?Math.round(v).toLocaleString("en-GB"):String(+v.toPrecision(n));return s<90?f(s)+" seconds":s<5400?f(s/60)+" minutes":s<2*DAY?f(s/3600)+" hours":s<700*DAY?f(s/DAY)+" days":f(+(s/YR).toPrecision(3))+" years"};
+const dist=r=>{const k=r*KM(),n=v=>(+v.toPrecision(2)).toLocaleString("en-GB");return k<1e6?n(k)+" km":k<1.4e7?n(k/1e6)+" million km":n(k/1.495978707e8)+" AU"};
+function solve(){SUNS=+$("mass").value;X.a=+$("spin").value;X.far=+$("far").value;X.heat=+$("heat").value;const A=10**X.far,q=10**X.heat,T=warmth(q,A),r=au(A),l=2898/T;
+  $("massout").textContent=SUNS.toLocaleString("en-GB")+" Suns";$("spinout").textContent=(X.a*100).toFixed(X.a>.99?1:0)+"%";$("farout").textContent=dist(r);$("heatout").textContent=(+q.toPrecision(2)).toLocaleString("en-GB",{maximumFractionDigits:4})+(q===1?" Sun":" Suns");
+  const lt=A*499;$("found").textContent=`One orbit takes ${span(period(r))}. A signal across the swarm takes ${span(2*lt)}. ${r<100?"Hot gas would be a danger this close. ":A>4000?"The cluster would strip collectors away this far out. ":""}The swarm would be at ${T<10?T.toFixed(1):Math.round(T).toLocaleString("en-GB")} K and shine most at ${l<10?l.toFixed(1):Math.round(l)} micrometres, ${l>25.5?"beyond the reach of Webb":l<.7?"in visible light or beyond":"where Webb can look"}. Falling gas would turn ${(100*yieldOf(X.a)).toFixed(0)}% of its mass into light.`;
+  if(st.explore&&X.see==="swarm")goal.r=r*1.4}
+function explore(on){st.explore=on;$("lab").hidden=!on;$("tour").hidden=on;$("mode").textContent=on?"Tour":"Explore";document.body.classList.toggle("exploring",on);if(on){st.s={k:"c",free:1};X.see="swarm";goal.pitch=18*RAD;solve()}else go(step);layout()}
+$("mass").value=2e4;$("spin").value=.6;$("far").value=0;$("heat").value=0;for(const i of["mass","spin","far","heat"])$(i).oninput=()=>{if(i==="spin")X.see="hole",goal.r=24;if(i==="far"||i==="heat")X.see="swarm";solve()};
+$("seehole").onclick=()=>{X.see="hole";goal.r=24;goal.pitch=11*RAD};$("seeswarm").onclick=()=>{X.see="swarm";goal.pitch=18*RAD;solve()};
+$("back").onclick=()=>go(step-1);$("next").onclick=()=>go(step===TOUR.length-1?0:step+1);pick.onchange=()=>go(+pick.value);$("mode").onclick=()=>explore(!st.explore);
+$("about").onclick=()=>{$("info").showModal();$("info").scrollTop=0};$("info").addEventListener("click",e=>{if(e.target===$("info"))$("info").close()});
+const hold=()=>{$("hold").textContent=st.run?"Pause":"Play"};$("hold").onclick=()=>{st.run=!st.run;hold()};hold();$("showtags").onchange=e=>st.tags=e.target.checked;
+for(const e of document.querySelectorAll("#info li"))e.innerHTML=e.innerHTML.replace(/\{\{(.+?)\}\}/g,(_,h)=>{const i=TOUR.findIndex(s=>s.h===h);if(i<0)console.error("No stage named "+h);return`${i+1} (${h})`});
+
+/* ---------- Input ---------- */
+const ptr=new Map();let pinch=0;const zoom=k=>{goal.r=Math.max(4,Math.min(au(3e4),goal.r*k));X.see=""};
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);pinch=0;cv.classList.add("drag")});
+cv.addEventListener("pointermove",e=>{const p=ptr.get(e.pointerId);if(!p)return;if(ptr.size===1){goal.yaw-=(e.clientX-p[0])*.005;goal.pitch=Math.max(-1.5,Math.min(1.5,goal.pitch+(e.clientY-p[1])*.005))}
+  ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(pinch/d);pinch=d}});
+for(const n of["pointerup","pointercancel"])cv.addEventListener(n,e=>{ptr.delete(e.pointerId);pinch=0;if(!ptr.size)cv.classList.remove("drag")});
+cv.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(Math.max(-90,Math.min(90,e.deltaY*(e.deltaMode?30:1)))*(st.explore?.004:.0018)))},{passive:false});
+addEventListener("keydown",e=>{if($("info").open||/INPUT|SELECT/.test(e.target.tagName))return;const k=e.key;
+  if(e.target===cv&&k.startsWith("Arrow")){e.preventDefault();if(k==="ArrowLeft")goal.yaw+=.12;if(k==="ArrowRight")goal.yaw-=.12;if(k==="ArrowUp")goal.pitch=Math.min(1.5,goal.pitch+.1);if(k==="ArrowDown")goal.pitch=Math.max(-1.5,goal.pitch-.1);return}
+  if(e.target===cv&&(k==="+"||k==="="))zoom(.85);if(e.target===cv&&k==="-")zoom(1/.85);
+  if(!st.explore&&k==="ArrowRight")go(step+1);if(!st.explore&&k==="ArrowLeft")go(step-1);if(k===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();$("hold").click()}});
+
+/* ---------- Layout ---------- */
+const pan={x:0,y:0,w:1,h:1},FOV=Math.tan(20*RAD);
+function layout(){const w=innerWidth,h=innerHeight,p=(st.explore?$("lab"):$("tour")).getBoundingClientRect();
+  if(w<761){const top=112,bot=Math.max(top+90,p.top);pan.w=w;pan.h=bot-top;pan.x=0;pan.y=1-(top+bot)/h}
+  else{const l=st.explore?0:p.right,r=st.explore?p.left:w;pan.w=r-l;pan.h=h-110;pan.x=(l+r)/w-1;pan.y=0}}
+function resize(){const r=Math.min(devicePixelRatio||1,2);cv.width=Math.round(innerWidth*r);cv.height=Math.round(innerHeight*r);if(!share)share=Math.min(1,Math.sqrt((innerWidth<761?.45e6:1.5e6)/(cv.width*cv.height)));layout()}
+addEventListener("resize",resize);cv.addEventListener("webglcontextlost",e=>{e.preventDefault();$("msgt").textContent="The graphics card was reset. Reload the page to continue.";$("msg").classList.remove("off")});
+
+/* ---------- Frame ---------- */
+const tags=$("tags"),pool=[];
+function putTags(V,f,d,W,H){let n=0;if(st.tags)for(const[t,p,c]of labels){const q=[0,1,2].map(r=>V[r]*p[0]+V[r+3]*p[1]+V[r+6]*p[2]),z=d-q[2];if(z<=0)continue;
+    let e=pool[n];if(!e){e=document.createElement("div");e.innerHTML="<i></i><span></span>";tags.append(e);pool.push(e)}n++;if(e._t!==t){e.lastChild.textContent=t;e._t=t}
+    let x=(q[0]*f[0]/z+view.sx+1)/2*W;const y=(1-q[1]*f[1]/z-view.sy)/2*H,wide=t.length*6.6,mid=/plain/.test(c);if(mid)x=Math.max(wide/2+6,Math.min(W-wide/2-6,x));
+    const k="tag "+(c||"")+(!mid&&x+wide+16>W?" flip":"");if(e._c!==k){e.className=k;e._c=k}e.style.display="";e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}
+  for(;n<pool.length;n++)pool[n].style.display="none"}
+const nice=v=>{const p=10**Math.floor(Math.log10(v)),m=v/p;return(m>=5?5:m>=2?2:1)*p};
+let last=0,slow=0,quick=0,spinNow=0;
+function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000,dt=Math.max(0,Math.min(.06,raw));last=now;const s=st.s;
+  // keep the ray tracing within what the graphics card can do
+  if(raw>.034&&raw<.5){if(++slow>12){share=Math.max(.28,share*.82);slow=0}}else slow=Math.max(0,slow-.3);
+  const T=st.run?dt:0;st.t+=T;const rate=s.rate||0,t=st.t*rate; // seconds of real time shown
+  const e=1-Math.exp(-dt*(calm?60:2.4));for(const k of["yaw","pitch"])view[k]+=(goal[k]-view[k])*e;view.sx+=(pan.x-view.sx)*e;view.sy+=(pan.y-view.sy)*e;
+  let a=s.a??.3,note="",gas=s.gas||0,R=goal.r;
+  if(s.sweep){a=.499-.499*Math.cos(st.t*.42);note=`Spin ${pcent(a)}%, ${Math.round(100*yieldOf(a))}% of mass to light`}
+  if(s.flip){const k=st.t%12;a=k<6?.998:.07;note=k<6?"Fed by a steady disc, spin 99.8%":"Grown by small mergers, spin 7%"}
+  if(s.free){a=X.a;gas=$("showgas").checked?1:0}
+  view.a+=(a-view.a)*(s.sweep?1:e*1.4);spinNow=Math.max(0,Math.min(.998,view.a));
+  let warmR=1;if(s.warm){const l=1+2*Math.sin(st.t*.33-Math.PI/6);warmR=10**l;R=au(warmR)*1.35}
+  const near_=NEAR(s,t,a);if(near_.R)R=near_.R;if(near_.gas!=null)gas=near_.gas;if(near_.jump&&near_.jump!==st.jump){goal.r=near_.jump;R=goal.r}st.jump=near_.jump||0;view.gas+=(gas-view.gas)*e;
+  const H=innerHeight,W=innerWidth,open=Math.min(pan.w,pan.h),dg=Math.max(7,R/FOV*H/open);view.ld+=(Math.log(dg)-view.ld)*(s.warm||s.climb?Math.min(1,e*2.5):e);const d=Math.exp(view.ld);
+  const yaw=view.yaw+(s.drift&&!calm?.35*Math.sin(st.t*.12):0),cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(view.pitch),sx=Math.sin(view.pitch);
+  const V=[cy,-sy*sx,sy*cx,0,cx,sx,-sy,-cy*sx,cy*cx],f=[1/FOV*H/W,1/FOV],px=cv.height/H;
+  // the black hole, by ray tracing
+  const w=Math.max(2,Math.round(cv.width*share)),h=Math.max(2,Math.round(cv.height*share));target(w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,w,h);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);
+  gl.useProgram(pHole.p);let u=pHole.u;gl.uniform3f(u.R,V[0],V[3],V[6]);gl.uniform3f(u.U,V[1],V[4],V[7]);gl.uniform3f(u.B,V[2],V[5],V[8]);gl.uniform2f(u.f,...f);gl.uniform2f(u.sh,view.sx,view.sy);gl.uniform1f(u.d,d);gl.uniform1f(u.a,spinNow);gl.uniform1f(u.rin,isco(spinNow));gl.uniform1f(u.rout,26);{const G=new Float32Array(16),C=new Float32Array(12);near_.rings.forEach((r,i)=>{G.set(r.slice(0,4),i*4);C.set(r[4],i*3)});gl.uniform4fv(u["rg[0]"],G);gl.uniform3fv(u["rc[0]"],C)}gl.uniform1f(u.gas,view.gas<.01?0:view.gas);
+  gl.uniform1f(u.tm,(st.t*Math.min(rate||1,20)/TG())%9e4);gl.uniform1f(u.sky,1);view.dim+=((s.rays?.18:s.sc?.3:s.ly?.16:s.rau||s.warm||(s.free&&X.see!=='hole')?.42:1)-view.dim)*e;gl.uniform1f(u.dim,view.dim);gl.uniform1f(u.pix,2*FOV/h*1.15);gl.bindVertexArray(empty);gl.drawArrays(gl.TRIANGLES,0,3);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.useProgram(pCopy.p);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(pCopy.u.t,0);gl.drawArrays(gl.TRIANGLES,0,3);
+  // everything else
+  batch=[];labels=[];const E=(x,y,z=0)=>[0,1,2].map(i=>V[i*3]*x+V[i*3+1]*y+V[i*3+2]*z),mark=(r=0)=>labels.push(["Black hole",[0,0,0],"hole"]);
+  if(s.ring){ring(s.ring,TAU*t/period(s.ring));circle(s.ring,AMB,.35)}
+  if(s.moon){const D=384400/KM(),y=-8.6;put([...E(-D/2,y),1,...WHITE,.45,...E(D/2,y),1,...WHITE,.45],gl.LINES,0);put([...E(-D/2,y),-12742/KM(),.42,.66,1,1,...E(D/2,y),-3474/KM(),.85,.85,.85,1],gl.POINTS,2);labels.push(["Earth",E(-D/2,y-.7),"plain"],["Moon",E(D/2,y-.7),"plain"],["Shadow, 307,000 km wide",E(0,6.4),"plain up"]);put([...E(-5.196,6),1,...WHITE,.8,...E(5.196,6),1,...WHITE,.8,...E(-5.196,5.6),1,...WHITE,.8,...E(-5.196,6.4),1,...WHITE,.8,...E(5.196,5.6),1,...WHITE,.8,...E(5.196,6.4),1,...WHITE,.8],gl.LINES,0)}
+  if(s.rays){for(const r of RAYS){const L=[],n=r.pts.length,c=r.gone?AMB:ICE;for(let k=0;k<n;k++){const g=.3+.7*Math.pow(.5+.5*Math.sin(k*.16-st.t*3.2),6);L.push(r.pts[k][0],0,-r.pts[k][1],1,...c,g)}put(L,gl.LINE_STRIP,0)}}
+  if(s.hoop){const P=period(100),q=(t/P*TAU)%(HOOP.at(-1)[0]+3.2),k=Math.min(HOOP.length-1,Math.floor(q/.02)),D=HOOP[k][1]*100,hit=k===HOOP.length-1,L=[];for(let j=0;j<900;j++){const z=TAU*j/900,x=100*Math.cos(z)-D,y=100*Math.sin(z),r=Math.hypot(x,y);L.push(x,0,y,5,...(r<45?CORAL:AMB),.9)}put(L,gl.POINTS,1);note=hit?"The ring hits the black hole":`${Math.floor(q/TAU*P/60)} minutes since the ring slipped`}
+  if(s.swarm){shell(au(1),t/period(au(1))*TAU,AMB);mark()}
+  if(s.ghost){shell(au(1),t/period(au(1))*TAU,ICE,.6+.35*Math.sin(st.t*.8));mark()}
+  if(s.shear){const N=t/period(au(1)),n=N%42,L=[];for(let i=0;i<2600;i++){const o=orbits[i],r=1+.02*(o.u-.5),q=(o.v-.5)*.5-TAU*n*Math.pow(r,-1.5),c=o.u<.5?AMB.map((v,j)=>v+(WHITE[j]-v)*o.u*2):WHITE.map((v,j)=>v+(ICE[j]-v)*(o.u*2-1));L.push(au(r)*Math.sin(-q),au(.006)*o.g[0],au(r)*Math.cos(q),3.6,...c,.9)}put(L,gl.POINTS,1);mark();note=`${Math.floor(n)} orbits`}
+  if(s.warm){const T=warmth(1,warmR);shell(au(warmR),st.t*.35,heatCol(T),1);mark();note=`${warmR<10?warmR.toFixed(1):Math.round(warmR).toLocaleString("en-GB")} AU, ${Math.round(T)} K`;const c=$("wd");if(c){const l=Math.log10(warmR);c.setAttribute("cx",CX(l));c.setAttribute("cy",CY(T))}}
+  if(s.fly){FLY.step(T*rate/YR/223.6*TAU);const L=[],k=au(1000);let n=0;for(const p of FLY.p){const v=Math.hypot(p[3],p[4],p[5]),hit=p[6]>v*.001;if(hit)n++;L.push(p[0]*k,p[1]*k,p[2]*k,hit?6:3.2,...(hit?CORAL:AMB),hit?1:.75)}put(L,gl.POINTS,1);
+    const q=FLY.s.slice(0,3).map(v=>v*k);put([...q,16,1,.8,.6,1],gl.POINTS,1);const Z=[];FLY.trail.forEach((p,i)=>Z.push(p[0]*k,p[1]*k,p[2]*k,1,1,.8,.6,.45));if(Z.length>8)put(Z,gl.LINE_STRIP,0);labels.push(["Passing star",q,""]);mark();note=`${n} pushed, of ${FLY.p.length.toLocaleString("en-GB")}`}
+  if(s.edge){const L=[];for(let i=0;i<3400;i++){const o=orbits[i],r=4000*Math.sqrt(.002+.998*o.v),q=o.p-TAU*t/period(au(r)),z=.16*r*o.g[0];L.push(au(r)*Math.sin(q),au(z),au(r)*Math.cos(q),3.2,...AMB,.85)}put(L,gl.POINTS,1);circle(au(4000),CORAL,.9);circle(au(1000),WHITE,.35);circle(au(30),ICE,1);const y=t/YR;
+    for(let i=0;i<260;i++){const o=orbits[i],a0=o.p,age=(y*.6+o.u*3000)%3000,r=4000+age*1.2,q=a0-TAU*(y/1789)*.8;put([au(r)*Math.sin(q),au(.16*4000*o.g[1]),au(r)*Math.cos(q),3.4,...CORAL,.9*(1-age/3000)],gl.POINTS,1)}
+    labels.push(["4,000 AU",[au(4000)*Math.sin(.9),0,au(4000)*Math.cos(.9)],"plain up"],["1,000 AU",[-au(1000)*Math.sin(.9),0,-au(1000)*Math.cos(.9)],"plain up"],["Neptune's orbit",[0,0,0],""])}
+  if(s.tde){const U=au(.00465)*Math.cbrt(SUNS),k=TG()*Math.pow(U,1.5);TDE.step(T*rate/k);{const D=TDE.p?TDE.t*k/DAY:-1,z=D>.15&&D<4.6?1:0;if(z!==(st.far|0)){st.far=z;goal.r=au(z?8:s.rau)}}circle(au(1),AMB,.4);labels.push(["1 AU",[au(1),0,0],"plain up"]);mark();if(TDE.p){const L=[];let bright=0;for(const p of TDE.p){if(p[4]===2){const w=TDE.t*Math.pow(p[7],-1.5)*.12+p[6].p,r=p[7]*(1+2.2*Math.exp(-(TDE.t-p[8])/30));bright++;L.push(U*r*Math.sin(w),U*p[5]*4,U*r*Math.cos(w),3,1,.86,.7,.9)}else{const r=Math.hypot(p[0],p[1]);L.push(p[0]*U,p[5]*U*(1+r*.5),p[1]*U,4,...(p[4]===0?ICE:AMB),1)}}put(L,gl.POINTS,1);if(bright)put([0,0,0,40+90*Math.min(1,bright/700),1,.88,.72,.95],gl.POINTS,1);{const D=Math.round(TDE.t*k/DAY);note=`${D} ${D===1?'day':'days'} after the star broke up`}}
+    else{put([TDE.star[0]*U,0,TDE.star[1]*U,11,1,.93,.75,1],gl.POINTS,1);labels.push(["Star",[TDE.star[0]*U,0,TDE.star[1]*U],""]);note="A star falls in"}}
+  if(s.dust){const y=(t/YR)%1700,L=[],g=x=>1/(1+Math.exp(-x));for(let i=0;i<orbits.length;i++){const o=orbits[i],when=120+720*Math.pow(o.v,.6),k=y-when,b=k>0;let r=o.r,al=1,c=AMB,z=3.4;if(b){const q=Math.min(1,k/160);c=q<.2?CORAL:[.62,.55,.5];al=1-.6*q;z=3.4-.9*q;r=o.r*(1+.16*q*o.g[0]);const w=y-900-500*o.u;if(w>0){r*=Math.max(.02,1-w/320);al*=w>313?0:1}}
+      const h=o.p+st.t*.5/Math.pow(o.r,1.5)+(b?.5*Math.min(1,k/160)*o.g[1]:0),C=Math.cos(h)*r,S=Math.sin(h)*r,j=b?.09*Math.min(1,k/160):0;if(al>.01)L.push(au(C*o.A[0]+S*o.B[0]+j*o.g[2]*r),au(C*o.A[1]+S*o.B[1]+j*o.g[1]*r),au(C*o.A[2]+S*o.B[2]+j*o.g[0]*r),z,...c,al)}
+    if(L.length)put(L,gl.POINTS,1);mark();note=`${(Math.floor(y/10)*10).toLocaleString("en-GB")} years without steering`}
+  note=scene(s,t,V,E)||note;
+  if(s.free&&$("showswarm").checked){const A=10**X.far,r=au(A);shell(r,st.t*.35,heatCol(warmth(10**X.heat,A)),.8);if(d>r*.6||d>900)mark()}
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(pDots.p);u=pDots.u;gl.uniformMatrix3fv(u.V,false,V);gl.uniform2f(u.f,...f);gl.uniform2f(u.sh,view.sx,view.sy);gl.uniform1f(u.d,d);gl.uniform1f(u.px,px);gl.uniform1f(u.H,cv.height);
+  gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vb);for(const[L,m,k]of batch){gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(L),gl.STREAM_DRAW);gl.uniform1f(u.kind,k);gl.uniform1f(u.hid,s.rays||m!==gl.POINTS?0:5.1);gl.drawArrays(m,0,L.length/8)}gl.bindVertexArray(null);
+  if(d>1500&&!labels.some(l=>l[0]==="Black hole")&&!s.edge&&!s.nohole)mark();
+  putTags(V,f,d,W,H);
+  $("hold").hidden=!!s.moon;$("note").textContent=note;$("note").hidden=!note;const pc=!rate?"":rate===1?"Real speed":`1 second shows ${span(rate)}`;$("pace").textContent=st.run?pc:"Paused";$("pace").hidden=st.run&&!pc;
+  const per=d/f[1]/(H/2)/(s.sc?DR:1),k=per*110*KM(),B=k<1.4e7?nice(k):nice(k/1.495978707e8)*1.495978707e8;$("bar").hidden=!!(s.gaps||s.nobar);if(s.gaps||s.nobar)$("scale").textContent="";else if(s.ly){const l=per*110*LYU,Y=nice(l);$("scale").textContent=Y.toLocaleString("en-GB")+" light years";$("bar").style.width=Y/LYU/per+"px"}else{$("scale").textContent=k<1.4e7?(B>=1e6?B/1e6+" million km":B.toLocaleString("en-GB")+" km"):(+(B/1.495978707e8).toPrecision(1)).toLocaleString("en-GB")+" AU";$("bar").style.width=B/KM()/per+"px"}}
+resize();go(0);view.sx=pan.x;view.sy=pan.y;view.ld=Math.log(goal.r*3/FOV*innerHeight/Math.min(pan.w,pan.h));view.pitch=.3;
+requestAnimationFrame(t=>{last=t;frame(t);$("msg").classList.add("off")});
+
+</script>
+</body>
+</html>
