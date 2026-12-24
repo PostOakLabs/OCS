@@ -4,44 +4,7 @@
 % its mechanism.
 % Tim Swanson -- The Omega Centauri Society / Post Oak Labs
 % Build: pdflatex axi-note && bibtex axi-note && pdflatex x2
-% BUILDER DRAFT (WU OCS-AXI-NOTE-1). Version line owned by the editorial
-% session; \date block now reads "Draft v0.18 (last revised 2026-12-18)".
-% v0.18 (2026-12-18): post-publication review fixes (Valency triage;
-% board/notes/VALENCY-RECHECK_2026-12-18.md): AXI W7 (tab:xgb sky-tangential
-% sign-test p row read "failing at every reading"; FIT2_REPORT.md:245-248 gives
-% p = 0.081, 0.081, 0.154, 0.0064 by configuration; results/gates_a2.md has all
-% 12, 0.0064 to 0.154, below the 0.01 gate only at 29/40 over-predicted, in
-% tau2.0_abg_5200), AXI W5 ("measured directly"
-% -> co-movement of s and delta_D across the prior rows of tab:switch).
-% The coordinator's sign-test p-range item (D1544) was already applied in v0.17.
-% 2026-12-18 (freeze-verify D1544, v0.17): factual fix only. The sky-radial
-% sign-test p range now matches the 31 to 34 of 40 count range (31/40 gives
-% p = 6.8e-4, FIT2_REPORT.md:266); it read 4.2e-5, the 33/40 value. Body
-% paragraph and tab:xgb row; no other change.
-% 2026-12-17 (round 25b, v0.16): the Residual systematics paragraph cites the
-%   unreviewed Belokurov ocen_dm repository (Gaia DR4 crowded-field PM errors
-%   too small by a factor 1.08-1.29 at G 16-19.5) and states that AXI uses the
-%   HST oMEGACat table and no Gaia proper motions.
-% 2026-12-17 (style pass, v0.15): Style pass: wording only; no change to numbers,
-%   equations, citations or claims.
-% 2026-12-17 (round 24, v0.14): the v0.9 erratum is extended with Paper H's
-%   current systematics-to-statistics ratios (ten to seventy, four to sixty-two;
-%   D1475), and Sec. X-G-f states that the 16-configuration profile-leg match is
-%   a diagnostic against the flagd fit, not the gate reference (D1427).
-% 2026-12-12 (round 22, v0.13): tab:switch caption gives the s_edge_mass range as
-%   6.3e-59 to 9.8e-50 across the 36 readings (was 1e-52 to 1e-57; D1328);
-%   Data availability section added (batch 80 (4)) with the software cites.
-% 2026-12-10 (round 20, v0.12): the inner differential medians read 0.18,
-%   0.10 and 0.04 km/s (was 0.17, 0.09; primary-row medians 0.181/0.101/0.042).
-% 2026-12-03 (round 16, v0.11): PDF metadata (title, author, subject,
-%   keywords) added; no text or number changes.
-% 2026-11-28 (round 12, v0.10): the abstract's 0.29 to 0.33 km/s median
-%   split is scoped to the twelve primary-row readings it is computed over
-%   (+0.291 to +0.334, stage-0 paragraph); no number changes.
-% 2026-11-25 (round 10, v0.9): dated erratum paragraph after the scope
-%   boundary paragraph withdraws the "<1e-3 of the enclosed-mass signal"
-%   clause and points to Paper H's current ground (tab:darkfrac, H:348);
-%   the frozen v0.8 text is kept unchanged.
+% Version history: v0.8 (frozen text) to v0.19 (2026-12-24).
 %
 % Plan of record: paper/AXI-PREREGISTRATION.md (ADOPTED 2026-08-14),
 %   including amendments AXI-A1, AXI-A2, AXI-A3 and the Campaign closure
@@ -50,8 +13,6 @@
 %   paper/axi/stage0/STAGE0_REPORT.md        (stage 0)
 %   paper/axi/stage1/GATES_REPORT.md         (X-G-f, X-G-a, n=1600 extension)
 %   paper/axi/stage1/M1_FIT_REPORT.md        (M1 fit, X-G-b, X-G-c, X-G-d)
-%   OCS-REFEREE-G-AXI-ROUND_2026-08-14.md    (Aarons adopt-after-changes)
-%   OCS-REFEREE-AXI-X2_2026-08-15.md         (Aarons/Okafor/VM on X-G-a)
 % Figure data: paper/axi/stage1/fit_results/m1_fit_results.json
 %   (rows m1_td*_plummer_5494, reading "joint MAP"), redrawn as pgfplots.
 % =====================================================================
@@ -85,7 +46,7 @@
 \author{Tim Swanson\\[2pt]
 \small The Omega Centauri Society / Post Oak Labs\\
 \small \texttt{tim@postoaklabs.com}}
-\date{September 2026 \\[4pt] \small Draft v0.18 (last revised 2026-12-18) --- methods note for the AXI campaign;\\ \small companion to the mass-tension paper (Paper H); prepared for omegacentauri.me\\[4pt]\small DOI: \href{https://doi.org/10.5281/zenodo.25385983}{10.5281/zenodo.25385983}}
+\date{September 2026 \\[4pt] \small Draft v0.19 (last revised 2026-12-24) --- methods note for the AXI campaign;\\ \small companion to the mass-tension paper (Paper H); prepared for omegacentauri.me\\[4pt]\small DOI: \href{https://doi.org/10.5281/zenodo.25385982}{10.5281/zenodo.25385982}}
 
 \begin{document}
 \maketitle
@@ -139,7 +100,7 @@ Decision criterion~2 names a hypothesis as identified only when its own discrimi
 
 The data are frozen at listed versions: the 40 adaptive log bins of the oMEGACat VI dispersion and anisotropy table, $r = 1.8209$ to $311.1198\as$ over 610{,}846 stars, undigitised, with its asymmetric sky-radial and sky-tangential errors \citep{Haberle2025oMEGACatVI}; the visible-model pair carried as a reported bracket with neither member promoted, a Plummer sphere at the \citet{BaumgardtHilker2018} half-light scale and the $\alpha\beta\gamma$ profile of \citet{BanaresHernandez2025}; and both distances, 5494 and 5200~pc. The line-of-sight rotation table \citep{Haberle2026LVM} is a line-of-sight observable and enters no likelihood at any stage. No fast-star data and no pulsar data enter the campaign, so both legs of Paper H's verdict configuration are untouched by construction.
 
-Six gates were fixed before any fit, each with its consequence clause (identifiers in Appendix~\ref{app:ledger}): the injection-recovery gate, injection and recovery at the real per-bin error level with component-differential misspecification injections including a sign-flipped member; the adequacy gate, per-component sign and runs tests at $p > 0.01$ in all four tests at all three readings; the cross-axis stability gate, stability of every reported statement across both visible models, both distances and the halved and doubled \dD{} prior rows; the budget gate, which fires if the required differential exceeds twice its named budget anywhere inside the knot span; the scope gate, a standing gate with no statistic, checked by the referee panel; and the reproduction check, a pre-real-data check that M1 at $\dD \equiv 0$ reproduces the shared-discrepancy fit to the recorded digit. Section~4.3 of the plan opens with the rule that all gates must pass before any statement from the campaign is quotable. The quotability amendment (Appendix~\ref{app:ledger}) records the standing exceptions this note relies on: a member's own consequence clause can make a specific statement quotable under a FAIL or FIRES verdict (the injection-recovery gate's regional licence under the regional-scoring amendment; the cross-axis stability and budget gates' own clauses naming criterion~4 as the quotable outcome), and none of the six gates changed the rule itself.
+Six gates were fixed before any fit, each with its consequence clause (identifiers in Appendix~\ref{app:ledger}): the injection-recovery gate, injection and recovery at the real per-bin error level with component-differential misspecification injections including a sign-flipped member; the adequacy gate, per-component sign and runs tests at $p > 0.01$ in all four tests at all three readings; the cross-axis stability gate, stability of every reported statement across both visible models, both distances and the halved and doubled \dD{} prior rows; the budget gate, which fires if the required differential exceeds twice its named budget anywhere inside the knot span; the scope gate, a standing gate with no statistic, checked by AI models reading the text; and the reproduction check, a pre-real-data check that M1 at $\dD \equiv 0$ reproduces the shared-discrepancy fit to the recorded digit. Section~4.3 of the plan opens with the rule that all gates must pass before any statement from the campaign is quotable. The quotability amendment (Appendix~\ref{app:ledger}) records the standing exceptions this note relies on: a member's own consequence clause can make a specific statement quotable under a FAIL or FIRES verdict (the injection-recovery gate's regional licence under the regional-scoring amendment; the cross-axis stability and budget gates' own clauses naming criterion~4 as the quotable outcome), and none of the six gates changed the rule itself.
 
 \section{Stage 0: the two discriminants the frozen table can carry}
 \label{sec:stage0}
@@ -182,7 +143,7 @@ Nine signed members were run at $n = 400$ mock realisations each: a point-mass i
 
 \paragraph{Mode 2, inherited coverage.} Coverage of the injected dark component under the extended injection sits at 0.8425 to 0.8475 at $n = 400$, below the band with Wilson intervals containing it. The regional-scoring amendment authorised one pre-committed extension of the three extended members to $n = 1600$ on a continued seed stream, committed and dated before it was run, with the verdict scored on the pooled sample whatever it returned and no second extension permitted. It resolves below the band: 0.8237 to 0.8325 pooled, with Wilson upper limits of 0.8416, 0.8452 and 0.849997 for the $-0.5$, $+0.5$ and $+1.0$ members respectively — the last excludes 0.85 by three parts in a million and is read as touching the threshold rather than clearing it \citep{AXIGatesReport2026}. The coverage curve reproduces to about 0.01 at every nominal level the compression measured for the shared model before any differential block existed \citep{HCalReport2026}, and it is constant along the differential axis, so this is an inherited property of the profile leg rather than an effect of \dD{}. The campaign quotes no dark-component posterior, so the consequence attaches to criterion~5, which stays closed.
 
-\paragraph{Passing members.} The null member manufactures no evidence at any differential, with median $|\ln K| = 0.16$ to $0.18$ against a threshold of~1 and a breach fraction of at most 0.0025. Correct-sign recovery is 400 of 400 in both signal injections, and the sign-flipped member added at referee request recovers at least as well as its mirror, symmetric to 0.025.
+\paragraph{Passing members.} The null member manufactures no evidence at any differential, with median $|\ln K| = 0.16$ to $0.18$ against a threshold of~1 and a breach fraction of at most 0.0025. Correct-sign recovery is 400 of 400 in both signal injections, and the sign-flipped member recovers at least as well as its mirror, symmetric to 0.025.
 
 \paragraph{The regional ruling.} Under the regional-scoring amendment the amplitude axis is scored regionally. \dD{} amplitudes are quotable only inside the calibrated region $|\dD| \leq 0.5$~km\,s$^{-1}$, where all six $\pm0.5$ members pass; the $+1.0$ members remain failed and mark the boundary. Any amplitude outside the region is reported with the measured calibration attached, a bias of about $-8$\,per~cent of amplitude and an interval about 15\,per~cent narrow at 1.0~km\,s$^{-1}$, and is not quotable as a measurement. Every \dD{} figure carries the region boundary, and the doubled-prior row is reported alongside the primary as the shrinkage sensitivity check.
 
@@ -430,7 +391,7 @@ Four amendments were ruled and ratified during the campaign, all after adoption 
 \begin{table}[htbp]
 \centering
 \small
-\caption{Amendments to the plan of record, all ratified by the project owner. AXI-A1 through AXI-A3 are dated 2026-08-15; AXI-A4 is dated 2026-09-03, ruled during this note's referee-round repair rather than during the campaign itself. Each was ruled by the author of the gate whose scope was in question, on the precedent the plan's amendment protocol names.}
+\caption{Amendments to the plan of record, all ratified by the project owner. AXI-A1 through AXI-A3 are dated 2026-08-15; AXI-A4 is dated 2026-09-03, ruled during the revision of this note rather than during the campaign itself. Each was ruled by the author of the gate whose scope was in question, on the precedent the plan's amendment protocol names.}
 \label{tab:amendments}
 \begin{tabular}{p{0.09\linewidth}p{0.17\linewidth}p{0.29\linewidth}p{0.29\linewidth}}
 \toprule
@@ -449,6 +410,10 @@ A fifth process note belongs with them. The standing note added with AXI-A1 requ
 \section*{Data availability}
 
 {\sloppy The plan of record is \texttt{paper/AXI-PREREGISTRATION.md}, with amendments AXI-A1 to AXI-A4. The stage~0 discriminant scripts, their outputs and their report are under \texttt{paper/axi/stage0/} (outputs in \texttt{results/}, report \texttt{STAGE0\_REPORT.md}). The M1 fit, the gate drivers, their outputs and their reports are under \texttt{paper/axi/stage1/} (outputs in \texttt{fit\_results/}, \texttt{xga\_results/} and \texttt{xgf\_results/}; reports \texttt{M1\_FIT\_REPORT.md} and \texttt{GATES\_REPORT.md}). The prior-shrinkage and switch computations are \texttt{paper/axi/calc7/axi\_calc7\_shrinkage.py} and \texttt{axi\_calc7\_switch.py}, with their JSON outputs beside them. The figures are drawn with pgfplots from \texttt{stage1/fit\_results/m1\_fit\_results.json}. All paths are in the project repository; no archive DOI has been assigned to these files yet. The analysis scripts use NumPy \citep{Harris2020} and SciPy \citep{Virtanen2020}, and the diagnostic plotting script \texttt{stage1/fig\_delta\_D.py} uses Matplotlib \citep{Hunter2007}.\par}
+
+\section*{Acknowledgements}
+
+\textbf{AI assistance disclosure:} drafting, citation verification, derivation checking, and figure preparation for this manuscript were carried out by AI language models, including Claude (Anthropic), under the author's direction. The author takes full responsibility for the paper.
 
 \clearpage
 \bibliographystyle{apalike}
