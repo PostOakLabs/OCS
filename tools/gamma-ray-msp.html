@@ -4,13 +4,15 @@
   Omega Centauri Society — omegacentauri.me
   Code: MIT  ·  Prose: CC BY 4.0
   Author: The Omega Centauri Society (Tim Swanson)
-  Version: 1.0  ·  Last updated: 2026-06-02
+  Version: 1.1  ·  Last updated: 2026-12-24
   Site section: #fermi
   Epistemic tier: 🔬 Established astrophysics (MSP emission) | ✦ Technosignature speculation
   References:
     Fermi-LAT Collaboration (Abdo et al. 2013, ApJS 208:17)
     Guillemot et al. (2016, A&A 587:A109)
     Cherenkov Telescope Array Observatory (2019, Science with the CTA)
+    Colom i Bernadich et al. (2026, A&A 715, A312; arXiv:2603.21845)
+    de Menezes et al. (2019, MNRAS 486:851)
     proposal_fermi_cta.html context
 -->
 <html lang="en" data-theme="light">
@@ -222,7 +224,7 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
   </header>
 
   <div class="warning-banner">
-    <strong>OC's ~25 known MSPs (TRAPUM will likely find 100+) produce a collective gamma-ray luminosity that is the dominant foreground for any technosignature search.</strong> A Bekenstein-limited computation signal would need to exceed this background — or have a distinguishable spectral shape above ~10 GeV where MSP emission cuts off sharply.
+    <strong>OC's 19 known MSPs (Colom i Bernadich et al. 2026) produce a collective gamma-ray luminosity that is the dominant foreground for any technosignature search.</strong> A Bekenstein-limited computation signal would need to exceed this background — or have a distinguishable spectral shape above ~10 GeV where MSP emission cuts off sharply.
   </div>
 
   <div class="cols">
@@ -232,13 +234,13 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
       <div class="slider-block">
         <label>N_MSP — Number of OC millisecond pulsars</label>
         <div class="slider-row">
-          <input type="range" id="sl-nmsp" min="10" max="200" step="5" value="25">
-          <span class="slider-value" id="val-nmsp">25 MSPs</span>
+          <input type="range" id="sl-nmsp" min="10" max="200" step="1" value="19">
+          <span class="slider-value" id="val-nmsp">19 MSPs</span>
         </div>
         <div class="preset-row">
           <button class="preset-btn" data-nmsp="10">10 (conservative)</button>
-          <button class="preset-btn" data-nmsp="25">25 (known)</button>
-          <button class="preset-btn" data-nmsp="100">100 (TRAPUM)</button>
+          <button class="preset-btn" data-nmsp="19">19 (known)</button>
+          <button class="preset-btn" data-nmsp="60">60 (upper estimate)</button>
           <button class="preset-btn" data-nmsp="200">200 (max)</button>
         </div>
       </div>
@@ -373,9 +375,9 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
       <p>MSP gamma-ray spectra exhibit a characteristic exponential cutoff at ~2–3 GeV. Any BZ-driven emission mechanism would produce a harder spectrum. The SNR_separation metric quantifies whether the flux difference |F_signal − F_msp| exceeds the instrumental sensitivity, independent of the absolute brightness. A signal that sits below MSP emission in total flux but has a different spectral slope above 10 GeV could still be detectable — this is the CTA advantage.</p>
 
       <h3>The TRAPUM context</h3>
-      <p>The TRAPUM (TRAnsients and PUlsars with MeerKAT) survey is expected to find ~100 MSPs in OC within a few years, compared to ~25 currently known. Each confirmed MSP contributes to the modeled background and sharpens constraints on any residual unresolved emission. A 100-MSP population raises the foreground by ~4× and makes the technosignature detection problem correspondingly harder — unless the signal has a hard spectral component above 10 GeV.</p>
+      <p>The TRAPUM (TRAnsients and PUlsars with MeerKAT) survey and the Parkes programme report 19 MSPs in OC (Colom i Bernadich et al. 2026). From the gamma-ray luminosity, de Menezes et al. (2019) estimate a total of 10 to 30. Colom i Bernadich et al. 2026 note that a radio beaming fraction of 30 per cent would allow a total as large as 60. Each confirmed MSP contributes to the modeled background and sharpens constraints on any residual unresolved emission. A 60-MSP population raises the foreground by ~3× over the 19 known and makes the technosignature detection problem correspondingly harder — unless the signal has a hard spectral component above 10 GeV.</p>
 
-      <p class="meta-line">v1.0 — 2026-06-02 · Code MIT · Prose CC BY 4.0 · Abdo et al. 2013 (ApJS 208:17); Guillemot et al. 2016 (A&amp;A 587:A109); CTA Observatory 2019</p>
+      <p class="meta-line">v1.1 — 2026-12-24 · Code MIT · Prose CC BY 4.0 · Abdo et al. 2013 (ApJS 208:17); Guillemot et al. 2016 (A&amp;A 587:A109); CTA Observatory 2019; Colom i Bernadich et al. 2026 (A&amp;A 715:A312); de Menezes et al. 2019 (MNRAS 486:851)</p>
     </div>
   </section>
 </div>
@@ -398,7 +400,7 @@ function fmtSciSmall(x){if(!isFinite(x)||x===0)return'0';const e=Math.floor(Math
 function getHash(){return Object.fromEntries(window.location.hash.replace('#','').split('&').filter(Boolean).map(p=>p.split('=').map(decodeURIComponent)))}
 function setHash(p){const s=Object.entries(p).filter(([,v])=>v!=null&&v!=='').map(([k,v])=>`${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&');history.replaceState(null,'','#'+s)}
 
-const state = { n: 25, l: 32.5, p: 35, f: -5, t: 15 };
+const state = { n: 19, l: 32.5, p: 35, f: -5, t: 15 };
 
 function loadHash(){
   const h = getHash();
@@ -534,7 +536,7 @@ document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('
   </div>
   <div class="of-bar">
     <span>&copy; 2026 The Omega Centauri Society &middot; Prose <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> &middot; Code MIT &middot; DOI <a href="https://doi.org/10.5281/zenodo.20689279" target="_blank" rel="noopener">10.5281/zenodo.20689279</a></span>
-    <span>Updated 2026-10-15 &middot; <a href="/sitemap.html">Sitemap</a></span>
+    <span>Updated 2026-12-24 &middot; <a href="/sitemap.html">Sitemap</a></span>
   </div>
 </footer>
 </body>
