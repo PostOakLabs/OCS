@@ -2,7 +2,7 @@
 
 Tim Swanson, Post Oak Labs / The Omega Centauri Society, orcid.org/0009-0003-6176-5840
 
-DOI: https://doi.org/10.5281/zenodo.25385981
+DOI: https://doi.org/10.5281/zenodo.25385980
 
 ## Abstract
 
@@ -54,7 +54,7 @@ A native-frame DOLPHOT reduction that passes the pre-registered depth gate would
 
 ## Acknowledgements and disclosure
 
-**AI assistance disclosure:** drafting, number tracing, citation verification, and table preparation for this note were performed with substantial assistance from a large language model (Claude, Anthropic), under the author's direction; the author reviewed and takes full responsibility for all claims, numbers, and references.
+**AI assistance disclosure:** drafting, citation verification, derivation checking, and table preparation for this note were carried out by AI language models, including Claude (Anthropic), under the author's direction. The author takes full responsibility for the note.
 
 ## References
 
