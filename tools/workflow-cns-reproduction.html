@@ -354,12 +354,12 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
       <span class="stage-chevron">▶</span>
     </div>
     <div class="stage-body">
-      <p class="stage-prose">To actually <em>tune</em> a black hole's parameters at collapse (setting the physical constants of the child universe), a civilization would need to manipulate spacetime at Planck scales — Barrow's Level ω complexity. This requires engineering energy densities near the Planck density ρ_P = c⁵/(ℏG²) ≈ 5 × 10⁹⁶ kg/m³. No known mechanism makes this achievable, even in principle, at Kardashev III.</p>
+      <p class="stage-prose">To actually <em>tune</em> a black hole's parameters at collapse (setting the physical constants of the child universe), a civilization would need to manipulate spacetime at Planck scales — Barrow's Type Omega-minus. This requires engineering energy densities near the Planck density ρ_P = c⁵/(ℏG²) ≈ 5 × 10⁹⁶ kg/m³. No known mechanism makes this achievable, even in principle, at Kardashev III.</p>
       <div class="stage-cols">
         <div>
           <div class="col-title">Engineering requirements</div>
           <div class="slider-block">
-            <label>Minimum Barrow level required (0–∞)</label>
+            <label>Engineering depth (this tool's own index, 1–10)</label>
             <div class="slider-row"><input type="range" id="s3-barrow" min="1" max="10" step="0.5" value="5"><span class="slider-value" id="s3-barrow-lbl">Level 5</span></div>
             <div class="preset-row">
               <button class="preset-btn" onclick="setS3b(3)">Level 3 (computronium)</button>
@@ -375,7 +375,7 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
         <div>
           <div class="col-title">Stage 3 outputs</div>
           <div class="output-grid">
-            <div class="output-row"><span class="out-label">Barrow level needed</span><span class="out-val" id="s3-blevel">—</span></div>
+            <div class="output-row"><span class="out-label">Engineering depth needed</span><span class="out-val" id="s3-blevel">—</span></div>
             <div class="output-row"><span class="out-label">Achievable by K-III?</span><span class="out-val" id="s3-kiii-bar" style="font-size:11px">—</span></div>
             <div class="output-row spec"><span class="out-label">✦ "Tuned" BHs per K-III civ</span><span class="out-val" id="s3-tuned">—</span></div>
             <div class="output-row"><span class="out-label">Engineering energy density required</span><span class="out-val" id="s3-rho" style="font-size:11px">—</span></div>
@@ -495,7 +495,7 @@ function compute(){
   const kiii_achievable=barrow<=5;
   const rho_needed=barrow<=3?1e40:barrow<=5?1e65:5e96; // J/m^3, very rough scaling
   setText('s3-barrow-lbl','Level '+S.barrow.toFixed(1));setText('s3-ptune-lbl',S.ptune.toFixed(3)+' %');
-  setText('s3-blevel','Level '+barrow.toFixed(1)+' (Barrow 1998)');
+  setText('s3-blevel','Level '+barrow.toFixed(1)+' (tool index)');
   setText('s3-kiii-bar',kiii_achievable?'Plausible at K-III (computronium)':'Beyond K-III — requires Planck-density engineering');
   const N_tuned=N_civ*ptune;
   setText('s3-tuned',fmtSci(N_tuned)+' tuned BHs');
