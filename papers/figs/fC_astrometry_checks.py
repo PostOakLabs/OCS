@@ -1,19 +1,19 @@
-"""Valency D W2 and D W3 (2026-12-18): arithmetic behind two wording fixes in
+"""Paper C v3.39 (2026-12-18): arithmetic behind two wording fixes in
 the campaign paper.  No forecast input changes; all inputs are numbers the
 paper already prints.
 
-D W2: the third form of Eq. (astromchain) uses equal-weight uniform sampling,
+Cadence: the third form of Eq. (astromchain) uses equal-weight uniform sampling,
 sigma_a / sigma_mu = sqrt(60) / T.  An end-weighted cadence does better
 (three equal-weight epochs at -T/2, 0, +T/2: sqrt(48) / T), so the uniform
 form is an estimate, not a bound on what a real cadence can deliver.  Checked
 here by direct least squares on a quadratic, not by quoting the closed forms.
 
-D W3: a star at 0.01 pc has the Eq. (accel) signal scaled by (0.08/0.01)^2 = 64
+Inner star: a star at 0.01 pc has the Eq. (accel) signal scaled by (0.08/0.01)^2 = 64
 from the 5.3e-4 mas/yr^2 nominal at 0.08 pc.  Against the paper's four-year
 MICADO sigma_a (3.0-5.9e-2, 4.2e-2 fiducial, at N = 2T) and sigma_a ~ T^-2.5,
 the time to 3 and 5 sigma and the matching epoch count follow.
 
-Output: paper/figs/fC_valency_dw23_checks.json
+Output: paper/figs/fC_astrometry_checks.json
 """
 import json
 import math
@@ -57,14 +57,14 @@ for k, s4 in SIGMA_A_4YR.items():
                  "year_3sigma": [y + t3 for y in FIRST_EPOCH],
                  "year_5sigma": [y + t5 for y in FIRST_EPOCH]}
 
-out = {"_meta": {"script": "paper/figs/fC_valency_dw23_checks.py",
-                 "items": "Valency D W2, D W3 (VALENCY-RECHECK_2026-12-18.md)"},
+out = {"_meta": {"script": "paper/figs/fC_astrometry_checks.py",
+                 "items": "Paper C v3.39 astrometry checks"},
        "d_w2": {"uniform_sigma_a_over_sigma_mu_times_T": uniform,
                 "sqrt60": math.sqrt(60), "three_epoch_times_T": three,
                 "sqrt48": math.sqrt(48),
                 "three_epoch_gain_fraction": 1 - three / uniform},
        "d_w3": {"signal_0.01pc_mas_yr2": signal, "scale": SCALE,
                 "micado": micado}}
-with open(os.path.join(HERE, "fC_valency_dw23_checks.json"), "w", newline="\n") as f:
+with open(os.path.join(HERE, "fC_astrometry_checks.json"), "w", newline="\n") as f:
     json.dump(out, f, indent=1)
 print(json.dumps(out, indent=1))

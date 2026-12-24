@@ -19,7 +19,7 @@ Update (2026-07-30), three changes:
   * the perturber BH mass is 31 Msun (Gonzalez Prieto et al. 2025) not 10 Msun;
   * an adiabatically-corrected curve is produced alongside the impulsive one.
     The impulsive curves remain the quoted conservative floor.
-  Valency C W2 (2026-12-18): the corrected curve now evaluates x at the focused
+  2026-12-18: the corrected curve now evaluates x at the focused
     pericentre speed; x ~ 0.7 at b ~ a at every radius, so unbound stars are
     only partly suppressed (A(0.7) ~ 0.37), not adiabatically decoupled.
 Each configuration is now independently seeded, so results do not depend on the
@@ -85,7 +85,7 @@ def run_mc(masses, weights, adiabatic=False, seed=SEED, n_star_tot=None,
     text.  adiabatic=True applies the Gnedin & Ostriker (1999) correction
     A(x) = (1 + x^2)^{-5/2} per encounter, with x = (b/a)(v_orb/v), which is the
     physical estimate for encounters whose duration exceeds the orbital period.
-    focused_kick=True (diagnostic only, Valency C W2) also evaluates the kick
+    focused_kick=True (diagnostic only) also evaluates the kick
     amplitude at the focused pericentre speed v_p instead of v_inf, the
     consistent focused-speed treatment; it brackets the kernel run from above.
     """
@@ -103,7 +103,7 @@ def run_mc(masses, weights, adiabatic=False, seed=SEED, n_star_tot=None,
         # adiabatic parameter x = omega_orb * tau_enc = (b/a)(v_orb/v_p).
         # b is the focused pericentre distance (the sampling above inverts the
         # focused cross-section), so the encounter speed at the swarm element is
-        # the pericentre speed v_p = sqrt(v^2 + 2GM/b), not v_inf.  Valency C W2
+        # the pericentre speed v_p = sqrt(v^2 + 2GM/b), not v_inf.
         # (2026-12-18): earlier versions used v = v_inf here, which overstated x
         # by v_p/v_inf (~20x at b ~ a).  The impulsive kick (delta, above) keeps
         # v_inf, which overstates it and leaves the quoted impulsive floor
@@ -286,7 +286,7 @@ configs[f"fbh_{F_BH_FID:g}_m10"] = (m10, w10, False,
 # physical (adiabatically corrected) run at the fiducial mass function
 mf, wf = remnant_mf(F_BH_FID)
 configs[f"fbh_{F_BH_FID:g}_adiabatic"] = (mf, wf, True, n_star(F_BH_FID))
-# Valency C W2 diagnostic (not plotted): kernel AND kick at the focused speed
+# Diagnostic (not plotted): kernel AND kick at the focused speed
 configs[f"fbh_{F_BH_FID:g}_adiabatic_focusedkick"] = (mf, wf, True, n_star(F_BH_FID))
 
 all_res = {name: run_mc(m, w, adiabatic=ad, seed=SEED + 17 * i, n_star_tot=ns,
@@ -451,7 +451,7 @@ results["config_note"] = (
     "per_config gives full per-bin arrays for every configuration, including the "
     "pre-R5 10 Msun comparison (_m10), the adiabatically-corrected unbound run "
     "(_adiabatic, Gnedin & Ostriker 1999 kernel with x at the focused pericentre "
-    "speed, Valency C W2 2026-12-18; x_ad_pen is the legacy v_rel value, "
+    "speed since 2026-12-18; x_ad_pen is the legacy v_rel value, "
     "x_ad_pen_focused the corrected one; _adiabatic_focusedkick is a diagnostic "
     "that also evaluates the kick at the focused speed, not plotted), and the bound-cusp channel "
     "(bound_fid/bound_lo/bound_hi, kernel applied; bound_fid_nokernel is a "

@@ -1,10 +1,10 @@
-"""Valency D W1 / v4 (2026-12-18): D2 pulsar mock-population forecast.
+"""Paper C v3.39, forecast v4 (2026-12-18): D2 pulsar mock-population forecast.
 
 v4 is v3 with ONE change: the fourth truth (extended_faststar_min) is re-solved
 on the potential rather than on the enclosed mass.  The fast-star bound is an
 escape-speed bound, so the least concentrated Plummer of total 2.5e5 Msun the
 five robust stars allow is the one whose potential binds them
-(fC_valency_dw1_potential.py, calibrated_8200: a = 0.2376 pc), not the one
+(fC_faststar_potential.py, calibrated_8200: a = 0.2376 pc), not the one
 whose enclosed mass at 0.03 pc equals 8,200 Msun (v3: a = 0.0888 pc).  Seeds,
 grids, ladder, census and statistics are v3's.  Cells 1-60 (the three v2
 truths) are code- and seed-identical to v3, so the v4 checkpoint is seeded with
@@ -119,8 +119,8 @@ R_FASTSTAR = 0.03
 A_FASTSTAR_V3 = math.sqrt(
     (M_EXTENDED * R_FASTSTAR ** 3 / M_FASTSTAR) ** (2.0 / 3.0)
     - R_FASTSTAR ** 2)
-# v4: potential-based solve (Valency D W1), read from its committed output
-with open(os.path.join(HERE, "fC_valency_dw1_potential.json"), encoding="utf-8") as _f:
+# v4: potential-based solve, read from its committed output
+with open(os.path.join(HERE, "fC_faststar_potential.json"), encoding="utf-8") as _f:
     _pot = json.load(_f)
 A_FASTSTAR = float(_pot["new_faststar_min_truth"]["a_pc"])
 
@@ -237,14 +237,14 @@ def main():
     p_faststar = mc.ClusterParams(M_dark=M_EXTENDED, a_dark=A_FASTSTAR)
     # Closed-form check on the solve: the whole point of this truth is the
     # enclosed mass at the bound radius, so it is asserted rather than trusted.
-    # v4: the solve is the potential minimax of fC_valency_dw1_potential.py
+    # v4: the solve is the potential minimax of fC_faststar_potential.py
     # (S(a) = M by bisection there); here only a range check on the value read.
     if not (0.2 < A_FASTSTAR < 0.3):
         raise SystemExit("A_FASTSTAR out of the expected range: %r" % A_FASTSTAR)
     enclosed = {
         "note": "Plummer enclosed mass M r^3/(r^2+a^2)^1.5, Msun; the "
                 "fast-star bound is an escape-speed (potential) bound; v4 solves "
-                "the fourth truth on the potential (fC_valency_dw1_potential.json)",
+                "the fourth truth on the potential (fC_faststar_potential.json)",
         "radii_pc": [0.03, 0.08],
         "extended": [m_enc_plummer(M_EXTENDED, r, A_EXTENDED)
                      for r in (0.03, 0.08)],
@@ -412,7 +412,7 @@ def main():
     out = {"_meta": {"script": "paper/figs/fC_calc7b_d2forecast_v4.py",
                      "supersedes": "fC_calc7b_d2forecast_v3.py",
                      "changed_relative_to_v3": "extended_faststar_min a_pc "
-                         "re-solved on the potential (Valency D W1); cells "
+                         "re-solved on the potential; cells "
                          "1-60 carried from v3's checkpoint",
                      "N_REAL": N_REAL, "seed0": SEED0,
                      "sigma_ladder": SIGMA_LADDER, "census": CENSUS,
@@ -425,7 +425,7 @@ def main():
                                 "extended_faststar_min": {
                                     "M": M_EXTENDED, "a_pc": A_FASTSTAR,
                                     "solved_from": "potential minimax, "
-                                        "fC_valency_dw1_potential.json "
+                                        "fC_faststar_potential.json "
                                         "(calibrated to 8200 Msun)",
                                     "v3_a_pc": A_FASTSTAR_V3,
                                     "bound_r_pc": R_FASTSTAR,

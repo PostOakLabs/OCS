@@ -1,4 +1,4 @@
-"""Paper H v1.2 expansion figures (WU OCS-H-EXPAND-1, referee items H-1..H-6).
+"""Paper H v1.2 expansion figures (items H-1..H-6).
 
 Nothing here changes any v1.1 number.  Every panel is a picture of a quantity that
 already exists in a frozen result file: the four verdict cubes under the post-FLAGD

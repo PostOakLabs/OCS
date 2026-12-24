@@ -251,7 +251,7 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
 const G=6.674e-11,MSUN=1.989e30,AU=1.496e11,PC=3.086e16,YR=3.156e7;
 const BFAC=30, TCAP=1.2e10*YR;
 
-// Perturber mass function (Paper E v0.6, referee-5 revision 2026-07-30).
+// Perturber mass function (Paper E v0.6, revised 2026-07-30).
 // Two-component stellar background (0.35 Msun MS weight 0.70, 0.60 Msun WD tail
 // weight 0.30) plus a mass-segregated heavy-remnant extension: neutron stars at
 // 1.4 Msun fixed number fraction f_NS=2%, and stellar-mass BHs at the perturber
@@ -265,7 +265,7 @@ function remnantMF(fbh,mbhPertMsun){
   const s=Math.max(0,1-fbh-F_NS);           // stars/WD carry the remainder
   return [[0.35*MSUN,0.70*s],[0.60*MSUN,0.30*s],[NS_MASS,F_NS],[mbhPertMsun*MSUN,fbh]];
 }
-// Adiabatic suppression (referee-5): the impulsive kernel is valid only for
+// Adiabatic suppression: the impulsive kernel is valid only for
 // x = omega_orb * tau_enc = (b/a)(v_orb/v) << 1, and x runs from ~2 at the
 // cluster stripping radius to ~4e3 at the ISCO, so unbound cluster stars are
 // decoupled from every orbit in the envelope.  Gnedin & Ostriker (1999) power

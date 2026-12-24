@@ -1,20 +1,20 @@
 """
-Paper G v1.34 (Valency W10 + W11, board/notes/VALENCY-RECHECK_2026-12-18.md):
+Paper G v1.34 (2026-12-18):
 Appendix B epoch-comparison table recomputed from detected counts.
 
-W11: fG_expand_v1.g6_variability fed exposure- and vignetting-corrected counts
+Variance: fG_expand_v1.g6_variability fed exposure- and vignetting-corrected counts
 (xray_counts_medium_corrected) into a Poisson variance. Poisson errors belong to
 the detected counts (xray_counts_medium_detected), so the ladder is recomputed
 here with those, same method otherwise: n_2000 = r n_2012 at constant flux,
 r = 70 / 222.2, R_min = exp(3 sqrt(1/n_2012 + 1/n_2000)), Gaussian regime where
 n_2000 >= 10.
 
-W10: the constant-flux ladder is neither a floor nor a ceiling. A source whose
+Direction: the constant-flux ladder is neither a floor nor a ceiling. A source whose
 flux changed by R between epochs has n_2000 = r n_2012 / R (2012 the brighter
 epoch) or r n_2012 R (2012 the fainter). Both directions are tallied, with the
 same detection rule (exp(3 sigma) < R) and the same validity cut, for both
 count columns, so the corrected-count rows reproduce the v1.33 table and the
-recheck's direction counts.
+published direction counts.
 
 Inputs: fG_expand_variability.json (the aperture source list, with the
 MSP-like pool flag, as written by fG_expand_v1.py) and ../g/data/xray_census.json.
@@ -64,7 +64,7 @@ def main():
                          "n_msp_like_pool": pl})
         return rows
 
-    out = {"item": "Valency G W10/W11", "exposure_ratio": r,
+    out = {"item": "Paper G v1.34 epoch comparison", "exposure_ratio": r,
            "n_sources": len(srcs),
            "n_pool": sum(1 for s in srcs if s["pool"]),
            "method": ("R_min = exp(3 sqrt(1/n_2012 + 1/n_2000)); detectable if "
