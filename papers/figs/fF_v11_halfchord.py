@@ -1,5 +1,5 @@
 """
-Paper F v2.34 (Valency W10, board/notes/VALENCY-RECHECK_2026-12-18.md):
+Paper F v2.34 (2026-12-18):
 half-chord dispersion-measure regressor.
 
 The v1.2 F-5 fit (fF_expand_v1.f5_dm) regressed the 19 published DMs on the
@@ -77,7 +77,7 @@ def main():
     dm = np.array([r["DM"] for r in rows])
     half = np.array([r["half_chord_pc"] for r in rows])
     out = {
-        "item": "Valency F W10 (half-chord DM regressor)",
+        "item": "Paper F v2.34 half-chord DM regressor",
         "D_kpc": D_KPC, "R_core_pc": float(R), "R_infl_pc": R_INFL_PC,
         "n_pulsars": len(rows),
         "n_inside_core": int((half > 0).sum()),

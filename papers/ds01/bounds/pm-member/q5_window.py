@@ -68,7 +68,7 @@ def main():
                        "g_range": [G_LO, G_HI], "sigma_assumed": SIGMA_OLD,
                        "k_sigma": k_old,
                        "enclosed_member_fraction_rayleigh": f_old,
-                       "source": "D60 referee report F9; draft line 14"},
+                       "source": "earlier draft, line 14"},
         "new_window": {
             "sigma_measured": SIGMA_NEW,
             "radius_fixed_containment_mas_yr": float(r_fixed_containment),

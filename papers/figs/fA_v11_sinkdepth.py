@@ -1,5 +1,5 @@
 """
-Paper A v2.48 (Valency W12, board/notes/VALENCY-RECHECK_2026-12-18.md):
+Paper A v2.48 (2026-12-18):
 sink-depth advantage of one IMBH over a 10 Msun hole at the delivery level
 (and over Paper E's 31 Msun mean remnant, for the Table 3 caption).
 
@@ -37,7 +37,7 @@ def nu_p(ne):
 
 
 def main():
-    out = {"item": "Valency A W12", "M_imbh_msun": M_IMBH,
+    out = {"item": "Paper A v2.48 sink depth", "M_imbh_msun": M_IMBH,
            "M_small_msun": M_SMALL}
     vi, vs = nu_floor_vacuum(M_IMBH), nu_floor_vacuum(M_SMALL)
     out["vacuum"] = {"nu_imbh_hz": vi, "nu_small_hz": vs,

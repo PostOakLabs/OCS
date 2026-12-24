@@ -1,4 +1,4 @@
-"""Valency D W1 (2026-12-18): fast-star bound on an extended Plummer component,
+"""Paper C v3.39 (2026-12-18): fast-star bound on an extended Plummer component,
 evaluated on the potential rather than on the enclosed mass.
 
 The 8,200 Msun velocity-only bound of Haberle et al. (2024) is an escape-speed
@@ -30,7 +30,7 @@ Two normalisations are reported: "native" uses Haberle's model verbatim
 The v_cl = 61.1 and 64.8 km/s robustness range is carried as a bracket.
 
 Inputs (read-only): paper/h/data/fast_stars.json (Haberle+24 Extended Data
-Tables).  Output: paper/figs/fC_valency_dw1_potential.json.
+Tables).  Output: paper/figs/fC_faststar_potential.json.
 """
 import json
 import math
@@ -121,8 +121,8 @@ def m_pot_equiv(M, r, a):
 def main():
     stars = load_stars()
     pos = offsets_pc(stars, ROBUST)
-    out = {"_meta": {"script": "paper/figs/fC_valency_dw1_potential.py",
-                     "item": "Valency D W1 (VALENCY-RECHECK_2026-12-18.md)",
+    out = {"_meta": {"script": "paper/figs/fC_faststar_potential.py",
+                     "item": "Paper C v3.39 fast-star bound on the potential",
                      "model": "Haberle+24 escape-speed model with the point-mass "
                               "term replaced by a Plummer potential; minimax over "
                               "the centre on a 5 mas grid",
@@ -207,7 +207,7 @@ def main():
     out["accel_deficit_vs_point_mass_at_innermost_pulsar"] = {
         "new_a": 1.0 - m_enc(1.0, R_PSR_IN, a_new) ,
         "v3_a_0.0888": 1.0 - m_enc(1.0, R_PSR_IN, A_OLD_FASTSTAR)}
-    path = os.path.join(HERE, "fC_valency_dw1_potential.json")
+    path = os.path.join(HERE, "fC_faststar_potential.json")
     with open(path, "w", newline="\n") as f:
         json.dump(out, f, indent=1)
     print(json.dumps(out, indent=1))
