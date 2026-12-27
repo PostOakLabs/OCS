@@ -76,7 +76,7 @@
         "url": "https://omegacentauri.me/"
       },
       "datePublished": "2026-08-10",
-      "dateModified": "2026-08-10",
+      "dateModified": "2026-12-27",
       "inLanguage": "en",
       "isPartOf": {
         "@type": "WebSite",
@@ -272,7 +272,7 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
 <p>Stein et al. (2026) retrained ZTF's TDE classifier to use only light-curve shape, discarding the host-galaxy centroid information every prior TDE search relied on to reject non-nuclear transients. Pointed at the full ZTF alert stream without a nuclear-offset cut, the reprocessed classifier surfaced TDE 2025abcr: a tidal disruption projected 9.08 ± 0.02 kpc from the nucleus of its host galaxy, evidence for a black hole ejected by a merger or resident in an accreted dwarf satellite. It is the second optically selected off-nuclear TDE and the first found by a search designed to find one. The result matters here for method, not distance: a classifier freed from the nuclear-centroid assumption finds black holes wherever they sit, including permanently off-nuclear populations that were never candidates for a nucleus-anchored search.</p>
 
 <h3>1.2 One mass rung down: globular clusters are the permanently off-nuclear population</h3>
-<p>TDE 2025abcr's black hole is off-nuclear because it wandered there. Globular clusters do not need to wander: ω Cen and systems like it sit tens of kiloparsecs from any galactic nucleus as a matter of formation history, hosting a candidate IMBH population (Papers A–E, this series; Häberle et al. 2024; Bañares-Hernández et al. 2025) an order of magnitude to several orders below the SMBH masses the ZTF classifier was trained on. The same host-agnostic design principle applies without modification: a classifier keyed on light-curve shape rather than host position or host mass can be retuned to the disruption timescales and luminosities expected at the IMBH end and pointed at globular-cluster fields, stripped-nucleus remnants, and extragalactic GC systems the way Stein et al. pointed it at the general ZTF stream.</p>
+<p>TDE 2025abcr's black hole is off-nuclear because it wandered there. Globular clusters do not need to wander: ω Cen and systems like it sit kiloparsecs from any galactic nucleus as a matter of formation history, hosting a candidate IMBH population (Papers A–E, this series; Häberle et al. 2024; Bañares-Hernández et al. 2025) an order of magnitude to several orders below the SMBH masses the ZTF classifier was trained on. The same host-agnostic design principle applies without modification: a classifier keyed on light-curve shape rather than host position or host mass can be retuned to the disruption timescales and luminosities expected at the IMBH end and pointed at globular-cluster fields, stripped-nucleus remnants, and extragalactic GC systems the way Stein et al. pointed it at the general ZTF stream.</p>
 
 <h3>1.3 The discriminant</h3>
 <p>IMBH TDEs are not simply fainter, slower SMBH TDEs; the fallback timescale scales with black hole mass, so a solar-type disruption that unfolds over weeks to months around a SMBH compresses toward days around an IMBH, with a correspondingly higher peak temperature for a given peak luminosity (MacLeod et al. 2016). The 2026 IMBH-mass TDE candidate AT 2018cqh gives an observational anchor for the class: a persistently soft X-ray blackbody at ~63 eV, distinct from the harder, longer-lived signatures typical of nuclear SMBH TDEs. A sharper, mass-gated discriminant exists for one debris type specifically: white-dwarf disruptions are only possible below a black hole mass of ~10⁵ M☉ (MacLeod et al. 2016), since above that threshold the WD is swallowed inside the innermost stable circular orbit before tidal forces can unbind it, leaving no optical transient. A white-dwarf-disruption lightcurve (a fast, hot flare, potentially with a thermonuclear component) is therefore a smoking gun for the IMBH mass range specifically; it cannot originate from a nuclear SMBH TDE at all. Cluster IMBH mass estimates in this series (2×10⁴–6×10⁴ M☉, Papers A/E) sit comfortably inside that window.</p>
@@ -300,14 +300,14 @@ Milky Way globular clusters (~150, Harris catalog): N × T × rate
 
 <h3>2.2 Data sources</h3>
 <ul>
-  <li>ZTF archive (Palomar): live now, full multi-year baseline available for archival reprocessing exactly as Stein et al. did for the general search</li>
-  <li>Rubin/LSST alert stream: operating, forward search over the alert stream as it accumulates</li>
+  <li>ZTF archive (Palomar): live now, full multi-year baseline available for archival reprocessing exactly as Stein et al. did for the general search. Its public sky survey uses fields centered north of declination −31° (Bellm et al. 2019), so it covers northern clusters only. ω Cen, at declination −47.5°, lies outside it.</li>
+  <li>Rubin/LSST alert stream: operating, forward search over the alert stream as it accumulates. ω Cen and the other southern clusters depend on this search.</li>
   <li>Globular-cluster and stripped-nucleus catalogs: the positional cross-match filter, not new hardware</li>
 </ul>
 <p>No claim is made here about any not-yet-released dataset or future data product; both surveys named are producing data now.</p>
 
 <h3>2.3 Target prioritization</h3>
-<p>ω Cen is the first target given its existing candidate-IMBH status and the depth of characterization in this series, followed by other massive, dynamically evolved Milky Way globular clusters and the best-characterized stripped nuclei (ultracompact dwarfs with independently estimated central black hole masses). Extragalactic GC systems are a stretch goal contingent on Rubin coadd depth, not a baseline commitment.</p>
+<p>ω Cen is the first target of the Rubin search given its existing candidate-IMBH status and the depth of characterization in this series, followed by other massive, dynamically evolved Milky Way globular clusters and the best-characterized stripped nuclei (ultracompact dwarfs with independently estimated central black hole masses). Extragalactic GC systems are a stretch goal contingent on Rubin coadd depth, not a baseline commitment. The archival ZTF search is limited to the targets inside its northern footprint.</p>
 
 <h3>2.4 Follow-up tier</h3>
 <p>Same as the series' existing proposals: any flagged candidate, and a white-dwarf-disruption flag above all, triggers spectroscopic confirmation to rule out contaminants (stellar flares, supernovae in a coincidentally nearby background source, AGN variability in a chance superposition) before any claim is made.</p>
@@ -327,7 +327,7 @@ Milky Way globular clusters (~150, Harris catalog): N × T × rate
   <thead><tr><th>Year</th><th>Q</th><th>Milestone</th><th>Deliverable</th></tr></thead>
   <tbody>
     <tr><td>1</td><td>Q1–Q2</td><td>GC and stripped-nucleus catalog cross-match pipeline; classifier feature re-derivation</td><td>Target list; adapted feature set</td></tr>
-    <tr><td>1</td><td>Q3–Q4</td><td>Archival ZTF reprocessing over the target list</td><td>Archival candidate list (if any)</td></tr>
+    <tr><td>1</td><td>Q3–Q4</td><td>Archival ZTF reprocessing over the northern part of the target list</td><td>Archival candidate list (if any)</td></tr>
     <tr><td>2</td><td>n/a</td><td>Forward search over the Rubin alert stream</td><td>Rolling candidate alerts</td></tr>
     <tr><td>2–3</td><td>n/a</td><td>Spectroscopic follow-up of any flagged candidate</td><td>Confirmed detection or contaminant rejection</td></tr>
     <tr><td>3</td><td>Q3–Q4</td><td>Occupation-fraction limit from the null result (if no confirmed detection)</td><td>Submitted to ApJ</td></tr>
@@ -355,6 +355,7 @@ Milky Way globular clusters (~150, Harris catalog): N × T × rate
   <li>MacLeod, M., Guillochon, J., Ramirez-Ruiz, E., Kasen, D., &amp; Rosswog, S. (2016). Optical Thermonuclear Transients from Tidal Compression of White Dwarfs as Tracers of the Low End of the Massive Black Hole Mass Function. ApJ, 819, 3. <a href="https://arxiv.org/abs/1508.02399">arXiv:1508.02399</a></li>
   <li>Fragione, G., Leigh, N. W. C., Ginsburg, I., &amp; Kocsis, B. (2018). Tidal Disruption Events and Gravitational Waves from Intermediate-Mass Black Holes in Evolving Globular Clusters Across Space and Time. ApJ, 867, 119. <a href="https://doi.org/10.3847/1538-4357/aae486">doi:10.3847/1538-4357/aae486</a></li>
   <li>Stone, N. C. &amp; Metzger, B. D. (2016). Rates of Stellar Tidal Disruption as Probes of the Supermassive Black Hole Mass Function. MNRAS, 455, 859. <a href="https://arxiv.org/abs/1410.7772">arXiv:1410.7772</a></li>
+  <li>Bellm, E. C., et al. (2019). The Zwicky Transient Facility: System overview, performance, and first results. PASP, 131, 018002. <a href="https://arxiv.org/abs/1902.01932" target="_blank" rel="noopener">arXiv:1902.01932</a></li>
   <li>Häberle, M., et al. (2024). Fast-moving stars in ω Cen. Nature, 631, 285. <a href="https://arxiv.org/abs/2405.06015">arXiv:2405.06015</a></li>
   <li>Bañares-Hernández, A., et al. (2025). Pulsar timing upper limit on the ω Cen IMBH. A&amp;A, 693, A104.</li>
   <li>Gezari, S. (2021). Tidal Disruption Events. ARA&amp;A, 59, 21.</li>
