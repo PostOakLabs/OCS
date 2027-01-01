@@ -417,8 +417,8 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
     <button class="about-toggle" id="about-toggle"><span class="arrow">▶</span> About this tool</button>
     <div class="about-body" id="about-body">
       <h3>The thin-disk spin-up formula</h3>
-      <p>When mass is accreted from the innermost stable circular orbit (ISCO) of a thin prograde disk, the specific angular momentum deposited per unit mass is L_ISCO. Bardeen (1970) and Thorne (1974) showed that the spin parameter evolves approximately as:</p>
-      <p><code>ΔM/M ≈ 1 − √(r_ISCO(a_f)/r_ISCO(a_0))</code></p>
+      <p>When mass is accreted from the innermost stable circular orbit (ISCO) of a thin prograde disk, the specific angular momentum deposited per unit mass is L_ISCO. Bardeen (1970) and Thorne (1974) showed how mass and spin grow together along the way:</p>
+      <p><code>M_f/M₀ = √(r_ISCO(a₀)/r_ISCO(a_f))</code></p>
       <p>where r_ISCO is in units of the gravitational radius r_g = GM/c² and is given by the Bardeen-Press-Teukolsky formula:</p>
       <p><code>z₁ = 1 + (1−a²)^(1/3)[(1+a)^(1/3) + (1−a)^(1/3)]</code><br>
       <code>z₂ = √(3a² + z₁²)</code><br>
@@ -426,12 +426,12 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
       <p>For a=0: r_ISCO=6 (Schwarzschild ISCO = 3 Schwarzschild radii). For a=0.998: r_ISCO≈1.237.</p>
 
       <h3>The approximation used here</h3>
-      <p>This calculator uses the Thorne (1974) result that the fractional mass needed to spin up from a₀ to a_f is proportional to the fractional change in √(r_ISCO). Specifically:</p>
-      <p><code>ΔM/M₀ = 1 − √(r_ISCO(a_f)/r_ISCO(a₀))</code></p>
-      <p>This is derived from the ratio of ISCO binding energies. The time is then simply ΔM/Ṁ. The Thorne limit a=0.998 arises from photon capture: above this spin, counter-rotating photons from the disk are gravitationally captured by the hole faster than co-rotating photons add angular momentum, creating a natural equilibrium.</p>
+      <p>This calculator uses the Thorne (1974) result that the product M√(r_ISCO), with r_ISCO in units of r_g, stays constant during thin-disk accretion. The fractional growth of the hole is then:</p>
+      <p><code>ΔM/M₀ = √(r_ISCO(a₀)/r_ISCO(a_f)) − 1</code></p>
+      <p>ΔM is the growth of the hole. The rest mass delivered is larger, because part of it is radiated: for a=0 to 0.998 it is about 145% of the initial mass, against 120% growth. The time is ΔM/Ṁ, with Ṁ taken as the growth rate of the hole. The Thorne limit a=0.998 arises from photon capture: above this spin, counter-rotating photons from the disk are gravitationally captured by the hole faster than co-rotating photons add angular momentum, creating a natural equilibrium.</p>
 
       <h3>Why ΔM is large</h3>
-      <p>Spinning a black hole from a=0 to a=0.998 requires accreting ~54% of the initial mass. From a=0 to a=0.9 requires ~38%; from a=0 to a=0.5 requires ~16%. This is because most of the angular momentum is extracted from the final stages of approach to r_ISCO — the deeper the ISCO, the more angular momentum per unit accreted mass, but also the larger the total mass needed to close the gap from Schwarzschild. For an 8,200 M☉ IMBH at the tidal capture rate of 10⁻³ M☉/yr, reaching a=0.95 would require ~3.5 Myr (ΔM ≈ 3,500 M☉ ÷ 10⁻³ M☉/yr) — short compared to OC's age, but dependent on the accretion rate assumption.</p>
+      <p>Spinning a black hole from a=0 to a=0.998 makes it grow by ~120% of its initial mass. From a=0 to a=0.9 the growth is ~61%; from a=0 to a=0.5 it is ~19%. This is because most of the angular momentum is extracted from the final stages of approach to r_ISCO — the deeper the ISCO, the more angular momentum per unit accreted mass, but also the larger the total mass needed to close the gap from Schwarzschild. For an 8,200 M☉ IMBH at the tidal capture rate of 10⁻³ M☉/yr, reaching a=0.95 would require ~6.2 Myr (ΔM ≈ 6,200 M☉ ÷ 10⁻³ M☉/yr) — short compared to OC's age, but dependent on the accretion rate assumption.</p>
 
       <h3>BZ power comparison</h3>
       <p>The BZ power before spin-up uses the starting spin a₀ (with a minimum of 0.01 to avoid exactly zero). The BZ power after uses the final mass M_f and target spin a_f. The power ratio illustrates the engineering motivation: a factor of ~30–100× increase in available BZ power after spin-up, driving the MTH Phase 2 infrastructure.</p>
@@ -442,7 +442,7 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
       <h3>OC age reference</h3>
       <p>Omega Centauri's age is estimated at 12.1 ± 1 Gyr (Baumgardt et al. 2019, MNRAS 482:5138; based on main-sequence turnoff and white dwarf cooling). The OC-age fraction shown is the spin-up time relative to this baseline — values above 1.0 mean the process would take longer than OC has existed.</p>
 
-      <p class="meta-line">v1.0 — 2026-06-01 · Code MIT · Prose CC BY 4.0 · Bardeen (1970) Nature 226:64 · Thorne (1974) ApJ 191:507 · King &amp; Kolb (1999) MNRAS 305:654</p>
+      <p class="meta-line">v1.1 (2026-12-31): the formula and percentages in this text now match the calculator, whose results are unchanged · v1.0 — 2026-06-01 · Code MIT · Prose CC BY 4.0 · Bardeen (1970) Nature 226:64 · Thorne (1974) ApJ 191:507 · King &amp; Kolb (1999) MNRAS 305:654</p>
     </div>
   </section>
 </div>
