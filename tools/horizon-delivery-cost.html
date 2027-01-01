@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Horizon Delivery-Cost Calculator — Omega Centauri Society</title>
-<meta name="description" content="The floor-to-floor CMB/horizon Landauer ratio (~10^12) is not the delivered cost. A carrier photon aimable at the horizon needs E_gamma >= hc/r_g; charging realistic delivery losses (1-3 dex) against that floor leaves a realized gain of 10^6-10^9 over the 2.7 K sky, per the MTH Paper's §4.2 correction.">
+<meta name="description" content="The floor-to-floor CMB/horizon Landauer ratio (~10^12) is not the delivered cost. This tool gives the gain in empty space for a carrier photon of energy hc/r_g, with plasma ignored. In plasma the realized gain is about 10^3 to 10^7, and only with carrier modes close to the vacuum state (MTH Paper, §4.2).">
 <link rel="canonical" href="https://omegacentauri.me/tools/horizon-delivery-cost.html">
 <meta name="theme-color" content="#0d0a24">
 <meta name="color-scheme" content="dark">
@@ -208,13 +208,13 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
   <header class="tool-header">
     <div>
       <h1>Horizon Delivery-Cost Calculator</h1>
-      <p class="tool-subtitle">The Landauer floor at the horizon (k_B T_H ln 2) is ~10¹² below the CMB floor, but that is a disposal cost, not a delivered one. A carrier photon aimable at the horizon needs energy E_gamma ≥ hc/r_g; charging realistic delivery losses against that floor is what sets the realized gain.</p>
+      <p class="tool-subtitle">The Landauer floor at the horizon (k_B T_H ln 2) is ~10¹² below the CMB floor, but that is a disposal cost, not a delivered one. A carrier photon aimable at the horizon needs energy E_gamma ≥ hc/r_g; charging delivery losses against that floor gives the gain in empty space, before plasma is considered.</p>
     </div>
     <span class="tier-badge">🔬 Closed-form</span>
   </header>
 
   <div class="warning-banner">
-    <strong>This tool computes the delivered-cost correction, not the disposal-floor ratio.</strong> The ~10¹² CMB/horizon Landauer ratio is real but describes the marginal cost of erasure once a bit is already at the horizon. Getting it there costs at least one carrier photon of energy hc/r_g, plus engineering losses. The number this tool reports — 10⁶–10⁹ — is the realized gain after that accounting, and is the figure the MTH Paper's §4.2 says should be quoted, not the floor-to-floor ratio.
+    <strong>This tool ignores plasma, so its gain applies to empty space only.</strong> It charges one carrier photon of energy hc/r_g (about 10 Hz at the default mass) plus engineering losses, and ω Cen's gas blocks carriers that low in frequency. The current MTH Paper (v2.51, §4.2 and Appendix A) starts from the lowest frequency that does propagate and finds a realized gain of about 10³ in a fed flow (90 MHz) and about 10⁷ in the ambient medium (4.3 kHz), on the condition that the carrier modes are kept close to the vacuum state. With modes at the temperature of the 2.7 K sky there is no gain: the ratio is about 0.05. Earlier versions of the paper quoted 10⁶–10⁹, the range this tool was built around.
   </div>
 
   <div class="cols">
@@ -245,7 +245,7 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
           <button class="preset-btn" data-log-bpp="2">100 bits/photon (dense coding)</button>
         </div>
       </div>
-      <p class="row-meta">Denser coding is permitted up to the Bekenstein channel capacity, but the paper notes it yields only modest further gains at this energy scale — the slider exists to show that explicitly.</p>
+      <p class="row-meta">Denser coding is permitted up to the Bekenstein channel capacity, and the bits a photon can carry depend on the channel. The paper derives that capacity in Appendix A; here it is a free setting.</p>
     </section>
 
     <section class="card">
@@ -263,7 +263,7 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
           <button class="preset-btn" data-loss="3">Worst case (3 dex)</button>
         </div>
       </div>
-      <p class="row-meta">Pointing/capture inefficiency, error-correction overhead, and the fraction of carriers scattered rather than absorbed — charged against the ideal hc/r_g floor as one to three orders of magnitude, per the paper.</p>
+      <p class="row-meta">Pointing/capture inefficiency, error-correction overhead, and the fraction of carriers scattered rather than absorbed — charged against the ideal hc/r_g floor as one to three orders of magnitude, an assumed range.</p>
 
       <div class="row" style="margin-top:8px">
         <div class="row-label">Gravitational bookkeeping (Tolman)</div>
@@ -296,13 +296,13 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
         <div class="row-label">Floor-to-floor ratio (CMB / delivered)</div>
         <div class="row-value" id="ratio-val">—</div>
       </div>
-      <p class="row-meta">This ratio (~4×10⁹ at the fiducial mass) is the ideal-carrier figure before delivery losses — not yet the realized gain.</p>
+      <p class="row-meta">This ratio (~4×10⁹ at the fiducial mass) is the ideal-carrier figure before delivery losses in empty space.</p>
     </section>
 
     <section class="card">
-      <div class="card-title">Realized gain</div>
+      <div class="card-title">Gain in empty space</div>
       <div class="row">
-        <div class="row-label">Realized gain at current loss</div>
+        <div class="row-label">Gain at current loss (no plasma)</div>
         <div class="row-value" id="gain-val">—</div>
       </div>
       <div class="row">
@@ -314,8 +314,8 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
   </div>
 
   <section class="chart-card">
-    <div class="card-title">Realized gain vs. delivery loss</div>
-    <div class="chart-sub">Realized gain = floor-to-floor ratio ÷ 10^(loss dex), swept across the paper's stated 1–3 dex loss range at the current mass and bits/photon. Shaded band marks the paper's quoted 10⁶–10⁹ realized-gain range; marker shows the current loss slider.</div>
+    <div class="card-title">Gain in empty space vs. delivery loss</div>
+    <div class="chart-sub">Gain = floor-to-floor ratio ÷ 10^(loss dex), swept across 1–3 dex of loss at the current mass and bits/photon, with no plasma. The shaded band marks the 10³–10⁷ that the paper finds once plasma is included and the carrier modes are close to the vacuum state. The marker shows the current loss setting.</div>
     <canvas id="cvGain" height="300"></canvas>
   </section>
 
@@ -325,16 +325,17 @@ html[data-theme="dark"] .ocs-foot{--of-bg:#03020a;--of-ink:#e8e4ff;--of-dim:#a29
       <h3>The correction</h3>
       <p>An event horizon lowers the Landauer erasure floor from the CMB temperature to the (far lower) Hawking temperature <code>T_H</code> — a ratio of ~10¹² at IMBH masses. But <code>k_B T_H ln 2</code> is the marginal cost of disposal at the horizon; it is not the delivered cost from an orbiting platform. A carrier photon must be aimable at the horizon, which sets a minimum energy <code>E_gamma ≥ hc/r_g</code> where <code>r_g = GM/c²</code>. At the paper's fiducial mass (2×10⁴ M☉), <code>r_g ≈ 3×10⁷ m</code> and <code>E_gamma ≈ 7×10⁻³³ J</code> — a factor ~4×10⁹ below the CMB floor of 2.6×10⁻²³ J, not the ~10¹² floor-to-floor figure.</p>
 
-      <h3>Reproducing the paper's headline</h3>
-      <p>Charging realistic engineering losses (pointing/capture inefficiency, error-correction overhead, scattered-vs-absorbed carriers) against the ideal floor — one to three orders of magnitude — leaves a defensible realized gain of <code>10⁶–10⁹</code> over the 2.7 K sky. At the default mass, bits/photon, and loss (2 dex midpoint) this tool reads ≈4×10⁷, inside that band; the slider's full 1–3 dex range spans ≈4×10⁶ to ≈4×10⁸, also inside it. Denser coding (more bits per carrier photon) is permitted up to the Bekenstein channel capacity but yields only modest further gains at this energy scale — moving the slider confirms the gain shifts by less than the loss slider does for the same log-decade change.</p>
+      <h3>The gain once plasma is included</h3>
+      <p>At the default mass, one bit per photon and 2 dex of loss this tool reads ≈4×10⁷; the full 1–3 dex range spans ≈4×10⁶ to ≈4×10⁸. These values hold in empty space only. A radio wave crosses a plasma only above the plasma frequency, which is about 4.3 kHz in the cluster's ambient gas and up to about 90 MHz in a dense flow feeding the hole. Carriers at those frequencies cost 2.6 to 6.9 orders of magnitude more energy than <code>hc/r_g</code>. Coding many bits on each photon recovers part of the loss. The paper's Appendix A puts the result at about 1.3×10³ at 90 MHz and 9.3×10⁶ at 4.3 kHz.</p>
+      <p>Both values need carrier modes that are almost empty of other photons. Keeping 90 per cent of the gain takes a mean occupation of about 1.5×10⁻¹⁸ photons per mode at 90 MHz and 5×10⁻⁷ at 4.3 kHz.</p>
 
       <h3>What this tool does not model</h3>
-      <p>The Tolman/gravitational-blueshift bookkeeping is stated in the paper as an O(1) correction at platform radii r ≳ 100 r_g and is not separately computed here — modeling it further would go beyond what §4.2 states, so this tool reports the paper's qualitative conclusion (it does not change the quoted range) rather than inventing a redshift model.</p>
+      <p>The Tolman/gravitational-blueshift bookkeeping is stated in the paper as an O(1) correction at platform radii r ≳ 100 r_g and is not separately computed here — modeling it further would go beyond what §4.2 states, so this tool reports the paper's qualitative conclusion rather than inventing a redshift model. Plasma cutoff, channel capacity and photons already in the carrier modes are not computed here either.</p>
 
       <h3>OCS connection</h3>
-      <p>This is the delivered-cost correction to the floor-to-floor Landauer comparison in <a href="bekenstein-landauer.html">Bekenstein-Landauer-Lloyd Limit Explorer</a>, which quotes the ~10¹² CMB/horizon ratio as a disposal-floor figure. That figure is real and unchanged; this tool exists because the disposal floor is not the same number as the realized gain a real delivery channel achieves.</p>
+      <p>This is the delivered-cost correction to the floor-to-floor Landauer comparison in <a href="bekenstein-landauer.html">Bekenstein-Landauer-Lloyd Limit Explorer</a>, which quotes the ~10¹² CMB/horizon ratio as a disposal-floor figure. That figure is real and unchanged; this tool exists because the disposal floor is not the same number as the gain of a delivery channel.</p>
 
-      <p class="meta-line">v1.0 — 2026-07-23 · Code MIT · Prose CC BY 4.0 · Swanson 2026, "The Macro Transcension Hypothesis" ("Paper A") §4.2 (sec:landauer); Bekenstein 1973/1974/1981; Hawking 1974/1975; Landauer 1961</p>
+      <p class="meta-line">v1.1 (2026-12-31): results labelled as empty-space values, and the 10⁶–10⁹ range replaced by the values of Paper A v2.51; the calculation is unchanged · v1.0 — 2026-07-23 · Code MIT · Prose CC BY 4.0 · Swanson 2026, "The Macro Transcension Hypothesis" ("Paper A") §4.2 (sec:landauer); Bekenstein 1973/1974/1981; Hawking 1974/1975; Landauer 1961</p>
     </div>
   </section>
 </div>
@@ -399,11 +400,11 @@ function render(){
   document.getElementById('gain-val').innerHTML = fmtSci(gain, 2) + '<span class="unit">×</span>';
   document.getElementById('band-val').innerHTML = fmtSci(gainLow, 1) + '–' + fmtSci(gainHigh, 1) + '<span class="unit">×</span>';
 
-  const inBand = gain >= 1e6 && gain <= 1e9;
+  const inBand = gain <= 1e7;
   const vBox = document.getElementById('verdict-box');
   vBox.innerHTML = inBand
-    ? `<span class="v">Inside the paper's quoted band</span> — realized gain ${fmtSci(gain,2)}× over the 2.7 K sky, vs. the floor-to-floor Landauer ratio of ${fmtSci(floorRatio,2)}× (not the number to quote for a delivered channel).`
-    : `Realized gain ${fmtSci(gain,2)}× falls outside the paper's 10⁶–10⁹ band at this mass/loss/coding combination — the paper's stated range assumes the fiducial 2×10⁴ M☉ mass and 1–3 dex loss.`;
+    ? `<span class="v">Gain in empty space: ${fmtSci(gain,2)}×</span> over the 2.7 K sky. The floor-to-floor ratio before losses is ${fmtSci(floorRatio,2)}×. With plasma, the paper finds about 10³ to 10⁷ at the 2×10⁴ M☉ fiducial mass.`
+    : `<span class="v">Gain in empty space: ${fmtSci(gain,2)}×</span> over the 2.7 K sky. This is above the 10³ to 10⁷ that the paper finds once plasma is included at the 2×10⁴ M☉ fiducial mass, so it should not be read as a realized gain.`;
 
   drawChart(floorRatio);
 }
@@ -421,13 +422,13 @@ function drawChart(floorRatio){
   ctx.fillRect(pad.l, pad.t, pw, ph);
 
   const lossMin = 1, lossMax = 3;
-  const logYmin = 5, logYmax = 10;
+  const logYmin = 2, logYmax = 10;
 
   function xPx(loss){ return pad.l + (loss-lossMin)/(lossMax-lossMin)*pw; }
   function yPx(logY){ return pad.t + ph - (logY-logYmin)/(logYmax-logYmin)*ph; }
 
-  // paper's quoted 10^6-10^9 band
-  const yBandTop = yPx(9), yBandBot = yPx(6);
+  // Paper A v2.51 range with plasma: 10^3-10^7, clipped to the axis
+  const yBandTop = yPx(Math.min(7, logYmax)), yBandBot = yPx(Math.max(3, logYmin));
   ctx.fillStyle = 'rgba(29,186,144,0.08)';
   ctx.fillRect(pad.l, yBandTop, pw, yBandBot - yBandTop);
 
@@ -474,7 +475,7 @@ function drawChart(floorRatio){
 
   ctx.save(); ctx.translate(18, pad.t+ph/2); ctx.rotate(-Math.PI/2);
   ctx.textAlign = 'center'; ctx.fillStyle = '#9890c0'; ctx.font = '11px Space Mono, monospace';
-  ctx.fillText('realized gain over 2.7 K sky', 0, 0); ctx.restore();
+  ctx.fillText('gain over 2.7 K sky, no plasma', 0, 0); ctx.restore();
 }
 
 function wire(){
