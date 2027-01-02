@@ -17,12 +17,14 @@ F = json.load(open(os.path.join(HERE, 'miri_sensitivity.json')))['filters']
 nine = [(f['pivot_wavelength_um'], 3 * f['sensitivity_ujy']) for f in F]     # ETC 10 sigma 10 ks, x3 crowding
 pair = [x for x in nine if 7 < x[0] < 8 or 9 < x[0] < 11]
 camp = [(pair[0][0], 0.20), (pair[1][0], 0.50)]                              # Paper C adopted depths, uJy
+long = [(x[0], 12.0) for x in nine if x[0] > 25]                             # F2550W, 15 ks: 3 sigma 4.0 uJy x3 assumed crowding
 def ujy(f19, lam_um):                                                        # 1e-19 erg/s/cm2/A -> uJy
     return f19 * 1e-19 * (lam_um * 1e4) ** 2 / 2.99792458e18 * 1e29
 # Chen et al. 2025 (arXiv:2511.20945v2) Table 1, F770W and F1500W
 obs = {q: [(7.7, ujy(a, 7.7)), (15.0, ujy(b, 15.0))]
        for q, a, b in (('68%', .09, .12), ('95%', .36, .51), ('99.7%', .82, 1.17))}
-sets = {'nine, ETC': nine, 'F770W+F1000W, Paper C depths': camp, 'F770W+F1000W, ETC depths': pair}
+sets = {'nine, ETC': nine, 'F770W+F1000W, Paper C depths': camp, 'F770W+F1000W, ETC depths': pair,
+        'F770W+F1000W+F2550W, Paper C': camp + long}
 sets.update({'Chen+2025 ' + q: v for q, v in obs.items()})
 
 def flux(lam, Lw, r):
